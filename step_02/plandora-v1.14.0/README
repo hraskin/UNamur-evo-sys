@@ -1,0 +1,39 @@
+==> Bug
+- there was a bug at costs edition when the locale defined at browser was "ES" (spanish) (thanks to Juan Otth).
+- there was a bug at costs form. When a costs contains a lot of installments, the filter used to hide costs "out of the range" was not working appropriately. The bug was fixed.
+- there was a bug at history forms (task, requests, risks, etc). The form was eventually showing a 'Err' content. The bug was fixed.
+- there was a bug at meta field of cost form. The mandatory attribution was not considered by system. The bug was fixed.
+- there was a bug at Calendar Gadget when a event was created using specific locales. The bug was fixed.
+- bug fix at project saving feature. The meta-feld with and without qualifier status was not persited appropriately.
+- bug fix at SQL error in 'Project Costs' form (thanks to Guy Geens). [Sourceforge_BUG:#66].
+- bug fix at action to grab a task asigned to "anyone". This bug was related to the encoding issue of spanish resource file. (thanks to Javier Díaz). [Sourceforge_BUG:#57].
+- bug fix at method to collect hierarchical projects.  
+- bug fix at sort procedure of "Show All Tasks" form.
+- The resource capacity form was not considering closed projects. The bug was fixed.
+- bug fix at Mind Map form. The descriptions with caracter "<" or ">" was not displayed apropriately.
+- bug fix at Gantt Chart icon of "Show All Requests" form.
+- bug fix at BSC Panel displaying KPIs of multiples projects.
+- bug fix at Authentication infrastructure. A new abstract method to envoke the password encryption was created.
+- bug fix at Pending Costs grid (leader main form): the project name column was empty.
+- bug fix at 'shorcut' feature when it was linked with Project Form 'clear button'.
+- bug fix at Cost Form. The filter of Account Number was bringing data of wrong projects. 
+
+==> Features
+- now, the event occurrence form contains a new field: 'event participants'.
+- now, it is possible to qualify the project through the Project Form (only leader profile).
+- now, it is possible to define the timeout for connection to Jira host.   
+- the libs of JasperReports was upgraded to version 5.5.0.
+- the version of JVM was upgraded to Java 6.
+- now it is possible to define at preference form the timeout of SQL Meta Field.
+- implementation of the field 'Kpi Type' at KPI form. This field is used to define specific extraction rules for well-known PMBOK indicators.
+- now, there is a new field at Risk Form: "comment", in order to add historical info related to the risk.
+- refactoring at Risk History popup. 
+- adjusts at 'Meta Forms'. The grid was changed to ajax format.
+- implementation of Area Form (for root user).
+- a new Authentication implementation (that use the AES256 encryption) was included at Plandora (thanks to David Burgess).
+- the feature to collapse/expand the macro tasks was implemented at Gantt Chart.
+- implementation of new project panel: 'Task Overview', 'Request Overview', 'Actual Costs chart' and 'Estimated Time X Actual Time scatter chart'
+- now it is possible to display the content of a grid in a Pivot Table (thanks to Nicolas Kruchten)
+- now the Resource Capacity form contains a button to display current data at a Pivot Table (thanks to Nicolas Kruchten)
+- the reports "Backlog Report", "Estimated Time X Actual Time" and "Project Issues Analysis Report" are deprecated. The jasper files will be kept in current release but will be removed at next release. The panels displayed by clicking on project name contains the same information.  
+- the button to show all detailed values of KPIs at 'KPI Panel' form was descontinued. The same feature can be reached through the 'Export KPI values to CSV'  
