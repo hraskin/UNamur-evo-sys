@@ -15,6 +15,7 @@ projects_status
 report
 requirements
 requirements_status
+requeriment_history
 resource
 resource_capacity
 resource_task
