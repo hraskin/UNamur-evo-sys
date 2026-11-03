@@ -4,12 +4,11 @@ company
 customer
 customer_function
 department
-function
+dom_function (renamed)
 invoice
 invoice_item
 invoice_history
 invoice_status
-planning
 projects
 projects_status 
 report
@@ -25,3 +24,7 @@ risk_status
 task
 task_history
 tool_user
+
+project_report (+)
+task_status (+)
+planning (-)

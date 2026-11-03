@@ -77,7 +77,7 @@ drop table if exists project_status;
 drop table if exists planning;
 drop table if exists tool_user;
 drop table if exists area;
-drop table if exists dom_function;
+drop table if exists function;
 drop table if exists department;
 drop table if exists company;
 drop table if exists event_log;
@@ -139,11 +139,11 @@ create table department (
 primary key pk_department (id) 
 );
 
-create table dom_function (
+create table function (
 	id varchar(10) not null,
 	name varchar (50),
 	description varchar (100),
-primary key pk_dom_function (id)
+primary key pk_function (id)
 );
 
 create table area (
@@ -379,7 +379,7 @@ primary key pk_report (id)
 create table report_result (
 	report_id varchar(10) not null,
 	project_id varchar(10) not null,
-	last_execution timestamp not null,
+	last_execution timestamp null,
 	value varchar(25) not null,
 primary key pk_report_result (report_id, project_id, last_execution)
 );
@@ -417,7 +417,7 @@ primary key pk_notif_field (notification_id, name)
 
 create table preference (
 	user_id varchar(10) not null,
-	id varchar(50) not null,
+	id varchar(50) null,
 	value text not null,
 primary key pk_preference (user_id, id)
 );
@@ -747,7 +747,7 @@ create table customer_function (
 	customer_id varchar(10) NOT NULL,
 	project_id varchar(10) NOT NULL,
 	function_id varchar(10) NOT NULL,
-	creation_date timestamp NOT NULL,	
+	creation_date timestamp null,	
 primary key pk_customer_function (customer_id, project_id, function_id)	
 );
 
@@ -1003,7 +1003,7 @@ alter table tool_user add constraint user_department foreign key (department_id)
 
 alter table tool_user add constraint user_area foreign key (area_id) references area (id);
 
-alter table tool_user add constraint user_function foreign key (function_id) references dom_function (id); 
+alter table tool_user add constraint user_function foreign key (function_id) references function (id); 
 
 alter table tool_user add constraint user_company foreign key (company_id) references company (id);
 
@@ -1141,11 +1141,11 @@ alter table question_answer add constraint answer_question foreign key (survey_i
 
 alter table resource_capacity add constraint res_cap_resource foreign key (resource_id, project_id) references resource (id, project_id);
 
-alter table customer_function add constraint cus_func_customer foreign key (customer_id, project_id) references customer (id, project_id);
+alter table customer_function add constraint cus_func_customer foreign key (customer_id) references customer (id);
 
 alter table customer_function add constraint cus_func_project foreign key (project_id) references project (id);
 
-alter table customer_function add constraint cus_func_function foreign key (function_id) references dom_function (id);
+alter table customer_function add constraint cus_func_function foreign key (function_id) references function (id);
 
 alter table repository_file_project add constraint proj_rep_file_proj foreign key (project_id) references project (id);
 
@@ -1193,22 +1193,22 @@ insert into department (id,name,description) values ('6','Directory','Directory'
 insert into department (id,name,description) values ('7','Account','Account Department'); 
 insert into department (id,name,description) values ('8','Commercial','Commercial Department'); 
 
-insert into dom_function (id,name,description) values ('1','Purchase Analist','Purchase Analist'); 
-insert into dom_function (id,name,description) values ('10','Customer Attendent','Customer Care Attendent'); 
-insert into dom_function (id,name,description) values ('11','Finance Analist','Finance Analist'); 
-insert into dom_function (id,name,description) values ('12','Secretary','Secretary'); 
-insert into dom_function (id,name,description) values ('13','DBA','Data Base administrator'); 
-insert into dom_function (id,name,description) values ('14','Support Analist','Support Analist (Helpdesk)'); 
-insert into dom_function (id,name,description) values ('15','Computer Programmer','Computer Programmer');
-insert into dom_function (id,name,description) values ('16','Final User','Final User');
-insert into dom_function (id,name,description) values ('2','Adm.Assistent','Adm.Assistent'); 
-insert into dom_function (id,name,description) values ('3','Coordenator','Coordenator'); 
-insert into dom_function (id,name,description) values ('4','Diretor','Diretor'); 
-insert into dom_function (id,name,description) values ('5','President','President'); 
-insert into dom_function (id,name,description) values ('6','Manager','Manager Department'); 
-insert into dom_function (id,name,description) values ('7','System Analist','System Analist'); 
-insert into dom_function (id,name,description) values ('8','Purchaser','Purchaser'); 
-insert into dom_function (id,name,description) values ('9','Seller','Seller'); 
+insert into function (id,name,description) values ('1','Purchase Analist','Purchase Analist'); 
+insert into function (id,name,description) values ('10','Customer Attendent','Customer Care Attendent'); 
+insert into function (id,name,description) values ('11','Finance Analist','Finance Analist'); 
+insert into function (id,name,description) values ('12','Secretary','Secretary'); 
+insert into function (id,name,description) values ('13','DBA','Data Base administrator'); 
+insert into function (id,name,description) values ('14','Support Analist','Support Analist (Helpdesk)'); 
+insert into function (id,name,description) values ('15','Computer Programmer','Computer Programmer');
+insert into function (id,name,description) values ('16','Final User','Final User');
+insert into function (id,name,description) values ('2','Adm.Assistent','Adm.Assistent'); 
+insert into function (id,name,description) values ('3','Coordenator','Coordenator'); 
+insert into function (id,name,description) values ('4','Diretor','Diretor'); 
+insert into function (id,name,description) values ('5','President','President'); 
+insert into function (id,name,description) values ('6','Manager','Manager Department'); 
+insert into function (id,name,description) values ('7','System Analist','System Analist'); 
+insert into function (id,name,description) values ('8','Purchaser','Purchaser'); 
+insert into function (id,name,description) values ('9','Seller','Seller'); 
 
 insert into project_status (id,name,note,state_machine_order) values ('1','Open','Open Project',1); 
 insert into project_status (id,name,note,state_machine_order) values ('2','Closed','Closed Project',3); 
