@@ -1,0 +1,457 @@
+
+Table "tool_user" {
+  "id" varchar(10) [pk, not null]
+  "username" varchar(30) [not null]
+  "password" varchar(70)
+  "name" varchar(50) [not null]
+  "email" varchar(70)
+  "phone" varchar(20)
+  "color" varchar(10)
+  "department_id" varchar(10) [not null]
+  "area_id" varchar(10) [not null]
+  "function_id" varchar(10)
+  "company_id" varchar(10)
+  "country" varchar(2) [not null]
+  "language" varchar(2) [not null]
+  "auth_mode" varchar(200)
+  "birth" date
+  "permission" text
+  "pic_file" mediumblob
+  "final_date" timestamp
+  "creation_date" timestamp
+}
+
+Table "company" {
+  "id" varchar(10) [pk, not null]
+  "name" varchar(25) [not null]
+  "full_name" varchar(255)
+  "company_number" varchar(255)
+  "address" varchar(255)
+  "city" varchar(255)
+  "state_province" varchar(50)
+  "country" varchar(100)
+}
+
+Table "department" {
+  "id" varchar(10) [pk, not null]
+  "name" varchar(50)
+  "description" varchar(100)
+}
+
+Table "dom_function" {
+  "id" varchar(10) [pk, not null]
+  "name" varchar(50)
+  "description" varchar(100)
+}
+
+Table "area" {
+  "id" varchar(10) [pk, not null]
+  "name" varchar(50)
+  "description" varchar(100)
+}
+
+Table "category" {
+  "id" varchar(10) [pk, not null]
+  "name" varchar(50)
+  "description" varchar(100)
+  "type" int(2)
+  "project_id" varchar(10)
+  "billable" int(1)
+  "disable_view" int(1)
+  "is_defect" int(1)
+  "is_testing" int(1)
+  "is_developing" int(1)
+  "category_order" int(2)
+}
+
+Table "customer" {
+  "id" varchar(10) [not null]
+  "project_id" varchar(10) [not null]
+  "is_disable" int(1)
+  "is_req_acceptable" int(1)
+  "can_see_tech_comment" int(1)
+  "pre_approve_req" int(1)
+  "can_see_discussion" int(1)
+  "function_id" varchar(10)
+  "can_see_other_reqs" int(1)
+  "can_open_otherowner_reqs" int(1)
+
+  Indexes {
+    (id, project_id) [pk, name: "pk_customer"]
+  }
+}
+
+Table "resource" {
+  "id" varchar(10) [not null]
+  "project_id" varchar(10) [not null]
+  "can_self_alloc" int(1)
+  "can_see_repository" int(1)
+  "can_see_invoice" int(1)
+  "cost_per_hour" decimal(9,2)
+  "can_see_customer" int(1)
+  "capacity_per_day" decimal(9,2)
+
+  Indexes {
+    (id, project_id) [pk, name: "pk_resource"]
+  }
+}
+
+Table "project_status" {
+  "id" varchar(10) [pk, not null]
+  "name" varchar(50)
+  "note" varchar(100)
+  "state_machine_order" bigint(4)
+}
+
+Table "requeriment_status" {
+  "id" varchar(10) [pk, not null]
+  "name" varchar(50)
+  "description" varchar(100)
+  "state_machine_order" bigint(4)
+  "accept_project_id" varchar(10)
+  "parent_id" varchar(10)
+}
+
+Table "task_status" {
+  "id" varchar(10) [pk, not null]
+  "name" varchar(50)
+  "description" varchar(100)
+  "state_machine_order" bigint(4)
+}
+
+Table "project" {
+  "id" varchar(10) [pk, not null]
+  "name" varchar(30)
+  "parent_id" varchar(10)
+  "can_alloc" varchar(1)
+  "project_status_id" varchar(10) [not null]
+  "repository_url" varchar(200)
+  "repository_class" varchar(200)
+  "repository_user" varchar(40)
+  "repository_pass" varchar(40)
+  "estimated_closure_date" timestamp
+  "allow_billable" int(1)
+  "company_id" varchar(10)
+  "budget" bigint(20) [not null]
+}
+
+Table "project_report" {
+  "report_id" varchar(10) [not null]
+  "project_id" varchar(10) [not null]
+
+  Indexes {
+    (report_id, project_id) [pk, name: "pk_project_report"]
+  }
+}
+
+Table "requeriment" {
+  "id" varchar(10) [pk, not null]
+  "suggested_date" timestamp
+  "deadline_date" timestamp
+  "project_id" varchar(10) [not null]
+  "user_id" varchar(10) [not null]
+  "requeriment_status_id" varchar(10) [not null]
+  "priority" int(1) [not null]
+  "is_acceptance" int(1)
+  "category_id" varchar(10)
+  "reopening" bigint(6)
+}
+
+Table "task" {
+  "id" varchar(10) [pk, not null]
+  "name" varchar(50)
+  "project_id" varchar(10) [not null]
+  "requeriment_id" varchar(10)
+  "category_id" varchar(10) [not null]
+  "task_id" varchar(10)
+  "is_parent_task" int(1)
+  "created_by" varchar(10)
+  "is_unpredictable" int(1)
+}
+
+Table "resource_task" {
+  "task_id" varchar(10) [not null]
+  "resource_id" varchar(10) [not null]
+  "project_id" varchar(10) [not null]
+  "start_date" timestamp [not null]
+  "estimated_time" bigint(6) [not null]
+  "actual_date" timestamp
+  "actual_time" bigint(6)
+  "task_status_id" varchar(10) [not null]
+  "is_acceptance_task" int(1)
+  "billable" int(1)
+
+  Indexes {
+    (task_id, resource_id, project_id) [pk, name: "pk_resourcetask"]
+  }
+}
+
+Table "requeriment_history" {
+  "requeriment_id" varchar(10) [not null]
+  "requeriment_status_id" varchar(10) [not null]
+  "creation_date" timestamp [not null]
+  "user_id" varchar(10)
+  "iteration" varchar(10)
+  "comment" text
+
+  Indexes {
+    (requeriment_id, requeriment_status_id, creation_date) [pk, name: "pk_req_hist"]
+  }
+}
+
+Table "task_history" {
+  "task_id" varchar(10) [not null]
+  "resource_id" varchar(10) [not null]
+  "project_id" varchar(10) [not null]
+  "task_status_id" varchar(10) [not null]
+  "creation_date" timestamp [not null]
+  "start_date" timestamp [not null]
+  "estimated_time" bigint(6) [not null]
+  "actual_date" timestamp
+  "actual_time" bigint(6)
+  "user_id" varchar(10)
+  "iteration" varchar(10)
+  "comment" text
+
+  Indexes {
+    (task_id, resource_id, project_id, task_status_id, creation_date) [pk, name: "pk_task_hist"]
+  }
+}
+
+Table "report" {
+  "id" varchar(10) [pk, not null]
+  "name" varchar(100)
+  "description" text
+  "type" int(2) [not null]
+  "kpi_type" int(2)
+  "report_perspective_id" varchar(10) [not null]
+  "sql_text" text
+  "execution_hour" int(2) [not null]
+  "last_execution" timestamp
+  "project_id" varchar(10) [not null]
+  "final_date" timestamp
+  "data_type" int(2) [not null]
+  "file_name" varchar(100)
+  "category_id" varchar(10)
+  "profile_view" varchar(1)
+  "goal" varchar(25)
+  "tolerance" varchar(25)
+  "tolerance_type" varchar(2)
+}
+
+Table "risk" {
+  "id" varchar(10) [pk, not null]
+  "project_id" varchar(10) [not null]
+  "category_id" varchar(10) [not null]
+  "name" varchar(50) [not null]
+  "probability" varchar(2) [not null]
+  "impact" varchar(2) [not null]
+  "tendency" varchar(2) [not null]
+  "responsible" varchar(40)
+  "risk_status_id" varchar(10) [not null]
+  "strategy" TEXT
+  "contingency" TEXT
+  "impact_cost" varchar(1)
+  "impact_time" varchar(1)
+  "impact_quality" varchar(1)
+  "impact_scope" varchar(1)
+  "risk_type" varchar(1)
+}
+
+Table "risk_history" {
+  "risk_id" varchar(10) [not null]
+  "risk_status_id" varchar(10) [not null]
+  "risk_status_label" varchar(60)
+  "creation_date" timestamp [not null]
+  "user_id" varchar(10) [not null]
+  "history" TEXT
+  "probability" varchar(2)
+  "impact" varchar(2)
+  "tendency" varchar(2)
+  "impact_cost" varchar(1)
+  "impact_time" varchar(1)
+  "impact_quality" varchar(1)
+  "impact_scope" varchar(1)
+  "risk_type" varchar(1)
+  "name" text
+  "description" text
+  "responsible" varchar(40)
+  "category_id" varchar(10)
+  "strategy" TEXT
+  "contingency" TEXT
+
+  Indexes {
+    (risk_id, risk_status_id, creation_date, user_id) [pk, name: "pk_risk_history"]
+  }
+}
+
+Table "risk_status" {
+  "id" varchar(10) [pk, not null]
+  "name" varchar(50)
+  "description" varchar(100)
+  "status_type" varchar(1) [not null]
+}
+
+Table "resource_capacity" {
+  "resource_id" varchar(10) [not null]
+  "project_id" varchar(10) [not null]
+  "cap_year" int(4) [not null]
+  "cap_month" int(2) [not null]
+  "cap_day" int(2) [not null]
+  "capacity" int(4) [not null]
+  "cost_per_hour" int(10)
+
+  Indexes {
+    (resource_id, project_id, cap_year, cap_month, cap_day) [pk, name: "pk_resource_capacity"]
+  }
+}
+
+Table "customer_function" {
+  "customer_id" varchar(10) [not null]
+  "project_id" varchar(10) [not null]
+  "function_id" varchar(10) [not null]
+  "creation_date" timestamp [not null]
+
+  Indexes {
+    (customer_id, project_id, function_id) [pk, name: "pk_customer_function"]
+  }
+}
+
+Table "invoice_status" {
+  "id" varchar(10) [pk, not null]
+  "name" varchar(50)
+  "description" varchar(100)
+  "state_machine_order" bigint(4)
+}
+
+Table "invoice" {
+  "id" varchar(10) [pk, not null]
+  "name" varchar(50) [not null]
+  "project_id" varchar(10) [not null]
+  "category_id" varchar(10) [not null]
+  "due_date" timestamp [not null]
+  "invoice_status_id" varchar(10) [not null]
+  "invoice_date" timestamp
+  "invoice_number" varchar(40)
+  "purchase_order" varchar(40)
+  "contact" varchar(70)
+}
+
+Table "invoice_item" {
+  "invoice_id" varchar(10) [not null]
+  "invoice_item_id" varchar(10) [not null]
+  "name" varchar(50)
+  "type" int(1) [not null]
+  "price" bigint(20) [not null]
+  "amount" int(3) [not null]
+  "type_index" int(2) [not null]
+
+  Indexes {
+    (invoice_id, invoice_item_id) [pk, name: "pk_invoice_item"]
+  }
+}
+
+Table "invoice_history" {
+  "invoice_id" varchar(10) [not null]
+  "creation_date" timestamp [not null]
+  "name" varchar(50) [not null]
+  "category_id" varchar(10) [not null]
+  "invoice_status_id" varchar(10) [not null]
+  "due_date" timestamp [not null]
+  "invoice_date" timestamp
+  "invoice_number" varchar(40)
+  "purchase_order" varchar(40)
+  "contact" varchar(70)
+  "description" TEXT
+  "total_price" bigint(20)
+  "user_id" varchar(10) [not null]
+
+  Indexes {
+    (invoice_id, creation_date) [pk, name: "pk_invoice_hist"]
+  }
+}
+
+Ref "invoice_category":"category"."id" <? "invoice"."category_id"
+
+Ref "invoice_status":"invoice_status"."id" <? "invoice"."invoice_status_id"
+
+Ref "inv_item_invoice":"invoice"."id" <? "invoice_item"."invoice_id"
+
+Ref "user_department":"department"."id" <? "tool_user"."department_id"
+
+Ref "user_area":"area"."id" <? "tool_user"."area_id"
+
+Ref "user_function":"dom_function"."id" ?<? "tool_user"."function_id"
+
+Ref "user_company":"company"."id" ?<? "tool_user"."company_id"
+
+Ref "customer_user":"tool_user"."id" <? "customer"."id"
+
+Ref "resource_customer":"customer".("id", "project_id") <? "resource".("id", "project_id")
+
+Ref "customer_project":"project"."id" <? "customer"."project_id"
+
+Ref "project_parent_project":"project"."id" ?<? "project"."parent_id"
+
+Ref "project_status_project":"project_status"."id" <? "project"."project_status_id"
+
+Ref "proj_company":"company"."id" ?<? "project"."company_id"
+
+Ref "req_cat":"category"."id" ?<? "requeriment"."category_id"
+
+Ref "req_project":"project"."id" <? "requeriment"."project_id"
+
+Ref "req_status_req":"requeriment_status"."id" <? "requeriment"."requeriment_status_id"
+
+Ref "req_user":"tool_user"."id" <? "requeriment"."user_id"
+
+Ref "req_hist_req":"requeriment"."id" <? "requeriment_history"."requeriment_id"
+
+Ref "req_hist_status":"requeriment_status"."id" <? "requeriment_history"."requeriment_status_id"
+
+Ref "req_hist_user":"tool_user"."id" ?<? "requeriment_history"."user_id"
+
+Ref "task_proj":"project"."id" <? "task"."project_id"
+
+Ref "task_req":"requeriment"."id" ?<? "task"."requeriment_id"
+
+Ref "task_cat":"category"."id" <? "task"."category_id"
+
+Ref "task_task":"task"."id" ?<? "task"."task_id"
+
+Ref "task_res_task":"task"."id" <? "resource_task"."task_id"
+
+Ref "res_res_task":"resource".("id", "project_id") <? "resource_task".("resource_id", "project_id")
+
+Ref "res_task_status_task":"task_status"."id" <? "resource_task"."task_status_id"
+
+Ref "task_hist_res_task":"resource_task".("task_id", "resource_id", "project_id") <? "task_history".("task_id", "resource_id", "project_id")
+
+Ref "task_hist_status_task":"task_status"."id" <? "task_history"."task_status_id"
+
+Ref "task_hist_user":"tool_user"."id" ?<? "task_history"."user_id"
+
+Ref "report_project":"project"."id" <? "report"."project_id"
+
+Ref "report_cat":"category"."id" ?<? "report"."category_id"
+
+Ref "cat_project":"project"."id" ?<? "category"."project_id"
+
+Ref "risk_project":"project"."id" <? "risk"."project_id"
+
+Ref "risk_risk_hist":"risk"."id" <? "risk_history"."risk_id"
+
+Ref "risk_status_hist":"risk_status"."id" <? "risk_history"."risk_status_id"
+
+Ref "res_cap_resource":"resource".("id", "project_id") <? "resource_capacity".("resource_id", "project_id")
+
+Ref "cus_func_customer":"customer".("id", "project_id") <? "customer_function".("customer_id", "project_id")
+
+Ref "cus_func_project":"project"."id" <? "customer_function"."project_id"
+
+Ref "cus_func_function":"dom_function"."id" <? "customer_function"."function_id"
+
+Ref "proj_rep_report":"report"."id" <? "project_report"."report_id"
+
+Ref "proj_rep_proj":"project"."id" <? "project_report"."project_id"
+
