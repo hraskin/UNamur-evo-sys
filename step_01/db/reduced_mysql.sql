@@ -162,7 +162,7 @@ create table customer (
 	can_see_tech_comment int(1) null,
     pre_approve_req int(1) null,
 	can_see_discussion int(1) null,
-	function_id varchar(10) null,
+	dom_function_id varchar(10) null,
 	can_see_other_reqs int(1) null,
 	can_open_otherowner_reqs int(1) null,
 primary key pk_customer (id, project_id)
@@ -450,7 +450,7 @@ create table invoice_history (
 primary key pk_invoice_hist (invoice_id, creation_date)
 );
 
-/*
+
 alter table invoice add constraint invoice_category foreign key (category_id) references category (id);
 
 alter table invoice add constraint invoice_status foreign key (invoice_status_id) references invoice_status (id);
@@ -463,7 +463,7 @@ alter table tool_user add constraint user_department foreign key (department_id)
 
 alter table tool_user add constraint user_area foreign key (area_id) references area (id);
 
-alter table tool_user add constraint user_function foreign key (function_id) references function (id); 
+alter table tool_user add constraint user_function foreign key (dom_function_id) references dom_function (id); 
 
 alter table tool_user add constraint user_company foreign key (company_id) references company (id);
 
@@ -537,12 +537,12 @@ alter table customer_function add constraint cus_func_customer foreign key (cust
 
 alter table customer_function add constraint cus_func_project foreign key (project_id) references project (id);
 
-alter table customer_function add constraint cus_func_function foreign key (function_id) references dom_function (id);
+alter table customer_function add constraint cus_func_function foreign key (dom_function_id) references dom_function (id);
 
 alter table project_report add constraint proj_rep_report foreign key (report_id) references report (id);
 
 alter table project_report add constraint proj_rep_proj foreign key (project_id) references project (id);
-*/
+
 
 insert into area (id,name,description) values ('1','Development','Development'); 
 insert into area (id,name,description) values ('10','Purchasing','Purchasing'); 

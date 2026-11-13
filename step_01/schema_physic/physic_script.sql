@@ -162,7 +162,7 @@ create table customer (
 	can_see_tech_comment int(1) null,
     pre_approve_req int(1) null,
 	can_see_discussion int(1) null,
-	function_id varchar(10) null,
+	dom_function_id varchar(10) null,
 	can_see_other_reqs int(1) null,
 	can_open_otherowner_reqs int(1) null,
 primary key pk_customer (id, project_id)
@@ -449,105 +449,3 @@ create table invoice_history (
 	user_id varchar (10) not null,
 primary key pk_invoice_hist (invoice_id, creation_date)
 );
-
-
-
-
-
-
-
-
-
-/*
-alter table invoice add constraint invoice_category foreign key (category_id) references category (id);
-
-alter table invoice add constraint invoice_status foreign key (invoice_status_id) references invoice_status (id);
-
-alter table invoice add constraint invoice_planning foreign key (id) references planning (id);
-
-alter table invoice_item add constraint inv_item_invoice foreign key (invoice_id) references invoice (id);
-
-alter table tool_user add constraint user_department foreign key (department_id) references department (id);
-
-alter table tool_user add constraint user_area foreign key (area_id) references area (id);
-
-alter table tool_user add constraint user_function foreign key (function_id) references function (id); 
-
-alter table tool_user add constraint user_company foreign key (company_id) references company (id);
-
-alter table customer add constraint customer_user foreign key (id) references tool_user (id);
-
-alter table resource add constraint resource_customer foreign key (id, project_id) references customer (id, project_id);
-
-alter table customer add constraint customer_project foreign key (project_id) references project (id);
-
-alter table project add constraint project_parent_project foreign key (parent_id) references project (id); 
-
-alter table project add constraint project_status_project foreign key (project_status_id) references project_status (id); 
-
-alter table project add constraint proj_company foreign key (company_id) references company (id);
-
-alter table requeriment add constraint req_parent foreign key (id) references planning (id); 
-
-alter table requeriment add constraint req_cat foreign key (category_id) references category (id); 
-
-alter table project add constraint project_parent foreign key (id) references planning (id); 
-
-alter table requeriment add constraint req_project foreign key (project_id) references project (id); 
-
-alter table requeriment add constraint req_status_req foreign key (requeriment_status_id) references requeriment_status (id); 
-
-alter table requeriment add constraint req_user foreign key (user_id) references tool_user (id); 
-
-alter table requeriment_history add constraint req_hist_req foreign key (requeriment_id) references requeriment (id); 
-
-alter table requeriment_history add constraint req_hist_status foreign key (requeriment_status_id) references requeriment_status (id); 
-
-alter table requeriment_history add constraint req_hist_user foreign key (user_id) references tool_user (id); 
-
-alter table task add constraint task_parent foreign key (id) references planning (id); 
-
-alter table task add constraint task_proj foreign key (project_id) references project (id); 
-
-alter table task add constraint task_req foreign key (requeriment_id) references requeriment (id); 
-
-alter table task add constraint task_cat foreign key (category_id) references category (id); 
-
-alter table task add constraint task_task foreign key (task_id) references task (id); 
-
-alter table resource_task add constraint task_res_task foreign key (task_id) references task (id); 
-
-alter table resource_task add constraint res_res_task foreign key (resource_id, project_id) references resource (id, project_id); 
-
-alter table resource_task add constraint res_task_status_task foreign key (task_status_id) references task_status (id); 
-
-alter table task_history add constraint task_hist_res_task foreign key (task_id, resource_id, project_id) references resource_task (task_id, resource_id, project_id); 
-
-alter table task_history add constraint task_hist_status_task foreign key (task_status_id) references task_status (id);
-
-alter table task_history add constraint task_hist_user foreign key (user_id) references tool_user (id); 
-
-alter table report add constraint report_project foreign key (project_id) references project (id); 
-
-alter table report add constraint report_cat foreign key (category_id) references category (id); 
-	
-alter table category add constraint cat_project foreign key (project_id) references project (id); 
-
-alter table risk add constraint risk_project foreign key (project_id) references project (id); 
-
-alter table risk_history add constraint risk_risk_hist foreign key (risk_id) references risk (id); 
-
-alter table risk_history add constraint risk_status_hist foreign key (risk_status_id) references risk_status (id); 
-
-alter table resource_capacity add constraint res_cap_resource foreign key (resource_id, project_id) references resource (id, project_id);
-
-alter table customer_function add constraint cus_func_customer foreign key (customer_id) references customer (id);
-
-alter table customer_function add constraint cus_func_project foreign key (project_id) references project (id);
-
-alter table customer_function add constraint cus_func_function foreign key (function_id) references dom_function (id);
-
-alter table project_report add constraint proj_rep_report foreign key (report_id) references report (id);
-
-alter table project_report add constraint proj_rep_proj foreign key (project_id) references project (id);
-*/
