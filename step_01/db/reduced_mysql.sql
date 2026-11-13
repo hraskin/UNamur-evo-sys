@@ -206,6 +206,17 @@ create table task_status (
 primary key pk_task_status (id)
 );
 
+create table planning (
+	id varchar(10) not null,
+	description text,
+	creation_date timestamp not null,
+	final_date timestamp null,
+	iteration varchar(10) null,
+ 	rich_text_desc text null,
+	visible varchar(1) null,
+primary key pk_planning (id)
+);
+
 create table project (
 	id varchar(10) not null,
 	name varchar (30),
