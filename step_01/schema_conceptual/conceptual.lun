@@ -1298,7 +1298,7 @@ SCHEMA
 
 1
 20261113
-20261119
+20261121
 F
 E
 
@@ -1367,7 +1367,6 @@ E
 3827
 3841
 5028
-5281
 3953
 3965
 3850
@@ -1386,7 +1385,6 @@ E
 3811
 3856
 4756
-5277
 5035
 3869
 3881
@@ -1445,6 +1443,7 @@ E
 3883
 3903
 5022
+5281
 3970
 4027
 3812
@@ -1479,7 +1478,6 @@ E
 4089
 4119
 4128
-5492
 3937
 4127
 5438
@@ -1578,6 +1576,7 @@ E
 3896
 3945
 3899
+5492
 4126
 5267
 -
@@ -1728,7 +1727,6 @@ cus
 
 
 5446
-5277
 3830
 3831
 3832
@@ -2504,7 +2502,7 @@ too
 *5
 5412
 0
-R_9
+assigns role on
 
 
 
@@ -2523,7 +2521,7 @@ R_9
 *5
 5398
 0
-R_8
+is logged for
 
 
 
@@ -2542,7 +2540,7 @@ R_8
 *5
 5385
 0
-R_7
+belongs to project
 
 
 
@@ -2561,7 +2559,7 @@ R_7
 *5
 5377
 0
-R_6
+remembers
 
 
 
@@ -2580,7 +2578,7 @@ R_6
 *5
 5361
 0
-R_5
+is exposed to
 
 
 
@@ -2599,7 +2597,7 @@ R_5
 *5
 5348
 0
-R_4
+mobilizes
 
 
 
@@ -2618,7 +2616,7 @@ R_4
 *5
 5334
 0
-R_3
+is performed by
 
 
 
@@ -2637,7 +2635,7 @@ R_3
 *5
 5315
 0
-R_2
+sets capacity on
 
 
 
@@ -2656,7 +2654,7 @@ R_2
 *5
 5307
 0
-R_1
+is filed under 
 
 
 
@@ -2675,7 +2673,7 @@ R_1
 *5
 5299
 0
-R
+tags
 
 
 
@@ -2694,7 +2692,7 @@ R
 *5
 5291
 0
-test
+records status
 
 
 
@@ -2713,7 +2711,7 @@ test
 *5
 5281
 0
-invoiceverscategory
+is classified in
 
 
 
@@ -2732,7 +2730,7 @@ invoiceverscategory
 *5
 5235
 0
-requeriment_status_id
+is related to
 
 
 
@@ -2751,7 +2749,7 @@ requeriment_status_id
 *5
 4750
 0
-area_id
+is located
 are
 
 
@@ -2771,7 +2769,7 @@ alter table tool_user foreign key () references area
 *5
 4756
 0
-dom_function_id
+has a function
 dom
 
 
@@ -2791,7 +2789,7 @@ alter table tool_user foreign key () references dom_function
 *5
 4762
 0
-company_id
+works for
 com
 
 
@@ -2811,7 +2809,7 @@ alter table tool_user foreign key () references company
 *5
 4775
 0
-task_status_id
+task history records status
 tas
 
 
@@ -2831,7 +2829,7 @@ alter table task_history foreign key () references task_status
 *5
 4788
 0
-project_id
+is broken down into
 pro
 
 
@@ -2851,7 +2849,7 @@ alter table task foreign key () references project
 *5
 4794
 0
-requeriment_id
+incorporates
 req
 
 
@@ -2871,7 +2869,7 @@ alter table task foreign key () references requeriment
 *5
 4800
 0
-category_id
+categorizes
 cat
 
 
@@ -2891,7 +2889,7 @@ alter table task foreign key () references category
 *5
 4806
 0
-task_id
+has child
 tas
 
 
@@ -2911,7 +2909,7 @@ alter table task foreign key () references task
 *5
 4818
 0
-risk_id
+risk is tracked by
 ris
 
 
@@ -2931,7 +2929,7 @@ alter table risk_history foreign key () references risk
 *5
 4825
 0
-risk_status_id
+belongs to
 ris
 
 
@@ -2951,7 +2949,7 @@ alter table risk_history foreign key () references risk_status
 *5
 4839
 0
-project_id_1
+is exposed
 pro
 
 
@@ -2971,7 +2969,7 @@ alter table risk foreign key () references project
 *5
 4851
 0
-risk_status_id_1
+has status
 ris
 
 
@@ -2991,7 +2989,7 @@ alter table risk foreign key () references risk_status
 *5
 4857
 0
-task_id_1
+is assigned through
 tas
 
 
@@ -3011,7 +3009,7 @@ alter table resource_task foreign key () references task
 *5
 4864
 0
-resource_id
+holds
 res
 
 
@@ -3031,7 +3029,7 @@ alter table resource_task foreign key () references resource
 *5
 4871
 0
-task_status_id_1
+resource task has status
 tas
 
 
@@ -3051,7 +3049,7 @@ alter table resource_task foreign key () references task_status
 *5
 4877
 0
-resource_id_1
+has capacity
 res
 
 
@@ -3071,7 +3069,7 @@ alter table resource_capacity foreign key () references resource
 *5
 4902
 0
-requeriment_id_1
+requirement is tracked by
 req
 
 
@@ -3091,7 +3089,7 @@ alter table requeriment_history foreign key () references requeriment
 *5
 4922
 0
-project_id_2
+features
 pro
 
 
@@ -3111,7 +3109,7 @@ alter table requeriment foreign key () references project
 *5
 4934
 0
-requeriment_status_id_1
+qualifies
 req
 
 
@@ -3131,7 +3129,7 @@ alter table requeriment foreign key () references requeriment_status
 *5
 4940
 0
-category_id_2
+performs
 cat
 
 
@@ -3151,7 +3149,7 @@ alter table requeriment foreign key () references category
 *5
 4946
 0
-project_id_3
+is linked with
 pro
 
 
@@ -3171,7 +3169,7 @@ alter table report foreign key () references project
 *5
 4958
 0
-report_id
+is defined by
 rep
 
 
@@ -3191,7 +3189,7 @@ alter table project_report foreign key () references report
 *5
 4965
 0
-project_id_4
+has report
 pro
 
 
@@ -3211,7 +3209,7 @@ alter table project_report foreign key () references project
 *5
 4978
 0
-project_status_id
+has
 pro
 
 
@@ -3231,7 +3229,7 @@ alter table project foreign key () references project_status
 *5
 4984
 0
-company_id_1
+is associated with
 com
 
 
@@ -3251,7 +3249,7 @@ alter table project foreign key () references company
 *5
 4990
 0
-invoice_id
+includes
 inv
 
 
@@ -3271,8 +3269,8 @@ alter table invoice_item foreign key () references invoice
 *5
 4997
 0
-invoice_id_1
-inv
+tracked by
+inv. is trac
 
 
 alter table invoice_history foreign key () references invoice
@@ -3291,7 +3289,7 @@ alter table invoice_history foreign key () references invoice
 *5
 5010
 0
-project_id_5
+is billed by
 pro
 
 
@@ -3311,7 +3309,7 @@ alter table invoice foreign key () references project
 *5
 5022
 0
-invoice_status_id
+is characterised by
 inv
 
 
@@ -3331,7 +3329,7 @@ alter table invoice foreign key () references invoice_status
 *5
 5028
 0
-customer_id
+plays role
 cus
 
 
@@ -3351,7 +3349,7 @@ alter table customer_function foreign key () references customer
 *5
 5035
 0
-dom_function_id_1
+describes
 dom
 
 
@@ -3371,7 +3369,7 @@ alter table customer_function foreign key () references dom_function
 *5
 5049
 0
-project_id_6
+is involved in a project
 pro
 
 
@@ -3391,7 +3389,7 @@ alter table customer foreign key () references project
 *5
 5056
 0
-function_id
+holds function
 fun
 
 
@@ -3411,7 +3409,7 @@ alter table customer foreign key () references dom_function
 *5
 5062
 0
-project_id_7
+contains
 pro
 
 
@@ -3431,7 +3429,7 @@ alter table category foreign key () references project
 *5
 5227
 0
-possèdeTEST
+is tracked by
 pos
 
 
@@ -3450,7 +3448,7 @@ pos
 *5
 5243
 0
-a
+is assigned to
 
 
 
@@ -3706,30 +3704,6 @@ V
 -
 -
 5433
--
--
--
--
-*7
-5277
-0
-dom_function_id
-
-
-
-0
-1
-S
-F
-T
-V
-10
-0
--
--
--
--
-5278
 -
 -
 -
@@ -10917,18 +10891,6 @@ N
 -
 -
 *11
-5497
-0
-*11
-5496
-0
-*11
-5495
-0
-*11
-5494
-0
-*11
 5490
 0
 *11
@@ -10951,6 +10913,12 @@ N
 0
 *11
 5482
+0
+*11
+5495
+0
+*11
+5494
 0
 *11
 5465
@@ -10987,6 +10955,9 @@ N
 0
 *11
 5479
+0
+*11
+5497
 0
 *11
 5466
@@ -11055,6 +11026,9 @@ N
 4036
 0
 *11
+5496
+0
+*11
 4081
 0
 *11
@@ -11073,7 +11047,7 @@ N
 5427
 0
 tool_user
-0
+2
 
 5428
 -
@@ -11142,7 +11116,7 @@ tool_user
 0
 
 23
-75
+50
 100
 0
 0
@@ -11502,7 +11476,6 @@ tool_user
 5268
 5273
 5276
-5278
 5282
 5287
 5290
@@ -11569,12 +11542,6 @@ tool_user
 
 1
 -
-*19
-5493
-0
-0
-0
-0
 *19
 4743
 0
@@ -11806,14 +11773,14 @@ tool_user
 *19
 5389
 0
-144196
-424240
+145113
+422983
 0
 *19
 5392
 0
-175313
-206872
+177060
+203752
 0
 *19
 5381
@@ -11830,14 +11797,14 @@ tool_user
 *19
 5367
 0
-263163
-408852
+260323
+367652
 0
 *19
 5370
 0
-277403
-173242
+274795
+166852
 0
 *19
 5352
@@ -12368,6 +12335,12 @@ tool_user
 80794
 0
 *19
+5493
+0
+0
+0
+0
+*19
 5456
 0
 0
@@ -12417,12 +12390,6 @@ tool_user
 0
 *19
 5433
-0
-0
-0
-0
-*19
-5278
 0
 0
 0
@@ -13546,8 +13513,8 @@ tool_user
 *19
 5386
 0
-171124
-237767
+173924
+232767
 0
 *19
 5378
@@ -13558,8 +13525,8 @@ tool_user
 *19
 5362
 0
-261922
-339936
+256651
+331366
 0
 *19
 5349
@@ -14508,10 +14475,6 @@ T
 37
 5432
 5432
-*40
-37
-5277
-5277
 *40
 37
 5272
@@ -17010,6 +16973,6 @@ i
 -
 *62
 3784
-29
-*POT "begin-file"
+31
+*POT "begin-file"
 
