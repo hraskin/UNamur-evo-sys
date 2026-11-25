@@ -1,0 +1,106 @@
+digraph "area" {
+
+splines  = ortho;
+fontname = "Inconsolata";
+
+node [colorscheme = ylgnbu4];
+edge [colorscheme = dark28, dir = both];
+
+area                [shape = record, label = "{ area |  name : varchar(50)\l  description : varchar(100)\l| id : varchar(10)\l }"];
+category            [shape = record, label = "{ category |  name : varchar(50)\l  description : varchar(100)\l  type : int\l  project_id : varchar(10)\l  billable : int\l  disable_view : int\l  is_defect : int\l  is_testing : int\l  is_developing : int\l  category_order : int\l| id : varchar(10)\l }"];
+company             [shape = record, label = "{ company |  name : varchar(25)\l  full_name : varchar(255)\l  company_number : varchar(255)\l  address : varchar(255)\l  city : varchar(255)\l  state_province : varchar(50)\l  country : varchar(100)\l| id : varchar(10)\l }"];
+customer            [shape = record, label = "{ customer |  is_disable : int\l  is_req_acceptable : int\l  can_see_tech_comment : int\l  pre_approve_req : int\l  can_see_discussion : int\l  dom_function_id : varchar(10)\l  can_see_other_reqs : int\l  can_open_otherowner_reqs : int\l| id : varchar(10)\l  project_id : varchar(10)\l }"];
+customer_function   [shape = record, label = "{ customer_function |  creation_date : timestamp\l| customer_id : varchar(10)\l  project_id : varchar(10)\l  dom_function_id : varchar(10)\l }"];
+department          [shape = record, label = "{ department |  name : varchar(50)\l  description : varchar(100)\l| id : varchar(10)\l }"];
+dom_function        [shape = record, label = "{ dom_function |  name : varchar(50)\l  description : varchar(100)\l| id : varchar(10)\l }"];
+invoice             [shape = record, label = "{ invoice |  name : varchar(50)\l  project_id : varchar(10)\l  category_id : varchar(10)\l  due_date : timestamp\l  invoice_status_id : varchar(10)\l  invoice_date : timestamp\l  invoice_number : varchar(40)\l  purchase_order : varchar(40)\l  contact : varchar(70)\l| id : varchar(10)\l }"];
+invoice_history     [shape = record, label = "{ invoice_history |  name : varchar(50)\l  category_id : varchar(10)\l  invoice_status_id : varchar(10)\l  due_date : timestamp\l  invoice_date : timestamp\l  invoice_number : varchar(40)\l  purchase_order : varchar(40)\l  contact : varchar(70)\l  description : text\l  total_price : bigint\l  user_id : varchar(10)\l| invoice_id : varchar(10)\l  creation_date : timestamp\l }"];
+invoice_item        [shape = record, label = "{ invoice_item |  name : varchar(50)\l  type : int\l  price : bigint\l  amount : int\l  type_index : int\l| invoice_id : varchar(10)\l  invoice_item_id : varchar(10)\l }"];
+invoice_status      [shape = record, label = "{ invoice_status |  name : varchar(50)\l  description : varchar(100)\l  state_machine_order : bigint\l| id : varchar(10)\l }"];
+planning            [shape = record, label = "{ planning |  description : text\l  creation_date : timestamp\l  final_date : timestamp\l  iteration : varchar(10)\l  rich_text_desc : text\l  visible : varchar(1)\l| id : varchar(10)\l }"];
+project             [shape = record, label = "{ project |  name : varchar(30)\l  parent_id : varchar(10)\l  can_alloc : varchar(1)\l  project_status_id : varchar(10)\l  repository_url : varchar(200)\l  repository_class : varchar(200)\l  repository_user : varchar(40)\l  repository_pass : varchar(40)\l  estimated_closure_date : timestamp\l  allow_billable : int\l  company_id : varchar(10)\l  budget : bigint\l| id : varchar(10)\l }"];
+project_report      [shape = record, label = "{ project_report |  report_id : varchar(10)\l  project_id : varchar(10)\l }"];
+project_status      [shape = record, label = "{ project_status |  name : varchar(50)\l  note : varchar(100)\l  state_machine_order : bigint\l| id : varchar(10)\l }"];
+report              [shape = record, label = "{ report |  name : varchar(100)\l  description : text\l  type : int\l  kpi_type : int\l  report_perspective_id : varchar(10)\l  sql_text : text\l  execution_hour : int\l  last_execution : timestamp\l  project_id : varchar(10)\l  final_date : timestamp\l  data_type : int\l  file_name : varchar(100)\l  category_id : varchar(10)\l  profile_view : varchar(1)\l  goal : varchar(25)\l  tolerance : varchar(25)\l  tolerance_type : varchar(2)\l| id : varchar(10)\l }"];
+requeriment         [shape = record, label = "{ requeriment |  suggested_date : timestamp\l  deadline_date : timestamp\l  project_id : varchar(10)\l  user_id : varchar(10)\l  requeriment_status_id : varchar(10)\l  priority : int\l  is_acceptance : int\l  category_id : varchar(10)\l  reopening : bigint\l| id : varchar(10)\l }"];
+requeriment_history [shape = record, label = "{ requeriment_history |  user_id : varchar(10)\l  iteration : varchar(10)\l  comment : text\l| requeriment_id : varchar(10)\l  requeriment_status_id : varchar(10)\l  creation_date : timestamp\l }"];
+requeriment_status  [shape = record, label = "{ requeriment_status |  name : varchar(50)\l  description : varchar(100)\l  state_machine_order : bigint\l  accept_project_id : varchar(10)\l  parent_id : varchar(10)\l| id : varchar(10)\l }"];
+resource            [shape = record, label = "{ resource |  can_self_alloc : int\l  can_see_repository : int\l  can_see_invoice : int\l  cost_per_hour : decimal(9,2)\l  can_see_customer : int\l  capacity_per_day : decimal(9,2)\l| id : varchar(10)\l  project_id : varchar(10)\l }"];
+resource_capacity   [shape = record, label = "{ resource_capacity |  capacity : int\l  cost_per_hour : int\l| resource_id : varchar(10)\l  project_id : varchar(10)\l  cap_year : int\l  cap_month : int\l  cap_day : int\l }"];
+resource_task       [shape = record, label = "{ resource_task |  start_date : timestamp\l  estimated_time : bigint\l  actual_date : timestamp\l  actual_time : bigint\l  task_status_id : varchar(10)\l  is_acceptance_task : int\l  billable : int\l| task_id : varchar(10)\l  resource_id : varchar(10)\l  project_id : varchar(10)\l }"];
+risk                [shape = record, label = "{ risk |  project_id : varchar(10)\l  category_id : varchar(10)\l  name : varchar(50)\l  probability : varchar(2)\l  impact : varchar(2)\l  tendency : varchar(2)\l  responsible : varchar(40)\l  risk_status_id : varchar(10)\l  strategy : text\l  contingency : text\l  impact_cost : varchar(1)\l  impact_time : varchar(1)\l  impact_quality : varchar(1)\l  impact_scope : varchar(1)\l  risk_type : varchar(1)\l| id : varchar(10)\l }"];
+risk_history        [shape = record, label = "{ risk_history |  risk_status_label : varchar(60)\l  history : text\l  probability : varchar(2)\l  impact : varchar(2)\l  tendency : varchar(2)\l  impact_cost : varchar(1)\l  impact_time : varchar(1)\l  impact_quality : varchar(1)\l  impact_scope : varchar(1)\l  risk_type : varchar(1)\l  name : text\l  description : text\l  responsible : varchar(40)\l  category_id : varchar(10)\l  strategy : text\l  contingency : text\l| risk_id : varchar(10)\l  risk_status_id : varchar(10)\l  creation_date : timestamp\l  user_id : varchar(10)\l }"];
+risk_status         [shape = record, label = "{ risk_status |  name : varchar(50)\l  description : varchar(100)\l  status_type : varchar(1)\l| id : varchar(10)\l }"];
+task                [shape = record, label = "{ task |  name : varchar(50)\l  project_id : varchar(10)\l  requeriment_id : varchar(10)\l  category_id : varchar(10)\l  task_id : varchar(10)\l  is_parent_task : int\l  created_by : varchar(10)\l  is_unpredictable : int\l| id : varchar(10)\l }"];
+task_history        [shape = record, label = "{ task_history |  start_date : timestamp\l  estimated_time : bigint\l  actual_date : timestamp\l  actual_time : bigint\l  user_id : varchar(10)\l  iteration : varchar(10)\l  comment : text\l| task_id : varchar(10)\l  resource_id : varchar(10)\l  project_id : varchar(10)\l  task_status_id : varchar(10)\l  creation_date : timestamp\l }"];
+task_status         [shape = record, label = "{ task_status |  name : varchar(50)\l  description : varchar(100)\l  state_machine_order : bigint\l| id : varchar(10)\l }"];
+tool_user           [shape = record, label = "{ tool_user |  username : varchar(30)\l  password : varchar(70)\l  name : varchar(50)\l  email : varchar(70)\l  phone : varchar(20)\l  color : varchar(10)\l  department_id : varchar(10)\l  area_id : varchar(10)\l  dom_function_id : varchar(10)\l  company_id : varchar(10)\l  country : varchar(2)\l  language : varchar(2)\l  auth_mode : varchar(200)\l  birth : date\l  permission : text\l  pic_file : mediumblob\l  final_date : timestamp\l  creation_date : timestamp\l| id : varchar(10)\l }"];
+
+category            -> project             [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "project_id:id", headlabel = ""];
+customer            -> dom_function        [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "dom_function_id:id", headlabel = ""];
+customer            -> project             [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "project_id:id", headlabel = ""];
+customer_function   -> customer            [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "customer_id:id", headlabel = ""];
+customer_function   -> dom_function        [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "dom_function_id:id", headlabel = ""];
+customer_function   -> project             [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "project_id:id", headlabel = ""];
+invoice             -> category            [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "category_id:id", headlabel = ""];
+invoice             -> invoice_status      [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "invoice_status_id:id", headlabel = ""];
+invoice             -> project             [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "project_id:id", headlabel = ""];
+invoice_history     -> category            [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "category_id:id", headlabel = ""];
+invoice_history     -> invoice             [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "invoice_id:id", headlabel = ""];
+invoice_history     -> invoice_status      [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "invoice_status_id:id", headlabel = ""];
+invoice_item        -> invoice             [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "invoice_id:id", headlabel = ""];
+project             -> company             [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "company_id:id", headlabel = ""];
+project             -> project_status      [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "project_status_id:id", headlabel = ""];
+project_report      -> project             [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "project_id:id", headlabel = ""];
+project_report      -> report              [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "report_id:id", headlabel = ""];
+report              -> category            [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "category_id:id", headlabel = ""];
+report              -> project             [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "project_id:id", headlabel = ""];
+requeriment         -> category            [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "category_id:id", headlabel = ""];
+requeriment         -> project             [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "project_id:id", headlabel = ""];
+requeriment         -> requeriment_status  [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "requeriment_status_id:id", headlabel = ""];
+requeriment_history -> requeriment         [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "requeriment_id:id", headlabel = ""];
+requeriment_history -> requeriment_status  [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "requeriment_status_id:id", headlabel = ""];
+resource            -> project             [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "project_id:id", headlabel = ""];
+resource_capacity   -> project             [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "project_id:id", headlabel = ""];
+resource_capacity   -> resource            [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "resource_id:id", headlabel = ""];
+resource_task       -> project             [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "project_id:id", headlabel = ""];
+resource_task       -> resource            [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "resource_id:id", headlabel = ""];
+resource_task       -> task                [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "task_id:id", headlabel = ""];
+resource_task       -> task_status         [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "task_status_id:id", headlabel = ""];
+risk                -> category            [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "category_id:id", headlabel = ""];
+risk                -> project             [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "project_id:id", headlabel = ""];
+risk                -> risk_status         [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "risk_status_id:id", headlabel = ""];
+risk_history        -> category            [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "category_id:id", headlabel = ""];
+risk_history        -> risk                [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "risk_id:id", headlabel = ""];
+risk_history        -> risk_status         [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "risk_status_id:id", headlabel = ""];
+task                -> category            [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "category_id:id", headlabel = ""];
+task                -> project             [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "project_id:id", headlabel = ""];
+task                -> requeriment         [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "requeriment_id:id", headlabel = ""];
+task                -> task                [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "task_id:id", headlabel = ""];
+task_history        -> project             [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "project_id:id", headlabel = ""];
+task_history        -> resource            [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "resource_id:id", headlabel = ""];
+task_history        -> task                [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "task_id:id", headlabel = ""];
+task_history        -> task_status         [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "task_status_id:id", headlabel = ""];
+tool_user           -> area                [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "area_id:id", headlabel = ""];
+tool_user           -> company             [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "company_id:id", headlabel = ""];
+tool_user           -> department          [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "department_id:id", headlabel = ""];
+tool_user           -> dom_function        [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "dom_function_id:id", headlabel = ""];
+
+
+
+invoice_history     -> tool_user           [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "user_id:id", headlabel = ""];
+resource            -> customer            [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "id:id", headlabel = ""];
+task_history        -> tool_user           [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "user_id:id", headlabel = ""];
+task                -> tool_user           [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "created_by:id", headlabel = ""];
+task                -> planning            [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "id:id", headlabel = ""];
+requeriment_history -> tool_user           [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "user_id:id", headlabel = ""];
+risk_history        -> tool_user           [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "user_id:id", headlabel = ""];
+invoice             -> planning            [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "id:id", headlabel = ""];
+requeriment         -> planning            [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "id:id", headlabel = ""];
+requeriment         -> customer            [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "user_id:id", headlabel = ""];
+risk                -> planning            [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "id:id", headlabel = ""];
+customer            -> tool_user           [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "id:id", headlabel = ""];
+project             -> project             [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "parent_id:id", headlabel = ""];
+project             -> planning            [color = "#595959", style = solid , arrowtail = none    , arrowhead = normal  , taillabel = "", label = "id:id", headlabel = ""];
+
+}
