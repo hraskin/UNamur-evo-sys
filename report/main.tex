@@ -1,0 +1,50 @@
+\documentclass[french,12pt]{report}
+\usepackage[french,english]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper, margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{titlesec}
+\usepackage{cite}
+\usepackage[colorlinks=true, linkcolor=black, citecolor=black, urlcolor=black]{hyperref}
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+% Style for chapter title
+\titleformat{\chapter}[hang]
+  {\normalfont\huge\bfseries}
+  {\thechapter.}{1em}
+  {} 
+
+% Metadata
+\title{
+    \includegraphics[width=0.4\textwidth]{figs/unamur_logo.png}\\[2cm]
+    \Huge Software Evolution \\[0.5cm]
+    \Large \textit{Plandora Database Reverse Engineering}\\[3cm]
+    \vfill
+}
+\author{
+    Mallory Bouchard, Robin Delvaux, Simon Karler,\\
+    Hugo Raskin, and Bénédicte Tuteka Mukuta
+}
+\date{Academic year 2026--2027}
+
+% Document
+\begin{document}
+
+% Table of contents
+\maketitle
+\tableofcontents
+\clearpage
+
+% Chapters
+\input{introduction}
+\input{step_01}
+\input{step_02}
+\input{step_03}
+\input{step_04}
+
+% Biblio
+\bibliographystyle{plain}
+\bibliography{biblio}
+
+\end{document}
