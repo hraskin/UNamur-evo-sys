@@ -1,0 +1,797 @@
+{
+  "info": {
+    "schema": "reduced_mysql.sql",
+    "sqlInspectInputs": ["pandora-queries.xml", "pandora-taa.xml"],
+    "additionalQueryAccessDetection": ["regex scripts"],
+    "tableNameRenaming": {
+      "projects": "project",
+      "projects_status": "project_status",
+      "requirements": "requeriment",
+      "requirements_status": "requeriment_status",
+      "function": "dom_function"
+    }
+  },
+  "statistics": {
+    "totalDatabaseAccessCount": 618,
+    "sqlInspectDetectedQueryCount": 603,
+    "additionalQueryAccessCount": 15,
+    "sqlInspect": {
+      "statementCount": 594,
+      "unknownOrDynamicCount": 9,
+      "queryTypes": {
+        "select": 379,
+        "delete": 87,
+        "insert": 67,
+        "update": 61,
+        "dynamic/unknown": 9
+      },
+      "complexity": {
+        "simple": 394,
+        "complex": 112,
+        "medium": 97
+      }
+    },
+    "additionalAccesses": {
+      "detectedBy": ["regex scripts"],
+      "queryTypes": {
+        "select": 15
+      },
+      "tableListClassification": {
+        "other_tables": 8,
+        "selected_tables": 7
+      },
+      "tableAccessFrequency": [
+        {
+          "table": "resource_task",
+          "accessCount": 8
+        },
+        {
+          "table": "project",
+          "accessCount": 7
+        },
+        {
+          "table": "resource_task_alloc",
+          "accessCount": 7
+        },
+        {
+          "table": "task",
+          "accessCount": 7
+        },
+        {
+          "table": "category",
+          "accessCount": 4
+        },
+        {
+          "table": "resource",
+          "accessCount": 3
+        },
+        {
+          "table": "tool_user",
+          "accessCount": 3
+        },
+        {
+          "table": "customer",
+          "accessCount": 2
+        },
+        {
+          "table": "occurrence",
+          "accessCount": 2
+        },
+        {
+          "table": "planning",
+          "accessCount": 2
+        },
+        {
+          "table": "requeriment",
+          "accessCount": 2
+        },
+        {
+          "table": "custom_node_template",
+          "accessCount": 1
+        },
+        {
+          "table": "node_template",
+          "accessCount": 1
+        },
+        {
+          "table": "requeriment_history",
+          "accessCount": 1
+        },
+        {
+          "table": "task_history",
+          "accessCount": 1
+        },
+        {
+          "table": "task_status",
+          "accessCount": 1
+        }
+      ]
+    },
+    "distribution": [
+      {
+        "file": "estimatedActualAnalysis.jrxml",
+        "accessCount": 1,
+        "queryCount": 1,
+        "detectedBy": ["regex scripts"],
+        "sourceCounts": {
+          "regex scripts": 1
+        }
+      },
+      {
+        "file": "java/com/pandora/bus/alert/ReplicateTableNotification.java",
+        "accessCount": 3,
+        "queryCount": 3,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 3
+        }
+      },
+      {
+        "file": "java/com/pandora/bus/gadget/BillableTaskHighchartGadget.java",
+        "accessCount": 1,
+        "queryCount": 1,
+        "detectedBy": ["regex scripts"],
+        "sourceCounts": {
+          "regex scripts": 1
+        }
+      },
+      {
+        "file": "java/com/pandora/bus/gadget/DefectTaskHighchartGadget.java",
+        "accessCount": 1,
+        "queryCount": 1,
+        "detectedBy": ["regex scripts"],
+        "sourceCounts": {
+          "regex scripts": 1
+        }
+      },
+      {
+        "file": "java/com/pandora/bus/gadget/Gadget.java",
+        "accessCount": 2,
+        "queryCount": 2,
+        "detectedBy": ["regex scripts"],
+        "sourceCounts": {
+          "regex scripts": 2
+        }
+      },
+      {
+        "file": "java/com/pandora/bus/gadget/KanbanLimitWIPChartGadget.java",
+        "accessCount": 1,
+        "queryCount": 1,
+        "detectedBy": ["regex scripts"],
+        "sourceCounts": {
+          "regex scripts": 1
+        }
+      },
+      {
+        "file": "java/com/pandora/bus/gadget/PredictableTaskHighchartGadget.java",
+        "accessCount": 1,
+        "queryCount": 1,
+        "detectedBy": ["regex scripts"],
+        "sourceCounts": {
+          "regex scripts": 1
+        }
+      },
+      {
+        "file": "java/com/pandora/bus/gadget/ResourceAllocationChartGadget.java",
+        "accessCount": 2,
+        "queryCount": 2,
+        "detectedBy": ["regex scripts"],
+        "sourceCounts": {
+          "regex scripts": 2
+        }
+      },
+      {
+        "file": "java/com/pandora/bus/gadget/ResourceCategoryAllocHighchartGadget.java",
+        "accessCount": 1,
+        "queryCount": 1,
+        "detectedBy": ["regex scripts"],
+        "sourceCounts": {
+          "regex scripts": 1
+        }
+      },
+      {
+        "file": "java/com/pandora/bus/gadget/ResourceProjectAllocHighchartGadget.java",
+        "accessCount": 1,
+        "queryCount": 1,
+        "detectedBy": ["regex scripts"],
+        "sourceCounts": {
+          "regex scripts": 1
+        }
+      },
+      {
+        "file": "java/com/pandora/bus/gadget/WorkflowTimeHighchartGadget.java",
+        "accessCount": 1,
+        "queryCount": 1,
+        "detectedBy": ["regex scripts"],
+        "sourceCounts": {
+          "regex scripts": 1
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/AdditionalFieldDAO.java",
+        "accessCount": 13,
+        "queryCount": 13,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 13
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/AreaDAO.java",
+        "accessCount": 6,
+        "queryCount": 6,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 6
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/ArtifactDAO.java",
+        "accessCount": 4,
+        "queryCount": 4,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 4
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/ArtifactTemplateDAO.java",
+        "accessCount": 2,
+        "queryCount": 2,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 2
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/AttachmentDAO.java",
+        "accessCount": 13,
+        "queryCount": 13,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 13
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/AttachmentHistoryDAO.java",
+        "accessCount": 2,
+        "queryCount": 2,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 2
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/CategoryDAO.java",
+        "accessCount": 8,
+        "queryCount": 8,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 8
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/CompanyDAO.java",
+        "accessCount": 5,
+        "queryCount": 5,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 5
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/CostDAO.java",
+        "accessCount": 29,
+        "queryCount": 29,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 29
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/CostStatusDAO.java",
+        "accessCount": 3,
+        "queryCount": 3,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 3
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/CustomFormDAO.java",
+        "accessCount": 6,
+        "queryCount": 6,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 6
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/CustomerDAO.java",
+        "accessCount": 10,
+        "queryCount": 10,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 10
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/CustomerFunctionDAO.java",
+        "accessCount": 5,
+        "queryCount": 5,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 5
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/DataAccess.java",
+        "accessCount": 2,
+        "queryCount": 2,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 2
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/DbQueryDAO.java",
+        "accessCount": 3,
+        "queryCount": 3,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 3
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/DepartmentDAO.java",
+        "accessCount": 1,
+        "queryCount": 1,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 1
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/DiscussionDAO.java",
+        "accessCount": 3,
+        "queryCount": 3,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 3
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/DiscussionTopicDAO.java",
+        "accessCount": 7,
+        "queryCount": 7,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 7
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/EdiDAO.java",
+        "accessCount": 3,
+        "queryCount": 3,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 3
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/EventDAO.java",
+        "accessCount": 1,
+        "queryCount": 1,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 1
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/ExpenseDAO.java",
+        "accessCount": 9,
+        "queryCount": 9,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 9
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/ExternalDataDAO.java",
+        "accessCount": 7,
+        "queryCount": 7,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 7
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/FunctionDAO.java",
+        "accessCount": 2,
+        "queryCount": 2,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 2
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/InvoiceDAO.java",
+        "accessCount": 10,
+        "queryCount": 10,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 10
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/InvoiceHistoryDAO.java",
+        "accessCount": 2,
+        "queryCount": 2,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 2
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/InvoiceStatusDAO.java",
+        "accessCount": 2,
+        "queryCount": 2,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 2
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/LeaderDAO.java",
+        "accessCount": 5,
+        "queryCount": 5,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 5
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/MetaFieldDAO.java",
+        "accessCount": 9,
+        "queryCount": 9,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 9
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/MetaFormDAO.java",
+        "accessCount": 5,
+        "queryCount": 5,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 5
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/NotificationDAO.java",
+        "accessCount": 9,
+        "queryCount": 9,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 9
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/OccurrenceDAO.java",
+        "accessCount": 24,
+        "queryCount": 24,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 24
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/OccurrenceHistoryDAO.java",
+        "accessCount": 2,
+        "queryCount": 2,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 2
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/PlanningDAO.java",
+        "accessCount": 8,
+        "queryCount": 8,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 8
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/PlanningRelationDAO.java",
+        "accessCount": 4,
+        "queryCount": 4,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 4
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/PreferenceDAO.java",
+        "accessCount": 4,
+        "queryCount": 4,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 4
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/ProjectDAO.java",
+        "accessCount": 18,
+        "queryCount": 18,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 18
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/ProjectHistoryDAO.java",
+        "accessCount": 1,
+        "queryCount": 1,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 1
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/ProjectStatusDAO.java",
+        "accessCount": 3,
+        "queryCount": 3,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 3
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/ReportDAO.java",
+        "accessCount": 46,
+        "queryCount": 46,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 46
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/ReportResultDAO.java",
+        "accessCount": 3,
+        "queryCount": 3,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 3
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/RepositoryDAO.java",
+        "accessCount": 16,
+        "queryCount": 16,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 16
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/RepositoryPolicyDAO.java",
+        "accessCount": 3,
+        "queryCount": 3,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 3
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/RequirementDAO.java",
+        "accessCount": 101,
+        "queryCount": 101,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 101
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/RequirementHistoryDAO.java",
+        "accessCount": 3,
+        "queryCount": 3,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 3
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/RequirementStatusDAO.java",
+        "accessCount": 3,
+        "queryCount": 3,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 3
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/ResourceCapacityDAO.java",
+        "accessCount": 12,
+        "queryCount": 12,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 12
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/ResourceDAO.java",
+        "accessCount": 10,
+        "queryCount": 10,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 10
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/ResourceTaskAllocDAO.java",
+        "accessCount": 6,
+        "queryCount": 6,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 6
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/ResourceTaskAllocPlannedDAO.java",
+        "accessCount": 4,
+        "queryCount": 4,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 4
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/ResourceTaskDAO.java",
+        "accessCount": 28,
+        "queryCount": 28,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 28
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/RiskDAO.java",
+        "accessCount": 11,
+        "queryCount": 11,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 11
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/RiskHistoryDAO.java",
+        "accessCount": 3,
+        "queryCount": 3,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 3
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/RiskStatusDAO.java",
+        "accessCount": 2,
+        "queryCount": 2,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 2
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/RootDAO.java",
+        "accessCount": 1,
+        "queryCount": 1,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 1
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/SurveyDAO.java",
+        "accessCount": 24,
+        "queryCount": 24,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 24
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/TaskDAO.java",
+        "accessCount": 27,
+        "queryCount": 27,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 27
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/TaskHistoryDAO.java",
+        "accessCount": 8,
+        "queryCount": 8,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 8
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/TaskNodeTemplateDAO.java",
+        "accessCount": 16,
+        "queryCount": 16,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 16
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/TaskStatusDAO.java",
+        "accessCount": 4,
+        "queryCount": 4,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 4
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/TaskTemplateDAO.java",
+        "accessCount": 3,
+        "queryCount": 3,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 3
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/UserDAO.java",
+        "accessCount": 15,
+        "queryCount": 15,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 15
+        }
+      },
+      {
+        "file": "java/com/pandora/dao/UtilDAO.java",
+        "accessCount": 1,
+        "queryCount": 1,
+        "detectedBy": ["SQL Inspect"],
+        "sourceCounts": {
+          "SQL Inspect": 1
+        }
+      },
+      {
+        "file": "projectReqAttendTime.jrxml",
+        "accessCount": 1,
+        "queryCount": 1,
+        "detectedBy": ["regex scripts"],
+        "sourceCounts": {
+          "regex scripts": 1
+        }
+      },
+      {
+        "file": "projectReqPriority.jrxml",
+        "accessCount": 1,
+        "queryCount": 1,
+        "detectedBy": ["regex scripts"],
+        "sourceCounts": {
+          "regex scripts": 1
+        }
+      },
+      {
+        "file": "web/jsp/showAllRequirement.jsp",
+        "accessCount": 1,
+        "queryCount": 1,
+        "detectedBy": ["regex scripts"],
+        "sourceCounts": {
+          "regex scripts": 1
+        }
+      }
+    ]
+  }
+}
