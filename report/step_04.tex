@@ -1,1 +1,72 @@
 \chapter{Étape 4}
+
+La section suivante décrit les résultats d'une analyse de qualité sur la base de données. 
+Les résultats sont présentés en premier lieu pour la structure et le schéma de la base de données, et dans un deuxième temps pour la manipulation de la base de données par le programme.
+
+\section{Schéma de Base de Données}
+
+Dans l'ensemble nous reconnaissons la qualité du schéma dans sa décompossion actuelle, rendant la compréhension des différents groupes thématique claires. Cependant, nous avons identifié différentes éléments qui pourrait être amélioré et que nous décrivons ci-dessous.
+
+\subsection{Type des Colonnes}
+
+Concernant les types de colonnes, nous avons pu observer certaines inconsistances entre les différents colonnes.
+Par exemple, pour la répresentation des textes, des varchar sont utilisés avec différentes tailles arbitraire, notamment 1, 2, 10, 30, 40, 60, 100, 200. 
+Ces varchar sont utilisées en complément des types char ou encore text. 
+Autant, ces différences de capacité peuvent représenter des optimisations mémoires, mais ces inconsistances créé aussi une sémantique implicité qu'il n'est pas évidente à comprendre de prime abord.
+
+Un deuxième point concernant le type des colonnes, certaines indiquent précisement si elles sont nullables ou pas, quand d'autres n'imposse aucune condition et utilise la valeur par défaut du SGBD.
+Au nouvelle fois, ces inconsistances créé une sémantique implicite rendant l'utilisation plus difficile. La valeur par défaut peut également être différente en fonction du SGBD.
+Deux pistes d'amélioration pour ces inconsistances, consiteraient à documenter les choix et justifications pour les différentes inconsistances ou alors de modifier le schéma afin d'uniformer les types des colonnes.
+
+\subsection{Nom des Tables}
+
+Le schéma est dévisé en différente partie thématique utilisant une sémantique communes. Par exemple on peut retrouver un groupe thématique pour les factures \textit{invoice} avec des sous tables contenant des informations spécifique, comme \textit{invoice\_status} ou \textit{invoice\_history}. Cette même logique est répétée pour \textit{resource}, \textit{task}, \textit{risk} et pour \textit{requirement}. Cette sémantique commune facilite la lecture et la compréhension, et permet de passer d'un groupe thématique à l'autre plus facilement.
+
+Les noms employés pour le reste des tables sont claires et représentatif des données qu'on s'attend à retrouver. Cependant, concernant la table des utilisateurs, nommées \textit{tool\_user}, nous reconnaissons avoir été suppris par cette appelation. Cette dernière étant en réalité à la base d'une chaine de spécificiction que nous détaillerons dans la section suivante.
+
+\subsection{Table Utilisateur}
+
+La table des utilisateurs \textit{tool\_user} représente la classe mère d'une chaine de spécification définissant différent niveaux d'implication sur un projet. Cette chaine partant de \textit{tool\_user}, va ensuite vers \textit{customer} (une personne lié à un projet et pouvant émettre des \textit{requirement}), va ensuite vers \textit{resource} (personne travaillant sur le projet et réalisant des tâches), puis vers \textit{leader} (chef d'équipe) et finalement vers \textit{root} (entité au sommet du projet). Bien que les tables \textit{leader} et \textit{root} n'étaient pas inclue dans notre sélection de table, elles repréesentent des éléments clés de cette chaine et sont donc inclues ici. 
+
+Au total, nous avons donc identifié une chaine de spécificiation à 5 niveaux. Bien que chaque niveau représent une sous-type précis nous reconniassons également une certaine complexité dans la compréhension de cette dernière.
+
+Nous recommenderions dans un premier temps de bien documenter les différentes spécificiations et les cas précis qu'elles engloblent. Dans un deuxième temps, il serait peut-être adéquat de refactor la chaine en utilisant des systèmes de rôle et de permission. Bien qu'un système de rôle et de permission puissent augmenter la complexité de la logique logiciel, nous pensons que ça permettera de simplifier le schéma et de faciliter la compréhension.
+
+\subsection{Dépendance Tables Principales}
+
+Concernant les dépendances entre les tables, nous avons identifié des tables comme \textit{project} qui contient un grand nombre de dépendance lié aux clés étrangères. La table \textit{project} contient rien qu'à elle seul 17 dépendances. Bien qu'il soit logique de retrouver un tel nombre de dépendance pour une table aussi importante. Nous reconniassons également que c'est dépendance peuvent créé une difficulté de compréhension, ou encore des difficulté à modifier le schéma. Il serait potentiellement intéressant de diviser la table projet en sous tables conpremenent différents groupes d'information ce qui permetterait de réduire le nombre de dépendance totale.
+
+Un autre type de dépendance est lié à la table \textit{planning} super-type de 5 tables différentes : \textit{requirement}, \textit{category}, \textit{invoice}, \textit{task} et \textit{risk}. Bien que cet héritage permet d'enrichir les tables avec des informations lies aux échéances, ce dernier peut également augmenter la dépendance à la table planning et compliqué la compréhension de l'ensemble. Une nouvelle fois des techniques de refactoring permettant de diviser l'information pourrait permettant de réduire ces dépendances.
+
+
+
+\section{Manipulation de la Base De Données}
+
+Nous passons maintenant à l'analyse qualité de la manipulation de la base de données. Nous avons identifié différente bonnes partiques et d'autres éléments qui pourrait servir de piste d'amélioration. Les différents éléments sont précisés ci-dessous.
+
+\subsection{Architecture En Couches}
+
+Le code source est divisé en différente couche logiciel permettant de séparer les responsabilités. Le code défini une couche DAO (Data Access Object), ainsi qu'une couche DTO (Data Transfert Object). La couche DAO défini une classe DAO par table et défini toutes les opérations sur la manipulation de donneés. La couche DTO quand à elle défini une classe par table et permet de transformer les objects de la couche métier de l'application vers des objects manipulable par la base de données.
+
+Cette séparation en couche et la séapration des responsabilités respectent les bonnes pratiques d'ingénire logiciel, tout en facilitant l'évolution du code source.
+
+\subsection{Requêtes Parametrées}
+
+Une pratique indépensable dans la manipulation d'input utilisateur à insérer dans une base de données est son traitement afin d'éviter les attaques de type \textbf{injection SQL}. Cette partique demande notamment d'utiliser des \textit{prepare statement} pour la prépration des réquètes SQL. L'analyse du code source de Plandora révèle bien l'utilisation de cette pratique dans le code source. Cet élément est évidement une qualité importante à mettre en valeur.
+
+
+\subsection{Classe D'Accès Commune}
+
+Concernant la gestion de la connexion vers le SGBD, le source code défini la classe \textit{DataAccess} qui maintiant et gére cette connexion. Cette classe est alors hérité par tous les DAO du code source permettant aux classe DAO d'utiliser la connexion définie pour l'exécution des requètes définie par le DAO. 
+
+Comme mentionné ci-dessus, la connexion au SGBD est gérée entièrement par l'object \textit{DataAccess}, l'accès est délors géré de manière manuelle par la classe. La seule piste d'amélioration concernant ce point serait l'utilisation d'un ORM afin de délégué cette connexion au ORM directement. Nous nottons cependant que l'utilisation du ORM apporte d'autre inconvenient comme par exemple le risque de désynchroniser le mapping entre l'objet source et l'objet en base de données.
+
+\subsection{Requéte Select}
+
+Le projet utilise assez logiquement des requètes de type select. Dans un premier temps nous reconnaissons la qualité du source code de définir très peu de requêter de type \texttt{select *}, seulement 3 dans le code source. Ne pas utilisé de select générique évite de casser le code source si la table évolue (par exemple obtenir 3 champs alors que le code en attend 2). Définir explictement ce qu'on attend en réponse d'un select est aussi une bonne pratique qui permet d'expliciter le résultat d'une requète. 
+
+Un autre point plus critique sur l'utilisation des requètes select est que nous avons identifié plusieurs requète effectuant un grand nombre de jointure, mélangeant les jointure à gauche ou à droite. Ces requètes quoique limitant le nombre d'accès à la base de donnée, sont difficile à lire et à comprendre. Nous recommenderions de séparer ces requêtes en plusieurs requètes select ce qui permet de faciliter la lecture même si elles augmentent le nombre d'accès à la base de données.
+
+\subsection{Suppression En Cascade}
+
+Le code source dans la couche DAO défini explictement les tables à nettoyer lors d'une suppression dans la table. Les clès étrangères ne sont pas non plus définie avec un \texttt{DELETE ON CASCADE;}. Le code source défini alors explictement les comment les suppressions doivent être gérée. Bien qu'il puisse être justifié de définir manuellement les suppressions, ça peut également être délicat dans le cas d'un oublie. Nous recommenderions de laisser cette responsabilités au SGBD au lieu de gérer manuellement dans le code.

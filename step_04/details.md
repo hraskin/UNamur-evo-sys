@@ -1,1 +1,1 @@
-+ bizarre schéma, plusieurs type pour la même chose (varchar, text), (date, timestamp), parfois précise null, not null, parfois ne met rien
+Voir la section spécifique dans le rapport.

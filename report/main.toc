@@ -6,6 +6,17 @@
 \contentsline {section}{\numberline {2.3}Schéma Physique}{3}{section.2.3}%
 \contentsline {section}{\numberline {2.4}Schéma Logique}{3}{section.2.4}%
 \contentsline {section}{\numberline {2.5}Schéma Conceptuel}{3}{section.2.5}%
-\contentsline {chapter}{\numberline {3}Étape 2}{4}{chapter.3}%
-\contentsline {chapter}{\numberline {4}Étape 3}{5}{chapter.4}%
-\contentsline {chapter}{\numberline {5}Étape 4}{6}{chapter.5}%
+\contentsline {chapter}{\numberline {3}Étape 2}{5}{chapter.3}%
+\contentsline {chapter}{\numberline {4}Étape 3}{6}{chapter.4}%
+\contentsline {chapter}{\numberline {5}Étape 4}{7}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Schéma de Base de Données}{7}{section.5.1}%
+\contentsline {subsection}{\numberline {5.1.1}Type des Colonnes}{7}{subsection.5.1.1}%
+\contentsline {subsection}{\numberline {5.1.2}Nom des Tables}{7}{subsection.5.1.2}%
+\contentsline {subsection}{\numberline {5.1.3}Table Utilisateur}{8}{subsection.5.1.3}%
+\contentsline {subsection}{\numberline {5.1.4}Dépendance Tables Principales}{8}{subsection.5.1.4}%
+\contentsline {section}{\numberline {5.2}Manipulation de la Base De Données}{8}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Architecture En Couches}{9}{subsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.2.2}Requêtes Parametrées}{9}{subsection.5.2.2}%
+\contentsline {subsection}{\numberline {5.2.3}Classe D'Accès Commune}{9}{subsection.5.2.3}%
+\contentsline {subsection}{\numberline {5.2.4}Requéte Select}{9}{subsection.5.2.4}%
+\contentsline {subsection}{\numberline {5.2.5}Suppression En Cascade}{10}{subsection.5.2.5}%
