@@ -14,16 +14,16 @@ Par exemple, pour la représentation des textes, des varchar sont utilisés avec
 Ces varchar sont utilisés en complément des types char ou text. 
 Bien que ces différences de capacité puissent représenter des optimisations mémoire, ces incohérences créent aussi une sémantique implicite qui n'est pas évidente de prime abord.
 
-Un deuxième point concerne la précision des colonnes nullables ou non (\texttt{null} ou \texttt{not null}), tandis que d'autres n'imposent aucune contrainte et utilisent la valeur par défaut du SGBD.
+Un deuxième point concerne la précision des colonnes nullables ou non (\texttt{null} ou \texttt{not null}), tandis que d'autres n'imposent aucune contrainte et utilisent la valeur par défaut du SGBD (Système de Gestion de Base de Données).
 À nouveau, ces incohérences créent une sémantique implicite, ce qui complique l'utilisation. La valeur par défaut peut aussi varier selon le SGBD.
 
-Deux pistes d'amélioration pour ces incohérences consisteraient à documenter les choix et justifications pour les différentes incohérences ou alors à modifier le schéma afin d'uniformer les types des colonnes.
+Deux pistes d'amélioration pour ces incohérences consisteraient à documenter les choix et justifications pour les différentes incohérences ou alors à modifier le schéma afin d'uniformiser les types des colonnes.
 
 \subsection{Nom des Tables}
 
 Le schéma est divisé en parties thématiques utilisant une sémantique commune. Par exemple, on retrouve un groupe thématique pour les factures \textit{invoice}, avec des sous-tables regroupant des informations spécifiques, comme \textit{invoice\_status} ou \textit{invoice\_history}. Cette même logique se répète pour \textit{resource}, \textit{task}, \textit{risk} et \textit{requirement}. Cette sémantique commune facilite la lecture et la compréhension et permet de passer plus facilement d'un groupe thématique à l'autre.
 
-Les noms utilisés pour le reste des tables sont clairs et reflètent les données qu'on s'attend à y trouver. Cependant, concernant la table des utilisateurs, nommée \textit{tool\_user}, nous reconnaissons avoir été surpris par cette appellation. Cette dernière s'inscrit en réalité dans une chaîne de spécifications que nous détaillerons dans la section suivante. Une autre preuve de l'ambiguïté de l'appellation est que, dans le code source lui-même, la classe DAO est simplement appelée \textit{UserDAO}. Une suggestion serait de renommer la table avec un nom moins ambigu.
+Les noms utilisés pour le reste des tables sont clairs et reflètent les données qu'on s'attend à y trouver. Cependant, concernant la table des utilisateurs, nommée \textit{tool\_user}, nous reconnaissons avoir été surpris par cette appellation. Cette dernière s'inscrit en réalité dans une chaîne de spécifications que nous détaillerons dans la section suivante. Une autre preuve de l'ambiguïté de l'appellation est que, dans le code source lui-même, la classe représentant les \textit{tool\_user} est simplement référencée par \textit{User}. Une suggestion serait de renommer la table avec un nom moins ambigu.
 
 \subsection{Table Utilisateur}
 
@@ -59,7 +59,7 @@ Une pratique indispensable dans la manipulation des entrées utilisateur à ins�
 
 Concernant la gestion de la connexion vers le SGBD, le code source définit la classe \textit{DataAccess} qui maintient et gère cette connexion. Tous les DAO héritent de cette classe, ce qui leur permet d'utiliser la connexion pour exécuter leurs requêtes.
 
-Comme mentionné ci-dessus, l'objet \textit{DataAccess} gère entièrement la connexion au SGBD. La classe gère alors manuellement l'accès. La seule piste d'amélioration concernant ce point serait l'utilisation d'un ORM afin de déléguer cette connexion à l'ORM directement. Nous notons cependant que l'utilisation d'un ORM apporte d'autres inconvénients, comme le risque de désynchroniser le mapping entre l'objet source et l'objet en base de données.
+Comme mentionné ci-dessus, l'objet \textit{DataAccess} gère entièrement la connexion au SGBD. La classe gère alors manuellement l'accès. La seule piste d'amélioration concernant ce point serait l'utilisation d'un ORM (Object-Relational Mapping) afin de déléguer cette connexion à l'ORM directement. Nous notons cependant que l'utilisation d'un ORM apporte d'autres inconvénients, comme le risque de désynchroniser le mapping entre l'objet source et l'objet en base de données.
 
 \subsection{Requête Select}
 
