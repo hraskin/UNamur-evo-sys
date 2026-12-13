@@ -10,3 +10,4 @@ This repository contains the analysis of *plandora*, a time management applicati
 - **step_02:** folder containing data for the step 2
 - **step_03:** folder containing data for the step 3
 - **step_04:** folder containing data for the step 4
+- **report:** folder containing the Latex report
