@@ -1,12 +1,166 @@
 \chapter{Étape 1}
 
+Ce chapitre présente les résultats de la première étape du projet.
+
 \section{Description de l'Application}
+
+Plandora est une application de gestion de projet. Elle permet de planifier et de suivre les tâches pour mesurer l'avancement du projet. L'application permet également à un client de se connecter et d'ajouter des exigences au projet. Plus précisément, la liste des fonctionnalités inclues, par exemple: 
+
+\begin{itemize}
+    \item des diagrammes de Gantt,
+    \item des bases de connaissances, 
+    \item des tableaux Agile, 
+    \item de la gestion des risques, ou encore,
+    \item des TODO listes pour les ressources d'un projet.
+\end{itemize}
+
+
+D'un point de vue technique, la Table~\ref{tab:plandora-loc} estime le nombre de lignes de code par langage.
+
+
+\begin{table}[htbp]
+  \centering
+  \begin{tabular}{lr}
+    \toprule
+    Langage & Lignes non vides \\
+    \midrule
+    Java & 109\,600 \\
+    JSP & 15\,700 \\
+    JavaScript & 5\,500 \\
+    SQL & 2\,200 \\
+    CSS & 1\,800 \\
+    \midrule
+    \textbf{Total} & $\boldsymbol{\approx}$ \textbf{134\,900} \\
+    \bottomrule
+  \end{tabular}
+  \caption{Estimation du nombre de lignes de code non vides de Plandora.}
+  \label{tab:plandora-loc}
+\end{table}
+
+L'application utilise une architecture classique: frontend, backend et base de données. Le frontend utilise \textbf{JavaServer Pages (JSP)}, une technologie Java pour construire des pages web dynamiques côté serveur. Le code du frontend contient 4 dossiers: le code JSP, le code CSS, le code JavaScript, ainsi qu'un dossier pour les images.
+
+Le backend, quant à lui, est écrit en Java et structuré en couches. Lorsqu’une requête utilisateur arrive, elle est transmise à la couche BUS, qui contient les règles de gestion. La couche BUS utilise alors les couches DAO (Data Access Object), qui contiennent le code pour interroger la base de données. Entre les couches, les données circulent via des TO (Transfer Object). 
+
+Enfin, le fichier \textit{mysql.sql} décrit le schéma de la base de données, qui comprend 84 tables. Ce dernier décrit un certain nombre de clés étrangères, que nous ignorons dans le cadre du projet. Cependant, ces dernières seront tout de même utilisées afin de déterminer la qualité de notre analyse.
 
 \section{Sous-ensemble de Tables}
 
+Pour l'analyse de Database Reverse Engineering, nous avons initialement choisi le sous-ensemble de tables suivant:
+
+\begin{itemize}
+  \item area
+  \item category 
+  \item company
+  \item customer
+  \item customer\_function
+  \item department
+  \item dom\_function (renommé)
+  \item invoice
+  \item invoice\_item
+  \item invoice\_history
+  \item invoice\_status
+  \item projects
+  \item projects\_status 
+  \item report
+  \item requirements
+  \item requirements\_status
+  \item requeriment\_history
+  \item resource
+  \item resource\_capacity
+  \item resource\_task
+  \item risk
+  \item risk\_history
+  \item risk\_status
+  \item task
+  \item task\_history
+  \item tool\_user
+  \item planning
+  \item project\_report (ajouté)
+  \item task\_status (ajouté)
+\end{itemize}
+
+Nous avons cependant modifié ce sous-ensemble pour plusieurs raisons. Tout d'abord, la colonne \textit{function} a été renommée en \textit{dom\_function}. En effet, dans la version actuelle de MySQL, le nom \textit{function} est devenu réservé par le SGBD (système de gestion de base de données). Sans ce renommage, il n'était pas possible de créer la base de données de manière cohérente (la table \textit{function} ne se créant pas).
+
+Ensuite, nous avons ajouté les tables \textit{project\_report} et \textit{task\_status}. La première a été ajoutée, car après analyse elle nous semble être une dimension importante de la gestion d'un projet. La deuxième a été ajoutée par cohérence avec les autres groupes thématiques (e.g., \textit{risk}, \textit{requirements}, \textit{invoice}, \textit{project}) qui disposent tous d'une table reprenant les statuts.
+
+C'est sur cet ensemble final que l'analyse a été effectuée.
+
+
 \section{Schéma Physique}
 
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{../step_01/schema_physic/physic_diagram.png}
+    \caption{Schéma conceptuel}
+    \label{fig:physique}
+\end{figure}
+
+La Figure~\ref{fig:physique} présente le schéma physique extrait de la base de données. Le lecteur est invité à s'assurer que les tables listées dans la section précédente se retrouvent bien dans le schéma physique.
+
 \section{Schéma Logique}
+
+En partant du schéma physique, présenté dans la section précédente, nous dérivé les relations logiques en trois étapes : matching de noms, exploration du code source, et via une analyse par LLM. La Figure~\ref{fig:logique} présente le schéma logique final après l'utilisation des trois techniques.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{../step_01/schema_logic/logical_schema.pdf}
+    \caption{Schéma conceptuel}
+    \label{fig:logique}
+\end{figure}
+
+
+\subsection{Matching de Noms}
+
+Cette technique utilise un simple matching par noms dans deux tables. Par exemple, dans la cas d'une table \textit{User} et \textit{Order}, si \textit{Order} contient une colonne \textit{UserId}, nous considerons la présence d'une relation logique entre les deux tables. 
+
+La Table...
+
+\begin{landscape}
+\footnotesize
+\begin{longtable}{l C{2.4cm} C{2.4cm} L{7cm} L{7cm}}
+\toprule
+\textbf{Table} & \textbf{Outcoming (found/expected)} & \textbf{Incoming (found/expected)} & \textbf{Missing outcoming} & \textbf{Missing incoming} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+\texttt{project} & 2/4 & 13/13 & \texttt{project $\to$ project}\newline \texttt{project $\to$ planning} & / \\ \midrule
+\texttt{project\_status} & 0/0 & 1/1 & / & / \\ \midrule
+\texttt{company} & 0/0 & 2/2 & / & / \\ \midrule
+\texttt{tool\_user} & 4/4 & 0/4 & / & \texttt{task\_history $\to$ tool\_user}\newline \texttt{requirement\_history $\to$ tool\_user}\newline \texttt{requirement $\to$ tool\_user}\newline \texttt{customer $\to$ tool\_user} \\ \midrule
+\texttt{dom\_function} & 0/0 & 3/3 & / & / \\ \midrule
+\texttt{customer} & 2/3 & 1/2 & \texttt{customer $\to$ tool\_user} & \texttt{resource $\to$ customer} \\ \midrule
+\texttt{customer\_function} & 0/0 & 3/3 & / & / \\ \midrule
+\texttt{department} & 0/0 & 1/1 & / & / \\ \midrule
+\texttt{area} & 0/0 & 1/1 & / & / \\ \midrule
+\texttt{planning} & 0/0 & 0/4 & / & \texttt{task $\to$ planning}\newline \texttt{invoice $\to$ planning}\newline \texttt{project $\to$ planning}\newline \texttt{requirement $\to$ planning} \\ \midrule
+\texttt{category} & 1/1 & 7/7 & / & / \\ \midrule
+\texttt{requirement} & 3/5 & 2/2 & \texttt{requirement $\to$ planning}\newline \texttt{requirement $\to$ tool\_user} & / \\ \midrule
+\texttt{requirement\_status} & 0/0 & 2/2 & / & / \\ \midrule
+\texttt{requirement\_history} & 2/3 & 0/0 & \texttt{requirement\_history $\to$ tool\_user} & / \\ \midrule
+\texttt{risk} & 1/1 & 3/3 & / & / \\ \midrule
+\texttt{risk\_status} & 0/0 & 2/2 & / & / \\ \midrule
+\texttt{risk\_history} & 3/3 & 0/0 & / & / \\ \midrule
+\texttt{task} & 4/5 & 2/2 & \texttt{task $\to$ planning} & / \\ \midrule
+\texttt{task\_status} & 0/0 & 2/2 & / & / \\ \midrule
+\texttt{task\_history} & 4/6 & 0/0 & \texttt{task\_history $\to$ tool\_user}\newline \texttt{task\_history $\to$ resource\_task} & / \\ \midrule
+\texttt{resource} & 1/2 & 3/5 & \texttt{resource $\to$ customer} & \texttt{resource\_capacity $\to$ resource} (double)\newline \texttt{resource\_task $\to$ resource} (double) \\ \midrule
+\texttt{resource\_capacity} & 2/3 & 0/0 & \texttt{resource\_capacity $\to$ resource} (double) & / \\ \midrule
+\texttt{resource\_task} & 4/5 & 0/1 & \texttt{resource\_task $\to$ resource} (double) & \texttt{task\_history $\to$ resource\_task} \\ \midrule
+\texttt{report} & 2/2 & 1/1 & / & / \\ \midrule
+\texttt{project\_report} & 2/2 & 0/0 & / & / \\ \midrule
+\texttt{invoice} & 3/4 & 2/2 & \texttt{invoice $\to$ planning} & / \\ \midrule
+\texttt{invoice\_item} & 1/1 & 0/0 & / & / \\ \midrule
+\texttt{invoice\_status} & 0/0 & 2/2 & / & / \\ \midrule
+\texttt{invoice\_history} & 3/3 & 0/0 & / & / \\
+\end{longtable}
+\end{landscape}
+
+\subsection{Exploration du Code Source}
+
+
+\subsection{Analyse Par LLM}
 
 \section{Schéma Conceptuel}
 
