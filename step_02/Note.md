@@ -53,9 +53,7 @@ task_history:
 
 requirements
 
--
-
-Counts: 6
+`project`, `requeriment`, `task`, and `invoice` share `planning.id` as a parent relationship (`id` is a foreign key to `planning.id`).
 
 #### Others Constraints
 
