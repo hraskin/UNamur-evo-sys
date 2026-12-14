@@ -3,7 +3,7 @@
 Chaque scénario décrit un changement dans la base de données et son impact sur le code.
 
 - [01 – Renommer la colonne du numéro de téléphone des utilisateurs](SCENARIO-01.md)
-- [02 – Renommer la colonne du jour du mois dans la table des capacités de travail](SCENARIO-02.md)
+- [02 – Renommer la colonne du jour du mois dans la table des capacités](SCENARIO-02.md)
 - [03 – Supprimer la province de la fiche société](SCENARIO-03.md)
 - [04 – Renommer la colonne du bon de commande et retirer le contact de la facture](SCENARIO-04.md)
 - [05 – Retrouver les tâches parentes à partir de leurs sous-tâches](SCENARIO-05.md)

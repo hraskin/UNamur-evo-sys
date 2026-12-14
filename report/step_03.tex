@@ -1,1 +1,1174 @@
 \chapter{Étape 3}
+
+\section{Présentation des scénarios}
+
+Cette étape décrit dix scénarios d'évolution du schéma de Plandora 1.14.0.
+Chaque scénario part d'un changement dans la base de données et précise son impact sur le code de l'application.
+Pour chacun, nous indiquons la modification du schéma, les fichiers à adapter dans la couche d'accès aux données (DAO), puis les changements facultatifs qui ne touchent que la forme.
+Les scénarios sont présentés dans l'ordre, et la conclusion les regroupe selon la nature du changement~: les renommages, les suppressions, les refontes structurelles et la migration des données.
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabularx}{\textwidth}{@{}c Y@{}}
+        \toprule
+        \textbf{Scénario} & \textbf{Objet} \\
+        \midrule
+        \code{01} & Renommer la colonne du numéro de téléphone des utilisateurs \\
+        \code{02} & Renommer la colonne du jour du mois dans les capacités \\
+        \code{03} & Supprimer la province de la fiche société \\
+        \code{04} & Renommer le bon de commande et retirer le contact de la facture \\
+        \code{05} & Retrouver les tâches parentes à partir de leurs sous-tâches \\
+        \code{06} & Réunir le jour, le mois et l'année dans une seule date \\
+        \code{07} & Enregistrer les prix des factures avec deux décimales \\
+        \code{08} & Enregistrer les impacts d'un risque et garder son historique \\
+        \code{09} & Donner un numéro à chaque affectation de tâche \\
+        \code{10} & Réunir les demandes, les tâches et leurs historiques \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Liste des scénarios d'évolution}
+    \label{tab:scenarios}
+\end{table}
+
+Le scénario 06 reprend le renommage du scénario 02.
+Le scénario 10 s'appuie sur les scénarios 05 et 09.
+Le scénario 08 a été rédigé avec l'aide d'une IA générative, afin d'avoir un point de comparaison.
+
+
+\section{Scénario 01 : renommer le téléphone de l'utilisateur}
+
+
+\subsection{Changement dans le schéma}
+
+La colonne \code{phone} de la table \code{tool_user} devient \code{phone_number}.
+
+\begin{lstlisting}[language=SQL]
+ALTER TABLE tool_user CHANGE phone phone_number varchar(20);
+\end{lstlisting}
+
+\subsection{Impact sur le code}
+
+Une recherche globale (\code{Ctrl+Shift+F}) dans le code source a permis d'identifier les occurrences suivantes.
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabularx}{\textwidth}{@{}T N Y@{}}
+        \toprule
+        \textbf{Fichier} & \textbf{Lignes} & \textbf{Contenu} \\
+        \midrule
+        \code{UserDAO.java} & 63, 94, 127, 195, 396, 452, 513 & Requêtes \code{SELECT}, \code{INSERT} et \code{UPDATE} utilisant \code{phone} \\
+        \code{LeaderDAO.java} & 69, 121, 172 & \code{u.phone} dans les jointures \\
+        \code{CustomerDAO.java} & 112, 180, 210, 240, 273 & \code{u.phone} dans les jointures \\
+        \code{ResourceDAO.java} & 214, 264, 314, 345 & \code{u.phone} dans les jointures \\
+        \code{RootDAO.java} & 30 & \code{u.PHONE} \\
+        \code{UserDAO.java} & 553 & \code{rs.getString("phone")}, libellé de colonne du \code{ResultSet} \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Modifications obligatoires dans la couche DAO}
+\end{table}
+
+Toutes ces occurrences doivent être remplacées par \code{phone_number} ou \code{u.phone_number}, selon le contexte.
+
+\leadin{Modification optionnelle.}
+La couche DAO fait office de couche d'abstraction entre le modèle Java et le schéma SQL~: le changement de nom de la colonne n'a aucun impact sur les couches supérieures.
+Il serait également possible de renommer la propriété Java \code{phone} en \code{phoneNumber} dans l'ensemble du projet, par souci de cohérence.
+Cette modification est purement superficielle et concernerait environ quinze fichiers supplémentaires.
+
+\subsection{Synthèse}
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabularx}{\textwidth}{@{}Y c@{}}
+        \toprule
+        \textbf{Élément} & \textbf{Modification nécessaire} \\
+        \midrule
+        Table \code{tool_user} & Oui \\
+        Script DDL \code{original_mysql.sql} & Oui \\
+        Requêtes SQL dans les DAO & Oui \\
+        Renommage Java \code{phone} en \code{phoneNumber} & Optionnel \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Scénario 01 : synthèse}
+\end{table}
+
+Le renommage de \code{tool_user.phone} en \code{phone_number} est donc un changement limité à la base de données et à la couche DAO.
+
+
+\section{Scénario 02 : renommer le jour du mois des capacités}
+
+
+\subsection{Changement dans le schéma}
+
+La colonne \code{cap_day} contient le jour du mois~; elle devient \code{day_of_month}.
+Elle fait partie de la clé primaire qui identifie une ressource, un projet et une date.
+
+\begin{lstlisting}[language=SQL]
+ALTER TABLE resource_capacity CHANGE cap_day day_of_month int(2) NOT NULL;
+\end{lstlisting}
+
+Sur une base existante, MySQL met aussi la clé à jour.
+Dans les scripts de création, il faut remplacer \code{cap_day} à deux endroits~: dans la liste des colonnes et dans la clé \code{pk_resource_capacity}.
+
+\subsection{Impact sur le code}
+
+En cherchant le mot entier \code{cap_day}, les dix résultats du code Java se trouvent tous dans \code{ResourceCapacityDAO.java}.
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabularx}{\textwidth}{@{}T N Y@{}}
+        \toprule
+        \textbf{Fichier} & \textbf{Lignes} & \textbf{Contenu} \\
+        \midrule
+        \code{ResourceCapacityDAO.java} & 103, 105 & Lire la capacité d'une ressource pour un jour donné \\
+        \code{ResourceCapacityDAO.java} & 152, 155 & Lire et trier les capacités par date~; dans cette requête, \code{rc.cap_day} devient \code{rc.day_of_month} \\
+        \code{ResourceCapacityDAO.java} & 211, 213 & Trouver la capacité la plus récente \\
+        \code{ResourceCapacityDAO.java} & 236 & Enregistrer le jour dans l'\code{INSERT} \\
+        \code{ResourceCapacityDAO.java} & 265, 294 & Retrouver la bonne date dans l'\code{UPDATE} et le \code{DELETE} \\
+        \code{ResourceCapacityDAO.java} & 338 & Lire le jour avec \code{getInteger(rs, "day_of_month")} \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Modifications obligatoires dans la couche DAO}
+\end{table}
+
+\leadin{Modification optionnelle.}
+Le DAO peut lire \code{day_of_month} et passer sa valeur à \code{setDay}.
+Renommer aussi \code{day} en \code{dayOfMonth} dans \code{ResourceCapacityTO.java} est un choix~; il faut alors chercher \code{getDay} et \code{setDay} pour adapter leurs appels dans le DAO et dans \code{ResCapacityEditAction.java}.
+
+\subsection{Synthèse}
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabularx}{\textwidth}{@{}Y c@{}}
+        \toprule
+        \textbf{Élément} & \textbf{Modification nécessaire} \\
+        \midrule
+        Table \code{resource_capacity} et clé primaire & Oui \\
+        Scripts \code{original_mysql.sql}, \code{reduced_mysql.sql} et \code{physic_script.sql} & Oui \\
+        Requêtes et lecture du jour dans le DAO & Oui \\
+        Renommage de \code{day} en Java & Optionnel \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Scénario 02 : synthèse}
+\end{table}
+
+Une seule classe Java utilise le nom SQL du jour~: c'est dans cette classe qu'il faut adapter la lecture, le tri et l'enregistrement des capacités.
+
+
+\section{Scénario 03 : supprimer la province de la fiche société}
+
+
+\subsection{Changement dans le schéma}
+
+On retire la colonne \code{state_province} de la table \code{company}.
+Les provinces déjà saisies seront effacées~; la première requête compte les sociétés pour lesquelles ce champ est rempli.
+
+\begin{lstlisting}[language=SQL]
+SELECT COUNT(*) AS societes_avec_province
+FROM company
+WHERE NULLIF(TRIM(state_province), '') IS NOT NULL;
+
+ALTER TABLE company DROP COLUMN state_province;
+\end{lstlisting}
+
+\subsection{Impact sur le code}
+
+Dans IntelliJ, sur \code{getStateProvince()} de \code{CompanyTO.java} (ligne 76), la fonction \emph{Find Usages} retrouve les deux appels de \code{CompanyDAO} qui enregistrent la province (lignes 70 et 92).
+La recherche sur \code{setStateProvince} (ligne 79) mène à la lecture de \code{"state_province"} dans \code{CompanyDAO}, ligne 127.
+Il faut suivre les appels dans \code{CompanyAction} jusqu'au formulaire~: dans \code{manageCompany.jsp}, le champ s'appelle \code{property="stateProvince"} (ligne 84) et son libellé se trouve juste au-dessus (ligne 82).
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabularx}{\textwidth}{@{}T N Y@{}}
+        \toprule
+        \textbf{Fichier} & \textbf{Lignes} & \textbf{Contenu} \\
+        \midrule
+        \code{CompanyDAO.java} & 21, 43, 127 & Retirer la province des deux \code{SELECT} et de la lecture du résultat \\
+        \code{CompanyDAO.java} & 62, 70, 85, 92, 94 & Retirer la colonne, son \code{?} et l'appel à \code{setString} dans l'\code{INSERT} et l'\code{UPDATE}~; dans l'\code{UPDATE}, le numéro de la société passe de la huitième à la septième place \\
+        \code{CompanyAction.java} & 160, 172 & Retirer la copie de la province entre la fiche et l'objet Java \\
+        \code{manageCompany.jsp} & 84 & Enlever le champ de saisie et son libellé \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Modifications obligatoires dans la couche DAO}
+\end{table}
+
+\leadin{Vérification.}
+Ouvrir deux sociétés et changer la ville de la seconde.
+En rouvrant les fiches, seule la seconde doit afficher la nouvelle ville, ce qui permet de vérifier que l'\code{UPDATE} utilise le bon numéro de société.
+
+\leadin{Modification optionnelle.}
+On peut aussi retirer \code{stateProvince} de \code{CompanyTO.java} et de \code{CompanyForm.java}, puis supprimer la traduction du libellé.
+
+\subsection{Synthèse}
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabularx}{\textwidth}{@{}Y c@{}}
+        \toprule
+        \textbf{Élément} & \textbf{Modification nécessaire} \\
+        \midrule
+        Table \code{company} et scripts de création & Oui \\
+        Lecture et écriture de la société & Oui \\
+        Fiche société et code qui la remplit & Oui \\
+        Suppression des méthodes Java devenues inutiles & Optionnel \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Scénario 03 : synthèse}
+\end{table}
+
+Il faut retirer la province de l'écran et des requêtes qui enregistrent la société.
+
+
+\section{Scénario 04 : renommer le bon de commande et retirer le contact de la facture}
+
+
+\subsection{Changement dans le schéma}
+
+Le numéro de bon de commande, \code{purchase_order}, devient \code{purchase_order_number} dans \code{invoice} et \code{invoice_history}.
+On supprime aussi \code{contact} de la facture~; dans l'historique, ce champ permet de retrouver le nom saisi à l'époque.
+Avant de retirer un contact à conserver, il faut vérifier qu'il figure dans l'historique de la facture.
+Si nécessaire, on enregistre une dernière version datée, avec le contact, l'auteur, le statut et le total.
+
+\begin{lstlisting}[language=SQL]
+ALTER TABLE invoice_history
+    CHANGE purchase_order purchase_order_number VARCHAR(40) NULL;
+ALTER TABLE invoice
+    CHANGE purchase_order purchase_order_number VARCHAR(40) NULL,
+    DROP COLUMN contact;
+\end{lstlisting}
+
+\subsection{Impact sur le code}
+
+Dans \code{InvoiceHistoryDAO.java}, sur \code{insert(TransferObject, Connection)} (ligne 34), la fonction \emph{Call Hierarchy} retrouve les méthodes qui l'appellent~: \code{InvoiceDAO.insert} (appel ligne 73) et \code{InvoiceDAO.update} (appel ligne 109).
+Juste avant ces appels, les deux méthodes créent un \code{InvoiceHistoryTO}~; son constructeur montre où le bon de commande et le contact sont copiés dans l'historique (lignes 50 et 51).
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabularx}{\textwidth}{@{}T N Y@{}}
+        \toprule
+        \textbf{Fichier} & \textbf{Lignes} & \textbf{Contenu} \\
+        \midrule
+        \code{InvoiceDAO.java} & 51, 61, 62, 94, 103, 104, 159, 291, 340, 347 & Utiliser le nouveau nom du bon et retirer le contact des lectures et des écritures~; décaler le paramètre \code{id} dans l'\code{UPDATE} \\
+        \code{InvoiceHistoryDAO.java} & 41, 55, 56, 80, 118, 128 & Renommer le bon~; lire le contact des anciennes versions et écrire \code{NULL} pour les nouvelles \\
+        \code{InvoiceHistoryTO.java} & 50, 51 & Lors de la copie d'une facture, reprendre son bon et laisser le contact vide \\
+        \code{InvoiceAction.java}, \code{manageInvoice.jsp} & 303, 333 ; 186, 299 & Retirer le contact du formulaire et de la liste des factures \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Modifications obligatoires dans la couche DAO}
+\end{table}
+
+\leadin{Vérification.}
+Une ancienne facture porte le bon «~BC-12~» et le contact «~Alice~».
+Changer le bon en «~BC-13~»~: dans \code{invoiceHistory.jsp} (lignes 59 et 64), on doit voir «~BC-12~» avec Alice sur l'ancienne ligne et «~BC-13~» avec un contact vide sur la nouvelle.
+
+\leadin{Modification optionnelle.}
+En Java, la propriété du bon peut garder le nom \code{purchaseOrder}.
+Si on choisit \code{purchaseOrderNumber}, il faut aussi adapter les formulaires et les listes qui l'utilisent.
+
+\subsection{Synthèse}
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabularx}{\textwidth}{@{}Y c@{}}
+        \toprule
+        \textbf{Élément} & \textbf{Modification nécessaire} \\
+        \midrule
+        Tables \code{invoice} et \code{invoice_history} et scripts de création & Oui \\
+        Lecture et écriture des factures et de leur historique & Oui \\
+        Formulaire et liste des factures & Oui \\
+        Renommage de \code{purchaseOrder} en Java & Optionnel \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Scénario 04 : synthèse}
+\end{table}
+
+Une nouvelle facture se saisit sans contact, mais une personne qui consulte une ancienne version doit toujours pouvoir y lire le contact d'origine.
+
+
+\section{Scénario 05 : retrouver les tâches parentes à partir de leurs sous-tâches}
+
+
+\subsection{Changement dans le schéma}
+
+Dans la table \code{task}, la colonne \code{task_id} contient le numéro de la tâche parente.
+On la renomme en \code{parent_task_id} et on supprime \code{is_parent_task}~: une tâche devient parente dès qu'on lui rattache sa première sous-tâche.
+Avant de retirer la case «~est parente~», il faut repérer les deux groupes qui changeront de rôle.
+La première requête trouve les tâches marquées comme parentes qui deviendront ordinaires~; la seconde trouve celles qui ont déjà une sous-tâche et qui deviendront parentes, même si leur case est vide.
+
+\begin{lstlisting}[language=SQL]
+SELECT t.id FROM task t
+WHERE t.is_parent_task = 1
+  AND NOT EXISTS (SELECT 1 FROM task child WHERE child.task_id = t.id);
+
+SELECT t.id FROM task t
+WHERE COALESCE(t.is_parent_task, 0) <> 1
+  AND EXISTS (SELECT 1 FROM task child WHERE child.task_id = t.id);
+\end{lstlisting}
+
+Après vérification des liens, on applique le changement~:
+
+\begin{lstlisting}[language=SQL]
+ALTER TABLE task DROP FOREIGN KEY task_task;
+ALTER TABLE task
+    CHANGE task_id parent_task_id VARCHAR(10) NULL,
+    DROP COLUMN is_parent_task,
+    ADD CONSTRAINT task_task FOREIGN KEY (parent_task_id) REFERENCES task (id);
+\end{lstlisting}
+
+\subsection{Impact sur le code}
+
+En cherchant \code{is_parent_task}, puis \code{getParentTaskId} et \code{t.task_id} (mot entier), il faut lire le \code{FROM} pour savoir à quelle table appartient la colonne.
+Dans \code{TaskDAO}, \code{t.task_id} désigne le parent~; dans la même requête, \code{rt.task_id} désigne la tâche confiée à une personne.
+Dans le schéma, \code{task_task} donne la clé étrangère du parent.
+Les modèles de tâches ont aussi leur propre champ \code{custom_node_template.is_parent_task}.
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabularx}{\textwidth}{@{}T N Y@{}}
+        \toprule
+        \textbf{Fichier} & \textbf{Lignes} & \textbf{Contenu} \\
+        \midrule
+        \code{TaskDAO.java} & 286, 364, 370, 406, 411, 451, 541, 545 & Lire \code{parent_task_id}~; pour savoir si une tâche est parente, chercher au moins une sous-tâche avec \code{EXISTS} \\
+        \code{TaskDAO.java} & 603, 614, 679, 689, 758, 993, 1004 & Enregistrer et relire le numéro du parent, y compris dans \code{updateByResource} \\
+        \code{RequirementDAO.java}, \code{ResourceTaskDAO.java} & 170 ; 450, 478 & Retrouver les tâches sans sous-tâche avec \code{NOT EXISTS} \\
+        \code{ResourceTaskDAO.java} & 437, 536, 563 & Renommer aussi \code{t.task_id} dans les lectures et le \code{GROUP BY} \\
+        \code{TaskAction.java}, \code{manageTask.jsp} & 488, 575, 667, 672 ; 171, 226, 299 & Retirer la case «~est parente~» et son champ caché, en gardant la liste qui sert à choisir le parent \\
+        \code{TaskForm.java} & 366--371 & Le formulaire utilise la case pour autoriser une tâche parente sans personne affectée~; lors d'une modification, vérifier si la tâche a des sous-tâches \\
+        \code{TaskBUS.java} & 241--248 & Quand on change la demande d'une tâche parente, la transmettre à ses sous-tâches \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Modifications obligatoires dans la couche DAO}
+\end{table}
+
+Dans la liste des parents possibles, enlever le filtre \code{t.is_parent_task=1} de \code{TaskDAO.java} (ligne 411)~; sinon, une tâche qui attend sa première sous-tâche reste impossible à choisir.
+On garde les filtres sur le projet, la demande et les tâches ouvertes, et à l'enregistrement on refuse une tâche qui se désigne elle-même ou qui choisit l'une de ses descendantes.
+
+\leadin{Vérification.}
+Créer deux tâches A et B, rattacher B à A, puis la détacher~: A doit apparaître comme parente seulement pendant que B lui est rattachée.
+Refaire le rattachement avec une tâche A créée depuis un modèle.
+
+\leadin{Modification optionnelle.}
+Java peut afficher le résultat sous le nom \code{isParentTask}~; choisir \code{hasChildren} demanderait aussi de renommer cette propriété dans les écrans qui l'affichent.
+
+\subsection{Synthèse}
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabularx}{\textwidth}{@{}Y c@{}}
+        \toprule
+        \textbf{Élément} & \textbf{Modification nécessaire} \\
+        \midrule
+        Table \code{task} et lien vers la tâche parente & Oui \\
+        Requêtes qui cherchent les parents et les tâches sans sous-tâche & Oui \\
+        Choix du parent dans le formulaire & Oui \\
+        Renommage de la propriété Java & Optionnel \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Scénario 05 : synthèse}
+\end{table}
+
+Plandora peut retrouver les tâches parentes à partir des liens entre les tâches, même lorsqu'on ajoute ou qu'on retire une sous-tâche.
+
+
+\section{Scénario 06 : réunir jour, mois et année en une date}
+
+
+\subsection{Changement dans le schéma}
+
+Dans \code{resource_capacity}, la date à partir de laquelle une personne a une certaine capacité de travail est répartie sur trois colonnes.
+On les réunit dans \code{effective_date}, de type \code{DATE}~: par exemple, \code{2024}, \code{2} et \code{29} donnent \code{2024-02-29}.
+Le SQL reprend \code{day_of_month} du scénario~02~; dans la base d'origine, le jour s'appelle \code{cap_day}.
+Après avoir mis la saisie en pause, on repère les dates impossibles, comme un 31 avril, et on les corrige.
+
+\begin{lstlisting}[language=SQL]
+SELECT resource_id, project_id, cap_year, cap_month, day_of_month
+FROM resource_capacity
+WHERE CASE
+    WHEN cap_year NOT BETWEEN 1000 AND 9999 OR cap_month NOT BETWEEN 1 AND 12 THEN 1
+    ELSE day_of_month NOT BETWEEN 1 AND DAY(LAST_DAY(CONCAT_WS('-', cap_year, cap_month, '01')))
+END;
+\end{lstlisting}
+
+On remplit ensuite \code{effective_date} et on recherche une date vide ou deux lignes pour la même ressource, le même projet et le même jour.
+
+\begin{lstlisting}[language=SQL]
+ALTER TABLE resource_capacity ADD COLUMN effective_date DATE NULL;
+UPDATE resource_capacity
+SET effective_date = STR_TO_DATE(CONCAT_WS('-', cap_year, cap_month, day_of_month), '%Y-%c-%e');
+
+SELECT resource_id, project_id, effective_date, COUNT(*) AS lignes
+FROM resource_capacity
+GROUP BY resource_id, project_id, effective_date
+HAVING effective_date IS NULL OR COUNT(*) > 1;
+\end{lstlisting}
+
+Si cette recherche donne zéro ligne, on remplace la clé primaire et on supprime les trois anciennes colonnes.
+La nouvelle clé commence par \code{resource_id} et \code{project_id}, les deux colonnes qui relient la capacité à la ressource.
+
+\begin{lstlisting}[language=SQL]
+ALTER TABLE resource_capacity
+    DROP PRIMARY KEY,
+    MODIFY effective_date DATE NOT NULL,
+    ADD PRIMARY KEY (resource_id, project_id, effective_date),
+    DROP COLUMN cap_year, DROP COLUMN cap_month, DROP COLUMN day_of_month;
+\end{lstlisting}
+
+\subsection{Impact sur le code}
+
+En cherchant \code{cap_year}, on retrouve les requêtes sur la date.
+Dans \code{ResourceCapacityTO}, il faut chercher \code{Calendar.MONTH} et \code{getDate()}.
+Dans le script de création, \code{insert into resource_capacity} retrouve aussi les premières capacités~; cet \code{INSERT} doit nommer les colonnes et prendre la date du projet avec \code{DATE(p.creation_date)}.
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabularx}{\textwidth}{@{}T N Y@{}}
+        \toprule
+        \textbf{Fichier} & \textbf{Lignes} & \textbf{Contenu} \\
+        \midrule
+        \code{ResourceCapacityDAO.java} & 102, 105, 151, 155, 210, 213 & Chercher par \code{effective_date}~; trier la liste par projet puis par date croissante~; pour la dernière capacité d'une personne dans un projet, trier par date décroissante \\
+        \code{ResourceCapacityDAO.java} & 235, 241, 265, 276, 294, 299 & Passer une seule date aux requêtes d'ajout, de modification et de suppression, et décaler les paramètres qui suivent \\
+        \code{ResourceCapacityDAO.java} & 336--338 & Lire \code{effective_date} dans le résultat SQL et en tirer le jour, le mois et l'année pour l'objet Java \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Modifications obligatoires dans la couche DAO}
+\end{table}
+
+\leadin{Vérification.}
+Pour la même personne et le même projet, saisir une capacité au 31 décembre puis une autre au 1er janvier suivant~: celle de janvier doit ressortir comme la plus récente.
+Dans le formulaire journalier, saisir 4 heures au 29 février 2024, puis remplacer 4 par 6~: il doit rester une seule ligne de 360 minutes pour ce jour (\code{ResCapacityEditAction.java}, lignes 194--198 et 224--241).
+Un deuxième \code{INSERT} SQL avec la même clé doit être refusé par la base.
+
+\leadin{Modification optionnelle.}
+L'objet Java peut garder \code{getDay()}, \code{getMonth()} et \code{getYear()}.
+Pour janvier, il attend la valeur 1~; \code{ResourceCapacityTO.java} fait déjà la conversion vers \code{Calendar.MONTH}, où janvier vaut 0 (lignes 60 et 71--72).
+On peut aussi adapter le formulaire pour qu'il utilise directement la date.
+
+\subsection{Synthèse}
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabularx}{\textwidth}{@{}Y c@{}}
+        \toprule
+        \textbf{Élément} & \textbf{Modification nécessaire} \\
+        \midrule
+        Date, données existantes et clé primaire & Oui \\
+        Requêtes de lecture, d'écriture et de tri & Oui \\
+        Création des premières capacités & Oui \\
+        Remplacement des trois méthodes Java & Optionnel \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Scénario 06 : synthèse}
+\end{table}
+
+Une seule date suffit pour enregistrer une capacité et retrouver celle qui s'applique en dernier.
+
+
+\section{Scénario 07 : enregistrer les prix des factures avec deux décimales}
+
+
+\subsection{Changement dans le schéma}
+
+Pour un article à 12,50, Plandora enregistre aujourd'hui \code{1250} dans \code{invoice_item.price}.
+Le prix devient \code{unit_price} et la base enregistre directement \code{12.50}~; la quantité \code{amount} devient \code{quantity}.
+Il faut aussi convertir les totaux des anciennes factures dans \code{invoice_history}.
+Après avoir mis la saisie en pause, on copie les prix et les totaux depuis les anciennes colonnes, puis on compare chaque montant à sa valeur d'origine.
+
+\begin{lstlisting}[language=SQL]
+ALTER TABLE invoice_item ADD COLUMN unit_price DECIMAL(20,2) NULL;
+ALTER TABLE invoice_history CHANGE total_price total_price_cents BIGINT NULL;
+ALTER TABLE invoice_history ADD COLUMN total_price DECIMAL(20,2) NULL;
+
+UPDATE invoice_item SET unit_price = price * 0.01;
+UPDATE invoice_history SET total_price = total_price_cents * 0.01, creation_date = creation_date;
+
+SELECT invoice_id, invoice_item_id FROM invoice_item
+WHERE unit_price IS NULL OR unit_price * 100 <> price;
+SELECT invoice_id, creation_date FROM invoice_history
+WHERE NOT (total_price * 100 <=> total_price_cents);
+\end{lstlisting}
+
+Les deux \code{SELECT} doivent donner zéro ligne.
+Le second vérifie aussi qu'un ancien total vide (\code{NULL}) est toujours vide.
+L'affectation \code{creation_date = creation_date} garde la date de l'événement, même si MySQL met cette colonne à jour automatiquement.
+On peut alors supprimer les colonnes en centimes.
+
+\begin{lstlisting}[language=SQL]
+ALTER TABLE invoice_item
+    MODIFY unit_price DECIMAL(20,2) NOT NULL,
+    CHANGE amount quantity INT NOT NULL,
+    DROP COLUMN price;
+ALTER TABLE invoice_history DROP COLUMN total_price_cents;
+\end{lstlisting}
+
+\subsection{Impact sur le code}
+
+Un test unitaire sur \code{InvoiceTO.getTotal()} permet de suivre le calcul.
+On place \code{InvoiceTotalTest.java} à côté de \code{ReportTOTest.java} dans \code{java/com/tests} et on lance \code{testTotalAvecRemise} avec JUnit.
+Le test crée une facture en mémoire, calcule le total de deux articles, puis ajoute une remise de 0,75.
+
+\begin{lstlisting}[language=Java]
+package com.tests;
+
+import com.pandora.InvoiceItemTO;
+import com.pandora.InvoiceTO;
+import com.pandora.helper.StringUtil;
+import java.util.Locale;
+import java.util.Vector;
+import junit.framework.TestCase;
+
+public class InvoiceTotalTest extends TestCase {
+    public void testTotalAvecRemise() {
+        Vector<InvoiceItemTO> lignes = new Vector<InvoiceItemTO>();
+        lignes.add(ligne("12,50", 2, 1));
+        InvoiceTO facture = new InvoiceTO();
+        facture.setItemsList(lignes);
+        assertEquals(2500L, facture.getTotal().longValue());
+
+        lignes.add(ligne("0,75", 1, -1));
+        assertEquals(2425L, facture.getTotal().longValue());
+    }
+
+    private InvoiceItemTO ligne(String prix, int quantite, int signe) {
+        InvoiceItemTO ligne = new InvoiceItemTO();
+        ligne.setPrice(StringUtil.getStringToCents(prix, Locale.FRANCE));
+        ligne.setAmount(quantite);
+        ligne.setTypeIndex(signe);
+        return ligne;
+    }
+}
+\end{lstlisting}
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabularx}{\textwidth}{@{}Y c c@{}}
+        \toprule
+        \textbf{Cas testé} & \textbf{Centimes (1.14.0)} & \textbf{Après migration} \\
+        \midrule
+        Deux articles à 12,50 & \code{2500} & 25,00 \\
+        Même facture avec une ligne de 0,75 à déduire & \code{2425} & 24,25 \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Scénario 07 : valeurs du test unitaire}
+\end{table}
+
+Pour retrouver le calcul, on ouvre \code{getTotal()} dans \code{InvoiceTO.java}.
+À la ligne 55, la méthode appelle \code{InvoiceItemTO.calculatePrice()} pour obtenir le prix avec son signe, puis le multiplie par la quantité~; le signe est appliqué à la ligne 23 de \code{InvoiceItemTO.java}.
+Après la migration, on donne au test les prix décimaux \code{12.50} et \code{0.75} et on compare les totaux en \code{BigDecimal} pour vérifier aussi les centimes.
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabularx}{\textwidth}{@{}T N Y@{}}
+        \toprule
+        \textbf{Fichier} & \textbf{Lignes} & \textbf{Contenu} \\
+        \midrule
+        \code{InvoiceDAO.java} & 212, 216, 232, 235, 269, 323, 324 & Utiliser les nouveaux noms~; lire et écrire le prix avec \code{getBigDecimal} et \code{setBigDecimal}~; la quantité est un entier \\
+        \code{InvoiceHistoryDAO.java} & 42, 59, 60, 81, 129 & Lire et enregistrer le total avec ses décimales, ou \code{NULL} si le total est vide \\
+        \code{InvoiceItemTO.java}, \code{InvoiceTO.java} & 20, 23 ; 55 & Calculer le total en \code{BigDecimal} avec le prix, la quantité et le signe donné par \code{type_index} \\
+        \code{InvoiceItemAction.java}, \code{InvoiceAction.java} & 57, 112, 151, 155 ; 319 & Lire le prix saisi avec la virgule ou le point prévu par la langue du formulaire, et retirer les conversions en centimes \\
+        \code{InvoicePriceDecorator.java}, \code{InvoiceTotalDecorator.java} & 27 ; 42, 49 & Afficher le montant et son signe sans le diviser à nouveau par 100 \\
+        \code{InvoiceIncomeHighchartGadget.java} & 121, 145, 146 & Utiliser les nouveaux noms dans la somme et lire un décimal~; \code{Integer.parseInt} échoue sur \code{24.25} \\
+        \code{original_mysql.sql}, \code{AccountabilityReport.jrxml} & 1330 ; 14, 18, 31, 34, 238, 247 & Calculer \code{ii.quantity * ii.unit_price} pour les factures et \code{i.value * 0.01} pour les coûts~; retirer les \code{intValue()/100} du rapport \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Modifications obligatoires dans la couche DAO}
+\end{table}
+
+Il faut aussi adapter la requête du rapport enregistrée dans \code{report.sql_text} et celle du script de création~: elles filtrent les factures payées (\code{state_machine_order=100}) et les projets choisis.
+On garde ces filtres et on recrée le fichier \code{.jasper} à partir du \code{.jrxml}.
+
+\leadin{Vérification.}
+Avec les deux articles et la remise du test, la facture et sa nouvelle ligne d'historique doivent afficher 24,25.
+Marquer la facture comme payée~: si le seul autre montant du projet est un coût de 1\,250 centimes, le solde du rapport doit être de 11,75 (24,25 moins 12,50).
+
+\leadin{Modification optionnelle.}
+En Java, on peut aussi renommer \code{getAmount()} en \code{getQuantity()} et \code{getPrice()} en \code{getUnitPrice()}.
+
+\subsection{Synthèse}
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabularx}{\textwidth}{@{}Y c@{}}
+        \toprule
+        \textbf{Élément} & \textbf{Modification nécessaire} \\
+        \midrule
+        Prix, quantités et anciens totaux & Oui \\
+        Saisie, calcul et affichage des montants & Oui \\
+        Rapport financier et graphique des recettes & Oui \\
+        Renommage des méthodes Java & Optionnel \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Scénario 07 : synthèse}
+\end{table}
+
+Le passage aux décimales touche aussi les écrans et les rapports~: si un écran divise encore par 100, il affiche un total cent fois trop petit.
+
+
+\section{Scénario 08 : enregistrer les impacts d’un risque et garder son historique}
+
+
+\subsection{Changement dans le schéma}
+
+Le formulaire d'un risque présente quatre cases~: un retard de livraison peut par exemple toucher à la fois le \textbf{coût} et le \textbf{délai} d'un projet.
+Aujourd'hui, Plandora enregistre une valeur dans chacune des quatre colonnes de \code{risk} et les copie dans \code{risk_history} à chaque enregistrement.
+On propose d'enregistrer \textbf{une ligne par case cochée} dans deux nouvelles tables~: \code{risk_impact} pour la fiche actuelle et \code{risk_history_impact} pour ses anciennes versions.
+La colonne \code{impact} a un autre usage~: elle donne le niveau global du risque.
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabularx}{\textwidth}{@{}T c Y@{}}
+        \toprule
+        \textbf{Colonne actuelle} & \textbf{Code retenu} & \textbf{Case du formulaire} \\
+        \midrule
+        \code{impact_cost} & \code{COST} & Coût \\
+        \code{impact_time} & \code{TIME} & Délai \\
+        \code{impact_quality} & \code{QUALITY} & Qualité \\
+        \code{impact_scope} & \code{SCOPE} & Périmètre du projet \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Scénario 08 : correspondance entre colonnes et codes}
+\end{table}
+
+\leadin{Exemple du risque R7.}
+Le 3 mars, Alice coche «~coût~» et «~délai~» au statut S~; le 4 mars, elle décoche «~délai~».
+Si elle rouvre la fiche, elle doit voir «~coût~»~; si elle ouvre sa version du 3 mars au statut S, elle doit retrouver les deux cases qu'elle avait cochées.
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabularx}{\textwidth}{@{}Y c c c c Y@{}}
+        \toprule
+        \textbf{Fiche ou version de R7} & \textbf{Coût} & \textbf{Délai} & \textbf{Qualité} & \textbf{Périmètre} & \textbf{Lignes} \\
+        \midrule
+        Fiche actuelle après le 4 mars & 1 & 0 & \code{NULL} & 0 & \code{COST} \\
+        Version d'Alice du 3 mars, statut S & 1 & 1 & \code{NULL} & 0 & \code{COST}, \code{TIME} \\
+        Version d'Alice du 4 mars, statut S & 1 & 0 & \code{NULL} & 0 & \code{COST} \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Scénario 08 : exemple de R7}
+\end{table}
+
+\leadin{Étape 1 -- Créer les deux tables.}
+Pour retrouver la fiche actuelle, le numéro du risque suffit.
+Dans \code{risk_history}, chaque version est identifiée par le risque, le statut, la date avec l'heure et l'auteur~; Alice et Bob peuvent enregistrer le même risque à la même seconde, c'est pourquoi \code{risk_history_impact} reprend les quatre colonnes de la clé.
+
+\begin{lstlisting}[language=SQL]
+CREATE TABLE risk_impact (
+    risk_id VARCHAR(10) NOT NULL,
+    impact_code ENUM('COST', 'TIME', 'QUALITY', 'SCOPE') NOT NULL,
+    PRIMARY KEY (risk_id, impact_code),
+    FOREIGN KEY (risk_id) REFERENCES risk (id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE risk_history_impact (
+    risk_id VARCHAR(10) NOT NULL,
+    risk_status_id VARCHAR(10) NOT NULL,
+    creation_date TIMESTAMP NOT NULL,
+    user_id VARCHAR(10) NOT NULL,
+    impact_code ENUM('COST', 'TIME', 'QUALITY', 'SCOPE') NOT NULL,
+    PRIMARY KEY (risk_id, risk_status_id, creation_date, user_id, impact_code),
+    FOREIGN KEY (risk_id, risk_status_id, creation_date, user_id)
+        REFERENCES risk_history (risk_id, risk_status_id, creation_date, user_id)
+        ON DELETE CASCADE
+) ENGINE=InnoDB;
+\end{lstlisting}
+
+La clé primaire empêche d'ajouter deux fois \code{COST} à la même version~; la clé étrangère relie chaque impact à une fiche ou à une version existante.
+Pour que MySQL accepte ces liens, on reprend les types des colonnes d'origine et, pour le texte, les mêmes règles de comparaison.
+
+\leadin{Étape 2 -- Préparer la liste des cases à copier.}
+Après avoir mis les modifications de risques en pause, on garde une copie de \code{risk} et de \code{risk_history} et on maintient la pause jusqu'à la fin de la migration.
+La copie et les vérifications se font dans la même connexion SQL, car les tables temporaires n'y sont visibles que depuis cette connexion.
+Dans \code{RiskDAO.java} et \code{RiskHistoryDAO.java}, Java enlève les espaces avant de comparer la valeur à \code{"1"}~: seule cette valeur coche la case, et \code{'0'} ou \code{NULL} donnent une case vide.
+
+\begin{lstlisting}[language=SQL]
+CREATE TEMPORARY TABLE expected_risk_impact AS
+SELECT id AS risk_id, 'COST' AS impact_code FROM risk WHERE TRIM(impact_cost) = '1'
+UNION ALL
+SELECT id, 'TIME' FROM risk WHERE TRIM(impact_time) = '1'
+UNION ALL
+SELECT id, 'QUALITY' FROM risk WHERE TRIM(impact_quality) = '1'
+UNION ALL
+SELECT id, 'SCOPE' FROM risk WHERE TRIM(impact_scope) = '1';
+
+CREATE TEMPORARY TABLE expected_history_impact AS
+SELECT risk_id, risk_status_id, creation_date, user_id, 'COST' AS impact_code
+FROM risk_history WHERE TRIM(impact_cost) = '1'
+UNION ALL
+SELECT risk_id, risk_status_id, creation_date, user_id, 'TIME'
+FROM risk_history WHERE TRIM(impact_time) = '1'
+UNION ALL
+SELECT risk_id, risk_status_id, creation_date, user_id, 'QUALITY'
+FROM risk_history WHERE TRIM(impact_quality) = '1'
+UNION ALL
+SELECT risk_id, risk_status_id, creation_date, user_id, 'SCOPE'
+FROM risk_history WHERE TRIM(impact_scope) = '1';
+\end{lstlisting}
+
+La première liste lit \code{risk} et la seconde lit chaque ligne de \code{risk_history}.
+Copier l'état actuel de R7 dans toutes ses versions ferait disparaître le délai coché par Alice le 3 mars.
+
+\leadin{Étape 3 -- Copier les lignes.}
+Pour chaque case de la liste, on cherche si elle existe déjà dans la nouvelle table~; le \code{LEFT JOIN} et le test \code{IS NULL} permettent d'ajouter uniquement les lignes manquantes.
+En plaçant les deux copies dans la même transaction, on peut les valider ou les annuler ensemble.
+
+\begin{lstlisting}[language=SQL]
+START TRANSACTION;
+
+INSERT INTO risk_impact (risk_id, impact_code)
+SELECT e.risk_id, e.impact_code
+FROM expected_risk_impact e
+LEFT JOIN risk_impact a USING (risk_id, impact_code)
+WHERE a.risk_id IS NULL;
+
+INSERT INTO risk_history_impact
+    (risk_id, risk_status_id, creation_date, user_id, impact_code)
+SELECT e.risk_id, e.risk_status_id, e.creation_date, e.user_id, e.impact_code
+FROM expected_history_impact e
+LEFT JOIN risk_history_impact a
+    USING (risk_id, risk_status_id, creation_date, user_id, impact_code)
+WHERE a.risk_id IS NULL;
+\end{lstlisting}
+
+\leadin{Étape 4 -- Vérifier les lignes dans les deux sens.}
+Les quatre requêtes recherchent, dans l'ordre, un impact manquant sur une fiche, un impact en trop sur une fiche, un impact manquant dans l'historique et un impact en trop dans l'historique~; chacune doit renvoyer zéro ligne.
+
+\begin{lstlisting}[language=SQL]
+SELECT e.* FROM expected_risk_impact e
+LEFT JOIN risk_impact a USING (risk_id, impact_code)
+WHERE a.risk_id IS NULL;
+
+SELECT a.* FROM risk_impact a
+LEFT JOIN expected_risk_impact e USING (risk_id, impact_code)
+WHERE e.risk_id IS NULL;
+
+SELECT e.* FROM expected_history_impact e
+LEFT JOIN risk_history_impact a
+    USING (risk_id, risk_status_id, creation_date, user_id, impact_code)
+WHERE a.risk_id IS NULL;
+
+SELECT a.* FROM risk_history_impact a
+LEFT JOIN expected_history_impact e
+    USING (risk_id, risk_status_id, creation_date, user_id, impact_code)
+WHERE e.risk_id IS NULL;
+\end{lstlisting}
+
+Si les quatre résultats sont vides, on valide la copie avec \code{COMMIT}.
+Si une ligne ressort, on note le risque, la version et l'impact, puis on annule avec \code{ROLLBACK}.
+Si un impact en trop était déjà présent avant la copie, on corrige la ligne en trop, on reprend à \code{START TRANSACTION} et on refait les quatre contrôles.
+
+\leadin{Étape 5 -- Retirer les anciennes colonnes.}
+Avec le nouveau DAO, on ouvre la fiche de R7 et on relit les versions d'Alice au statut S des 3 et 4 mars, ainsi que les versions enregistrées à la même seconde avec un autre auteur ou un autre statut.
+On retire alors les quatre colonnes de chacune des deux tables~; pour retrouver ensuite la valeur exacte d'une ancienne case vide (\code{NULL} ou \code{'0'}), il faut utiliser la copie de départ.
+
+\begin{lstlisting}[language=SQL]
+ALTER TABLE risk
+    DROP COLUMN impact_cost, DROP COLUMN impact_time,
+    DROP COLUMN impact_quality, DROP COLUMN impact_scope;
+ALTER TABLE risk_history
+    DROP COLUMN impact_cost, DROP COLUMN impact_time,
+    DROP COLUMN impact_quality, DROP COLUMN impact_scope;
+\end{lstlisting}
+
+Ce changement est reporté dans les scripts de création~: les tables d'impacts sont créées après \code{risk} et \code{risk_history}, et supprimées en premier dans la partie du script qui efface les tables.
+
+\subsection{Impact sur le code}
+
+Ce scénario a été rédigé avec l'aide d'une IA générative, qui a également préparé les contrôles de migration.
+La recherche globale permet de suivre une case depuis la base jusqu'à l'écran de Plandora 1.14.0.
+
+\begin{enumerate}
+    \item Chercher les mots entiers \code{impact_cost}, \code{impact_time}, \code{impact_quality} et \code{impact_scope}~: on retrouve les requêtes qui lisent et écrivent les cases.
+    \item Dans \code{RiskDAO.java}, chercher \code{populateHistory}~: cette méthode copie les choix vers \code{RiskHistoryTO}, puis appelle \code{RiskHistoryDAO.insert} pour enregistrer la version.
+    \item Chercher \code{getCostImpact} et \code{property="costImpact"} pour suivre la case «~coût~» jusqu'au formulaire et à l'écran d'historique.
+    \item Dans \code{original_mysql.sql}, chercher \code{pk_risk_history} pour retrouver les quatre colonnes qui identifient une version.
+\end{enumerate}
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabularx}{\textwidth}{@{}T N Y@{}}
+        \toprule
+        \textbf{Fichier} & \textbf{Lignes} & \textbf{Contenu} \\
+        \midrule
+        \code{RiskDAO.java} & 72, 108, 153, 422--432 & Lire les cases quand on cherche un risque par numéro, les risques d'un projet ou ceux compris entre deux numéros \\
+        \code{RiskDAO.java} & 192--219, 245--272 & Retirer les anciennes colonnes des \code{UPDATE} et \code{INSERT}~; enregistrer la fiche, ses cases et sa nouvelle version avec la même connexion \\
+        \code{RiskDAO.java} & 375--401 & \code{populateHistory} réunit les choix, le statut, l'auteur et l'heure~; utiliser ces valeurs pour écrire la version et les cases qui lui appartiennent \\
+        \code{RiskHistoryDAO.java} & 24--51, 82--96, 147--157 & Enregistrer les cases de chaque version et les relire dans l'ordre des dates \\
+        \code{RiskDAO.java} & 347, 351 & Lors d'une suppression, le DAO efface d'abord l'historique puis le risque~; \code{ON DELETE CASCADE} efface les impacts de chaque ligne supprimée \\
+        \code{DataAccess.java} & 208--222 & \code{performExecute} annule les écritures si une étape échoue~; utiliser sa connexion pour que les nouvelles tables participent aussi à cette annulation \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Modifications obligatoires dans la couche DAO}
+\end{table}
+
+\leadin{Afficher les cases.}
+Le 3 mars, Alice a coché deux cases~; sa version doit occuper une seule ligne à l'écran.
+Avec \code{EXISTS}, la requête demande, pour chaque case, si une ligne existe avec ce code.
+
+\begin{lstlisting}[language=SQL]
+SELECT r.id,
+       EXISTS (SELECT 1 FROM risk_impact i
+               WHERE i.risk_id = r.id AND i.impact_code = 'COST') AS impact_cost
+FROM risk r;
+
+SELECT h.risk_id, h.risk_status_id, h.creation_date, h.user_id,
+       EXISTS (SELECT 1 FROM risk_history_impact i
+               WHERE i.risk_id = h.risk_id AND i.risk_status_id = h.risk_status_id
+                 AND i.creation_date = h.creation_date AND i.user_id = h.user_id
+                 AND i.impact_code = 'COST') AS impact_cost
+FROM risk_history h;
+\end{lstlisting}
+
+La même recherche est faite pour \code{TIME}, \code{QUALITY} et \code{SCOPE}, en conservant les filtres sur le projet et les droits de lecture.
+Grâce au nom \code{AS impact_cost}, \code{RiskAction.java} peut encore transmettre «~coché~» ou «~décoché~» au formulaire (lignes 318--321 et 358--361).
+On retrouve les cases dans \code{manageRisk.jsp} (222--225) et dans \code{riskHistory.jsp} (68--71).
+
+\leadin{Enregistrer une modification.}
+Quand Alice décoche «~délai~», on met à jour \code{risk} et on remplace les impacts actuels de R7 par sa nouvelle sélection, puis on écrit la version du 4 mars et ses propres impacts.
+Toutes ces lignes reprennent la date et l'heure déjà enregistrées dans le même \code{RiskHistoryTO}~; si une écriture échoue, on annule toute l'opération.
+Dans l'\code{UPDATE} de \code{RiskDAO}, \code{risk_type} et \code{id} passent aux places 11 et 12 après le retrait des quatre anciens paramètres.
+
+\leadin{Relire un seul risque.}
+La requête ci-dessous retrouve chaque case avec son auteur~; elle donne une ligne par case cochée, et le \code{LEFT JOIN} permet aussi de voir une version sans case cochée.
+
+\begin{lstlisting}[language=SQL]
+SELECT h.creation_date, h.risk_status_id, h.user_id, i.impact_code
+FROM risk_history h
+LEFT JOIN risk_history_impact i
+    ON i.risk_id = h.risk_id
+   AND i.risk_status_id = h.risk_status_id
+   AND i.creation_date = h.creation_date
+   AND i.user_id = h.user_id
+WHERE h.risk_id = 'R7'
+ORDER BY h.creation_date, h.risk_status_id, h.user_id, i.impact_code;
+\end{lstlisting}
+
+Dans le jeu d'essai, Bob a aussi coché «~qualité~» le 3 mars à 10 h et Alice a coché «~périmètre~» au statut T à la même seconde.
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabularx}{\textwidth}{@{}p{0.32\textwidth} c c Y@{}}
+        \toprule
+        \textbf{Date et heure} & \textbf{Statut} & \textbf{Auteur} & \textbf{Case cochée} \\
+        \midrule
+        3 mars, 10:00:00 & S & Alice & \code{COST} \\
+        3 mars, 10:00:00 & S & Alice & \code{TIME} \\
+        3 mars, 10:00:00 & S & Bob & \code{QUALITY} \\
+        3 mars, 10:00:00 & T & Alice & \code{SCOPE} \\
+        4 mars, 10:00:00 & S & Alice & \code{COST} \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Scénario 08 : relecture des versions de R7}
+\end{table}
+
+Si Bob voit le délai d'Alice, il faut vérifier la condition sur \code{user_id}~; si Alice voit «~périmètre~» dans sa version au statut S, il faut vérifier celle sur \code{risk_status_id}~: dans les deux cas, le numéro du risque et l'heure sont identiques.
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabularx}{\textwidth}{@{}Y Y@{}}
+        \toprule
+        \textbf{Manipulation} & \textbf{Résultat attendu} \\
+        \midrule
+        Ouvrir un risque coché aujourd'hui et une ancienne version dont les quatre cases valaient \code{'0'} ou \code{NULL} & La fiche affiche ses choix actuels~; l'ancienne version reste visible avec zéro case cochée \\
+        Ouvrir R7, puis sa version du 3 mars au nom d'Alice et au statut S & Une seule fiche dans la liste~: «~coût~» aujourd'hui, «~coût~» et «~délai~» dans cette version \\
+        Relire les versions d'Alice et de Bob enregistrées à la même seconde & Chaque auteur retrouve les cases de sa version \\
+        Cocher les quatre cases, puis toutes les décocher & Quatre impacts dans la première version, zéro dans la suivante \\
+        Faire échouer l'écriture d'un impact historique & L'enregistrement entier est annulé~; on retrouve la fiche et l'historique tels qu'ils étaient \\
+        Supprimer un risque et rechercher son numéro dans les deux nouvelles tables & Tous ses impacts sont supprimés~; les autres risques gardent les leurs \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Scénario 08 : cas à vérifier}
+\end{table}
+
+\leadin{Résultat de l'essai.}
+Sur une base SQLite en mémoire, 4 risques et 7 versions ont donné 6 impacts actuels et 9 impacts historiques~; les quatre contrôles de l'étape 4 ont donné zéro ligne.
+En déplaçant exprès le \code{TIME} d'Alice vers Bob à la même seconde, le total est resté à 9, le troisième contrôle a signalé la ligne manquante d'Alice et le quatrième la ligne en trop de Bob.
+L'essai a aussi vérifié la reprise de la copie, l'annulation après une erreur et la suppression des impacts avec leur risque.
+Pour SQLite, la déclaration \code{ENUM}, le moteur, le début de transaction et la suppression de plusieurs colonnes ont été adaptés~; les commandes de création et de modification des tables restent à vérifier sur MySQL.
+
+\leadin{Modification optionnelle.}
+\code{RiskTO} et \code{RiskHistoryTO} peuvent garder leurs quatre méthodes qui indiquent si une case est cochée.
+On pourrait aussi les remplacer par une liste de codes d'impact, mais il faudrait alors adapter \code{RiskForm}, \code{RiskAction} et le code qui affiche les cases dans les tableaux.
+
+\subsection{Synthèse}
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabularx}{\textwidth}{@{}Y Y@{}}
+        \toprule
+        \textbf{Élément} & \textbf{Modification nécessaire} \\
+        \midrule
+        \code{risk} et \code{risk_history} & Oui~: retirer quatre colonnes dans chaque table après la copie \\
+        \code{risk_impact} et \code{risk_history_impact} & Oui~: créer une ligne par case cochée sur une fiche ou une version \\
+        Copie des anciennes valeurs & Oui~: vérifier les fiches et chaque version de leur historique \\
+        Requêtes des deux DAO & Oui~: lire, enregistrer et supprimer les impacts avec la bonne fiche ou version \\
+        Remplacement des quatre méthodes Java & Optionnel \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Scénario 08 : synthèse}
+\end{table}
+
+Alice peut décocher «~délai~» aujourd'hui et retrouver ce choix dans la version qu'elle avait enregistrée hier~; c'est ce que la copie et les requêtes de lecture doivent préserver.
+
+
+\section{Scénario 09 : donner un numéro à chaque affectation de tâche}
+
+
+\subsection{Changement dans le schéma}
+
+Une affectation indique qui travaille sur une tâche dans un projet.
+Aujourd'hui, Plandora la retrouve avec trois colonnes de \code{resource_task}~: \code{task_id}, \code{resource_id} et \code{project_id}.
+On renomme la table en \code{task_assignment} et on donne à chaque affectation un numéro, \code{assignment_id}.
+Avant le renommage, on relève les trois clés étrangères, et on met en pause les changements d'affectation, de statut et d'heures pendant la migration.
+
+\begin{lstlisting}[language=SQL]
+ALTER TABLE resource_task
+    ADD COLUMN assignment_id BIGINT NOT NULL AUTO_INCREMENT,
+    ADD UNIQUE KEY uq_assignment_id (assignment_id);
+RENAME TABLE resource_task TO task_assignment;
+
+ALTER TABLE task_history ADD COLUMN assignment_id BIGINT NULL;
+ALTER TABLE resource_task_alloc ADD COLUMN assignment_id BIGINT NULL;
+ALTER TABLE resource_task_alloc_plann ADD COLUMN assignment_id BIGINT NULL;
+
+UPDATE task_history h JOIN task_assignment a USING (task_id, resource_id, project_id)
+SET h.assignment_id = a.assignment_id, h.creation_date = h.creation_date;
+UPDATE resource_task_alloc r JOIN task_assignment a USING (task_id, resource_id, project_id)
+SET r.assignment_id = a.assignment_id;
+UPDATE resource_task_alloc_plann p JOIN task_assignment a USING (task_id, resource_id, project_id)
+SET p.assignment_id = a.assignment_id;
+\end{lstlisting}
+
+On compare les nombres de lignes avec ceux du départ~: attribuer un créneau d'Alice au numéro de Bob conserverait le nombre total de lignes.
+La requête suivante retrouve les numéros manquants ou reliés à la mauvaise tâche, personne ou projet~; elle doit donner zéro ligne.
+
+\begin{lstlisting}[language=SQL]
+SELECT l.*
+FROM (
+    SELECT 'historique' AS origine, task_id, resource_id, project_id, assignment_id FROM task_history
+    UNION ALL
+    SELECT 'allocation', task_id, resource_id, project_id, assignment_id FROM resource_task_alloc
+    UNION ALL
+    SELECT 'planification', task_id, resource_id, project_id, assignment_id FROM resource_task_alloc_plann
+) l
+LEFT JOIN task_assignment a USING (task_id, resource_id, project_id, assignment_id)
+WHERE a.assignment_id IS NULL;
+\end{lstlisting}
+
+Une fois les contrôles réussis, on remplace les clés dans les trois tables, en gardant le statut et la date dans la clé de l'historique, et le numéro de créneau (\code{sequence}) dans celle des heures.
+
+\begin{lstlisting}[language=SQL]
+ALTER TABLE task_history
+    DROP FOREIGN KEY task_hist_res_task,
+    MODIFY assignment_id BIGINT NOT NULL,
+    DROP PRIMARY KEY, ADD PRIMARY KEY (assignment_id, task_status_id, creation_date),
+    ADD FOREIGN KEY (assignment_id) REFERENCES task_assignment (assignment_id),
+    DROP COLUMN task_id, DROP COLUMN resource_id, DROP COLUMN project_id;
+
+ALTER TABLE resource_task_alloc
+    DROP FOREIGN KEY alloc_res_task,
+    MODIFY assignment_id BIGINT NOT NULL,
+    DROP PRIMARY KEY, ADD PRIMARY KEY (assignment_id, sequence),
+    ADD FOREIGN KEY (assignment_id) REFERENCES task_assignment (assignment_id),
+    DROP COLUMN task_id, DROP COLUMN resource_id, DROP COLUMN project_id;
+
+ALTER TABLE resource_task_alloc_plann
+    DROP FOREIGN KEY alloc_plan_res_task,
+    MODIFY assignment_id BIGINT NOT NULL,
+    DROP PRIMARY KEY, ADD PRIMARY KEY (assignment_id, sequence),
+    ADD FOREIGN KEY (assignment_id) REFERENCES task_assignment (assignment_id),
+    DROP COLUMN task_id, DROP COLUMN resource_id, DROP COLUMN project_id;
+
+ALTER TABLE task_assignment
+    DROP PRIMARY KEY, ADD PRIMARY KEY (assignment_id),
+    ADD UNIQUE KEY uq_task_resource_project (task_id, resource_id, project_id);
+ALTER TABLE task_assignment DROP INDEX uq_assignment_id;
+\end{lstlisting}
+
+La règle \code{UNIQUE} empêche d'affecter deux fois la même personne à la même tâche dans le même projet.
+
+\subsection{Impact sur le code}
+
+Avant de renommer \code{resource_task}, on peut demander à la base MySQL complète quelles clés étrangères pointent vers cette table.
+
+\begin{lstlisting}[language=SQL]
+SELECT TABLE_NAME, CONSTRAINT_NAME, COLUMN_NAME
+FROM information_schema.KEY_COLUMN_USAGE
+WHERE TABLE_SCHEMA = DATABASE()
+  AND REFERENCED_TABLE_SCHEMA = DATABASE()
+  AND REFERENCED_TABLE_NAME = 'resource_task'
+ORDER BY TABLE_NAME, CONSTRAINT_NAME, ORDINAL_POSITION;
+\end{lstlisting}
+
+Le script \code{original_mysql.sql} donne les clés de \code{task_history} (ligne 1064), \code{resource_task_alloc} (1070) et \code{resource_task_alloc_plann} (1072), qui reprennent chacune \code{task_id}, \code{resource_id} et \code{project_id}.
+Pour suivre le changement de personne côté Java, on ouvre \code{ResourceTaskDAO.changeAssignment}~; les rapports \code{.jrxml} et les requêtes de \code{report.sql_text} peuvent aussi utiliser ces colonnes.
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabularx}{\textwidth}{@{}T N Y@{}}
+        \toprule
+        \textbf{Fichier} & \textbf{Lignes} & \textbf{Contenu} \\
+        \midrule
+        \code{ResourceTaskDAO.java} & 115, 537, 720, 810, 858, 1286 & Retrouver l'affectation par son numéro~; après l'\code{INSERT}, récupérer ce numéro pour enregistrer les heures et l'historique \\
+        \code{TaskDAO.java} & 796, 800, 804, 821 & Quand on efface une tâche, retrouver ses affectations pour supprimer leur historique et leurs créneaux avant de supprimer les affectations \\
+        \code{TaskHistoryDAO.java} & 313, 336, 355, 378 & Lire et enregistrer l'historique par \code{assignment_id}~; pour chercher par personne ou par projet, passer par \code{task_assignment} \\
+        \code{ResourceTaskAllocDAO.java} & 57, 90, 126, 180, 219 & Relier chaque créneau à son affectation~; \code{sequence} donne sa place dans la liste \\
+        \code{ResourceTaskAllocPlannedDAO.java} & 27, 53, 83, 114 & Utiliser le numéro pour copier, lire et supprimer les créneaux prévus \\
+        \code{MyTaskReport.jrxml}, \code{original_mysql.sql} & 17 ; 1327 & Relier les heures aux tâches avec le nouveau numéro~; vérifier aussi les requêtes des graphiques et des outils d'échange \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Modifications obligatoires dans la couche DAO}
+\end{table}
+
+\code{changeAssignment} efface et recrée aujourd'hui des lignes d'historique et d'heures (\code{ResourceTaskDAO.java}, lignes 1268--1312).
+Avec le nouveau numéro, on modifie la personne sur l'affectation et on ajoute l'événement à l'historique dans la même transaction~; les anciens événements et les deux listes de créneaux restent reliés au bon numéro.
+
+\leadin{Vérification.}
+Alice et Bob ont des heures sur la même tâche~; confier le travail d'Alice à Camille.
+L'affectation d'Alice doit garder son numéro, ses heures prévues et réalisées, ainsi que les auteurs des anciens événements, et les heures de Bob doivent toujours lui appartenir.
+Essayer ensuite de confier la même affectation à Bob~: la règle \code{UNIQUE} doit refuser le doublon, le DAO doit annuler la transaction et aucun événement ne doit être ajouté.
+
+\leadin{Modification optionnelle.}
+Les formulaires peuvent encore envoyer la tâche, la personne et le projet pour retrouver l'affectation~; ils peuvent aussi envoyer directement \code{assignment_id}.
+
+\subsection{Synthèse}
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabularx}{\textwidth}{@{}Y c@{}}
+        \toprule
+        \textbf{Élément} & \textbf{Modification nécessaire} \\
+        \midrule
+        Table des affectations, clé primaire et règle contre les doublons & Oui \\
+        Historique et deux tables de créneaux & Oui \\
+        Requêtes, rapports et changement de personne & Oui \\
+        Utilisation du nouveau numéro dans les formulaires & Optionnel \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Scénario 09 : synthèse}
+\end{table}
+
+Une affectation garde son numéro quand elle change de personne, et ce numéro permet de retrouver les heures qui lui appartiennent.
+
+
+\section{Scénario 10 : réunir les demandes et les tâches}
+
+
+\subsection{Changement dans le schéma}
+
+Plandora enregistre les demandes dans \code{requeriment} et les tâches dans \code{task}~; on les réunit dans \code{work_item}.
+Chaque ligne a un numéro et un type, \code{REQUIREMENT} pour une demande ou \code{TASK} pour une tâche.
+La description et les dates de création et de fin viennent de \code{planning}~; la date souhaitée et la date limite d'une demande viennent de \code{requeriment}.
+Ce scénario reprend le lien entre tâches du scénario~05 et le numéro d'affectation du scénario~09.
+Avant la première copie, on met en pause les modifications des demandes, des tâches, des statuts et des affectations, y compris la saisie des heures, et on garde cette pause jusqu'au passage au nouveau code.
+
+Le premier bloc crée un numéro pour chaque demande et chaque tâche, en conservant le type, l'ancien numéro de \code{planning} et le projet.
+Grâce au type, on peut retrouver la bonne ligne même si les deux anciennes tables utilisent le même numéro.
+
+\begin{lstlisting}[language=SQL]
+CREATE TABLE work_item (
+    work_item_id BIGINT NOT NULL AUTO_INCREMENT,
+    item_kind ENUM('REQUIREMENT', 'TASK') NOT NULL,
+    planning_id VARCHAR(10) NOT NULL,
+    project_id VARCHAR(10) NOT NULL,
+    PRIMARY KEY (work_item_id),
+    UNIQUE (item_kind, planning_id),
+    FOREIGN KEY (planning_id) REFERENCES planning (id),
+    FOREIGN KEY (project_id) REFERENCES project (id)
+) ENGINE=InnoDB;
+
+INSERT INTO work_item (item_kind, planning_id, project_id)
+SELECT 'REQUIREMENT', id, project_id FROM requeriment
+UNION ALL
+SELECT 'TASK', id, project_id FROM task;
+\end{lstlisting}
+
+Avant de copier le reste, cette requête doit donner zéro ligne~: elle retrouve toute demande ou tâche qui n'a pas reçu de numéro dans le bon projet.
+
+\begin{lstlisting}[language=SQL]
+SELECT ancien.item_kind, ancien.id, ancien.project_id
+FROM (
+    SELECT 'REQUIREMENT' AS item_kind, id, project_id FROM requeriment
+    UNION ALL
+    SELECT 'TASK', id, project_id FROM task
+) ancien
+LEFT JOIN work_item w ON w.item_kind = ancien.item_kind
+    AND w.planning_id = ancien.id AND w.project_id = ancien.project_id
+WHERE w.work_item_id IS NULL;
+\end{lstlisting}
+
+Les étapes suivantes décrivent la suite de la migration à écrire avant de remplacer les anciennes tables.
+
+\begin{enumerate}
+    \item \textbf{Copier les champs.} Garder la catégorie et les champs obligatoires de chaque type~: pour une demande, le demandeur, la priorité, les dates, l'acceptation et le nombre de réouvertures~; pour une tâche, le nom, le créateur et le champ qui indique si la tâche était imprévue.
+    \item \textbf{Relier les tâches.} Une sous-tâche peut avoir à la fois une tâche parente (\code{parent_work_item_id}) et une demande d'origine (\code{source_requirement_id}). On retrouve la parente avec le type \code{TASK} et la demande avec le type \code{REQUIREMENT}, en gardant le projet de chacune~; Plandora autorise une tâche issue d'un modèle à servir une demande d'un autre projet (\code{TaskBUS.java}, lignes 253--259).
+    \item \textbf{Copier les statuts.} Dans \code{work_status}, on donne un nouveau numéro à chaque couple formé du type et de l'ancien numéro de statut, en gardant le nom, la description, l'ordre des étapes et les champs propres aux demandes (\code{accept_project_id} et \code{parent_id}). On relie chaque demande à son statut actuel~; pour les tâches, on relie chaque ligne de \code{task_assignment} à la tâche et à son propre statut, en gardant son \code{assignment_id} et la règle d'une affectation par tâche, personne et projet.
+    \item \textbf{Copier l'historique.} On copie \code{requeriment_history} et \code{task_history} dans \code{work_item_history} avec le statut, l'auteur, la date, l'itération et le commentaire~; pour les tâches, on copie aussi l'affectation, les dates de travail et les temps prévus et réalisés. Si Alice et Bob passent au même statut à la même seconde sur la même tâche, il doit y avoir deux événements, un par affectation.
+    \item \textbf{Retirer les anciennes tables.} On compare les données et on vérifie les rapports, ainsi que les modèles de tâches~: \code{custom_node_template.related_task_id} contient l'ancien numéro de la tâche créée (\code{TaskNodeTemplateDAO.java}, ligne 229), et le modèle doit pouvoir la retrouver par son \code{planning_id} et le type \code{TASK}. Une fois les liens rétablis, on retire les anciens historiques, puis les tables de tâches, de demandes et de statuts~; les autres fonctions de Plandora utilisent toujours \code{planning}.
+\end{enumerate}
+
+On peut voir pourquoi le type compte en cherchant le statut \code{1} dans la base d'origine.
+
+\begin{lstlisting}[language=SQL]
+SELECT 'TASK' AS item_kind, id, name FROM task_status WHERE id = '1'
+UNION ALL
+SELECT 'REQUIREMENT', id, name FROM requeriment_status WHERE id = '1';
+\end{lstlisting}
+
+Pour une tâche, \code{1} signifie \emph{Open}~; pour une demande, il signifie \emph{Waiting Approve}, en attente d'approbation.
+
+\subsection{Impact sur le code}
+
+En cherchant \code{requeriment}, l'orthographe utilisée dans le SQL, puis \code{RequirementDAO}, le nom de la classe Java, on retrouve les deux DAO concernés.
+On cherche aussi les noms des deux historiques et \code{state_machine_order} pour retrouver les étapes~; les titres \emph{My Tasks Report} et \emph{Requirement Overview} mènent aux requêtes enregistrées dans la table \code{report}.
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabularx}{\textwidth}{@{}T N Y@{}}
+        \toprule
+        \textbf{Fichier} & \textbf{Lignes} & \textbf{Contenu} \\
+        \midrule
+        \code{RequirementDAO.java}, \code{TaskDAO.java} & 40, 805 ; 40, 602 & Lire et créer chaque ligne avec le bon type et son lien vers \code{planning} \\
+        \code{RequirementStatusDAO.java}, \code{TaskStatusDAO.java} & 27, 66, 92 ; 64, 99, 133 & Préciser le type quand on cherche un statut par numéro ou par ordre \\
+        \code{RequirementHistoryDAO.java}, \code{TaskHistoryDAO.java} & 30 ; 378 & Écrire les événements dans le même historique~; pour une tâche, préciser l'affectation \\
+        \code{ResourceTaskDAO.java} & 720, 858, 1142 & Enregistrer le statut de chaque affectation et retrouver ses changements dans l'historique \\
+        \code{ReqOverview.jrxml}, \code{MyTaskReport.jrxml} & 15, 17, 75, 83 ; 17 & Adapter les requêtes des deux rapports et recréer leurs fichiers Jasper~; le rapport des demandes appelle aussi les deux sous-rapports ci-dessous \\
+        \code{ReqOverviewHistory.jrxml}, \code{ReqOverviewTask.jrxml} & 15--20 ; 16--20 & Les deux reçoivent le numéro de demande \code{REQ_ID}~; adapter leurs requêtes et recompiler les deux \code{.jasper} pour afficher l'historique et les tâches de la bonne demande \\
+        \code{original_mysql.sql} & 1218, 1225, 1326, 1327 & Adapter les statuts et les rapports fournis à l'installation~; mettre aussi à jour \code{report.sql_text} dans la base existante, y compris pour les rapports personnalisés \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Modifications obligatoires dans la couche DAO}
+\end{table}
+
+\leadin{Vérification.}
+Avant la copie, on prend une demande avec une tâche, une sous-tâche et deux personnes affectées, et on clôture le travail d'Alice en laissant celui de Bob ouvert.
+Après la copie, on vérifie les deux statuts, les heures et les auteurs.
+Avec le même compte et les mêmes dates, on compare les lignes et les totaux de \emph{My Tasks Report}, puis on ouvre \emph{Requirement Overview} et on vérifie aussi ses deux listes, l'historique et les tâches.
+
+\leadin{Modification optionnelle.}
+Les écrans peuvent continuer à utiliser \code{RequirementTO} pour une demande et \code{TaskTO} pour une tâche~; on peut décider plus tard de réunir les deux écrans.
+
+\subsection{Synthèse}
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabularx}{\textwidth}{@{}Y c@{}}
+        \toprule
+        \textbf{Élément} & \textbf{Modification nécessaire} \\
+        \midrule
+        Table commune et liens entre tâches et demandes & Oui \\
+        Statuts, affectations et historiques & Oui \\
+        Requêtes Java et rapports & Oui \\
+        Écran unique pour les demandes et les tâches & Optionnel \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Scénario 10 : synthèse}
+\end{table}
+
+Après la fusion, on doit pouvoir partir d'une demande, retrouver ses tâches et voir où en est chaque personne.
+
+
+\section{Conclusion de l'étape 3}
+
+
+Les scénarios montrent que l'impact d'un changement de schéma dépend de la place de la colonne dans le code.
+Un simple renommage reste presque toujours confiné à la couche DAO, qui joue le rôle d'abstraction~: c'est le cas des scénarios 01 et 02.
+La suppression d'une colonne quitte ce périmètre lorsqu'elle est affichée dans un formulaire, comme la province de la société (scénario 03), ou conservée dans un historique, comme le contact de la facture (scénario 04).
+Les refontes structurelles, quant à elles, obligent à revoir la façon de décrire un fait métier~: une sous-tâche remplace un indicateur (scénario 05), une date remplace trois colonnes (scénario 06), une ligne remplace quatre cases (scénario 08), un numéro remplace un triplet (scénario 09), et une table commune remplace deux tables (scénario 10).
+Enfin, le changement d'unité des montants (scénario 07) rappelle qu'une migration ne se limite pas aux requêtes SQL~: elle se répercute jusque dans les écrans et les rapports, où toute conversion oubliée se traduit par un affichage erroné.

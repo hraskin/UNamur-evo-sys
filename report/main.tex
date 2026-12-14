@@ -8,6 +8,51 @@
 \usepackage[colorlinks=true, linkcolor=black, citecolor=black, urlcolor=black]{hyperref}
 \usepackage{amsmath}
 \usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{etoolbox}
+
+% Identifiants techniques (noms de tables, colonnes, méthodes)
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+
+% Titre de paragraphe en tête de ligne
+\newcommand{\leadin}[1]{\par\medskip\noindent\textbf{#1}\ }
+
+% Colonnes de tableau : fichier, numéros de ligne, description
+\newcolumntype{T}{>{\raggedright\arraybackslash}p{0.50\textwidth}}
+\newcolumntype{N}{>{\raggedright\arraybackslash}p{0.13\textwidth}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\AtBeginEnvironment{tabularx}{%
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}%
+  \renewcommand{\arraystretch}{1.12}%
+}
+\setlength{\emergencystretch}{2em}
+
+% Style des extraits de code
+\definecolor{rulecode}{gray}{0.55}
+\definecolor{commentcode}{gray}{0.45}
+\lstdefinestyle{codestyle}{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  frame=single,
+  rulecolor=\color{rulecode},
+  framesep=4pt,
+  commentstyle=\color{commentcode}\itshape,
+  keywordstyle=\bfseries,
+  tabsize=2,
+  xleftmargin=0.5em,
+  xrightmargin=0.5em,
+  aboveskip=0.7em,
+  belowskip=0.7em
+}
+\lstset{style=codestyle}
 
 % Style for chapter title
 \titleformat{\chapter}[hang]
