@@ -25,6 +25,8 @@ Le schéma est divisé en parties thématiques utilisant une sémantique commune
 
 Les noms utilisés pour le reste des tables sont clairs et reflètent les données qu'on s'attend à y trouver. Cependant, concernant la table des utilisateurs, nommée \textit{tool\_user}, nous reconnaissons avoir été surpris par cette appellation. Cette dernière s'inscrit en réalité dans une chaîne de spécifications que nous détaillerons dans la section suivante. Une autre preuve de l'ambiguïté de l'appellation est que, dans le code source lui-même, la classe représentant les \textit{tool\_user} est simplement référencée par \textit{User}. Une suggestion serait de renommer la table avec un nom moins ambigu.
 
+Finalement, lors de notre analyse, nous avons observé quelques fautes d'orthographe (i.e., "requeriment" contre "requirement"). Même si peu nombreuses, nous les mentionnons tout de même.
+
 \subsection{Table Utilisateur}
 
 La table des utilisateurs \textit{tool\_user} représente la classe mère d'une chaîne de spécification définissant différents niveaux d'implication dans un projet. Cette chaîne, partant de \textit{tool\_user}, passe ensuite à \textit{customer} (une personne liée à un projet et pouvant émettre des \textit{requirement}), puis à \textit{resource} (personne travaillant sur le projet et réalisant des tâches), puis à \textit{leader} (chef d'équipe), et enfin à \textit{root} (entité au sommet du projet). Bien que les tables \textit{leader} et \textit{root} n'étaient pas incluses dans notre sélection de tables, elles représentent des éléments clés de cette chaîne et sont donc incluses ici. 
