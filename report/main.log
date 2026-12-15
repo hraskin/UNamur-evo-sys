@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.28)  28 NOV 2026 18:23
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.28)  11 DEC 2026 13:38
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -394,7 +394,7 @@ Package hyperref Info: Link coloring ON on input line 32.
 \@outlinefile=\write3
 \openout3 = `main.out'.
 
-<figs/unamur_logo.png, id=44, 526.3665pt x 583.2189pt>
+<figs/unamur_logo.png, id=88, 526.3665pt x 583.2189pt>
 File: figs/unamur_logo.png Graphic file (type png)
 <use figs/unamur_logo.png>
 Package pdftex.def Info: figs/unamur_logo.png  used on input line 36.
@@ -426,25 +426,38 @@ Chapitre 1.
 
 ]
 Chapitre 2.
+<../step_01/schema_conceptual/conceptual.pdf, id=137, 597.55246pt x 845.07718pt>
+File: ../step_01/schema_conceptual/conceptual.pdf Graphic file (type pdf)
+<use ../step_01/schema_conceptual/conceptual.pdf>
+Package pdftex.def Info: ../step_01/schema_conceptual/conceptual.pdf  used on input line 19.
+(pdftex.def)             Requested size: 452.9679pt x 640.61479pt.
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
 ) (./step_02.tex [3
 
-]
+] [4 <../step_01/schema_conceptual/conceptual.pdf>]
 Chapitre 3.
-) (./step_03.tex [4
+) (./step_03.tex [5
 
 ]
 Chapitre 4.
-) (./step_04.tex [5
+) (./step_04.tex [6
 
 ]
 Chapitre 5.
-) (./main.bbl [6
+[7
 
 ]
+Overfull \hbox (2.95245pt too wide) in paragraph at lines 30--31
+[]\OT1/cmr/m/n/12 La table des uti-li-sa-teurs \OT1/cmr/m/it/12 tool[]user \OT1/cmr/m/n/12 repr^^Sesente la classe m^^Rere d'une cha^^^Pne de sp^^Secification
+ []
+
+[8]) [9] (./main.bbl [10]
 
 LaTeX Warning: Empty `thebibliography' environment on input line 3.
 
-) [7
+) [11
 
 ] (./main.aux)
  ***********
@@ -452,21 +465,21 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: CE48B683DD16A470A1E0D8FF3A982191;1225.
+(rerunfilecheck)             Checksum: 02E519AEF3E6D9061C8FDB1CBF7F52C3;3177.
  ) 
 Here is how much of TeX's memory you used:
- 12585 strings out of 467525
- 197531 string characters out of 5418981
- 626424 words of memory out of 5000000
- 41305 multiletter control sequences out of 15000+600000
- 638112 words of font info for 81 fonts, out of 8000000 for 9000
+ 12637 strings out of 467525
+ 198553 string characters out of 5418981
+ 633486 words of memory out of 5000000
+ 41340 multiletter control sequences out of 15000+600000
+ 639067 words of font info for 84 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,7n,79p,303b,485s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmti12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt12.pfb>
-Output written on main.pdf (8 pages, 211496 bytes).
+ 75i,7n,79p,813b,485s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmcsc10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmti12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt12.pfb>
+Output written on main.pdf (12 pages, 318146 bytes).
 PDF statistics:
- 147 PDF objects out of 1000 (max. 8388607)
- 117 compressed objects within 2 object streams
- 21 named destinations out of 1000 (max. 500000)
- 86 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 249 PDF objects out of 1000 (max. 8388607)
+ 206 compressed objects within 3 object streams
+ 37 named destinations out of 1000 (max. 500000)
+ 179 words of extra memory for PDF output out of 10000 (max. 10000000)
 
