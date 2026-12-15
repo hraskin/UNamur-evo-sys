@@ -524,10 +524,10 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 
 See the array package documentation for explanation.
 Type  H <return>  for immediate help.
- ...                                              
-                                                  
+ ...
+
 l.120 ...table}{l C{2.4cm} C{2.4cm} L{7cm} L{7cm}}
-                                                  
+
 Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -536,10 +536,10 @@ If that doesn't work, type  X <return>  to quit.
 
 See the array package documentation for explanation.
 Type  H <return>  for immediate help.
- ...                                              
-                                                  
+ ...
+
 l.120 ...table}{l C{2.4cm} C{2.4cm} L{7cm} L{7cm}}
-                                                  
+
 Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -548,10 +548,10 @@ If that doesn't work, type  X <return>  to quit.
 
 See the array package documentation for explanation.
 Type  H <return>  for immediate help.
- ...                                              
-                                                  
+ ...
+
 l.120 ...table}{l C{2.4cm} C{2.4cm} L{7cm} L{7cm}}
-                                                  
+
 Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -560,10 +560,10 @@ If that doesn't work, type  X <return>  to quit.
 
 See the array package documentation for explanation.
 Type  H <return>  for immediate help.
- ...                                              
-                                                  
+ ...
+
 l.120 ...table}{l C{2.4cm} C{2.4cm} L{7cm} L{7cm}}
-                                                  
+
 Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -572,10 +572,10 @@ If that doesn't work, type  X <return>  to quit.
 
 See the array package documentation for explanation.
 Type  H <return>  for immediate help.
- ...                                              
-                                                  
+ ...
+
 l.120 ...table}{l C{2.4cm} C{2.4cm} L{7cm} L{7cm}}
-                                                  
+
 Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -584,10 +584,10 @@ If that doesn't work, type  X <return>  to quit.
 
 See the array package documentation for explanation.
 Type  H <return>  for immediate help.
- ...                                              
-                                                  
+ ...
+
 l.120 ...table}{l C{2.4cm} C{2.4cm} L{7cm} L{7cm}}
-                                                  
+
 Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -596,10 +596,10 @@ If that doesn't work, type  X <return>  to quit.
 
 See the array package documentation for explanation.
 Type  H <return>  for immediate help.
- ...                                              
-                                                  
+ ...
+
 l.120 ...table}{l C{2.4cm} C{2.4cm} L{7cm} L{7cm}}
-                                                  
+
 Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
@@ -608,16 +608,16 @@ If that doesn't work, type  X <return>  to quit.
 
 See the array package documentation for explanation.
 Type  H <return>  for immediate help.
- ...                                              
-                                                  
+ ...
+
 l.120 ...table}{l C{2.4cm} C{2.4cm} L{7cm} L{7cm}}
-                                                  
+
 Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
 
 Overfull \hbox (543.91158pt too wide) in alignment at lines 126--157
- [] [] [] [] [] [] [] [] [] 
+ [] [] [] [] [] [] [] [] []
  []
 
 
@@ -635,10 +635,10 @@ LaTeX Warning: File `figs/conceptual.pdf' not found on input line 173.
 
 See the pdftex.def package documentation for explanation.
 Type  H <return>  for immediate help.
- ...                                              
-                                                  
+ ...
+
 l.173 ...cs[width=\textwidth]{figs/conceptual.pdf}
-                                                  
+
 Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
