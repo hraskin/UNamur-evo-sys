@@ -1,0 +1,1193 @@
+<?xml version="1.0" ?>
+<TableAccesses>
+  <Database>
+    <Statement Id="111" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/UtilDAO.java" Line="29">
+    </Statement>
+    <Statement Id="113" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ProjectHistoryDAO.java" Line="35">
+    </Statement>
+    <Statement Id="195" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RepositoryDAO.java" Line="210">
+    </Statement>
+    <Statement Id="197" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RepositoryDAO.java" Line="241">
+    </Statement>
+    <Statement Id="217" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RepositoryDAO.java" Line="267">
+    </Statement>
+    <Statement Id="233" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RepositoryDAO.java" Line="299">
+    </Statement>
+    <Statement Id="235" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RepositoryDAO.java" Line="307">
+    </Statement>
+    <Statement Id="245" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RepositoryDAO.java" Line="330">
+    </Statement>
+    <Statement Id="261" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RepositoryDAO.java" Line="365">
+    </Statement>
+    <Statement Id="277" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RepositoryDAO.java" Line="387">
+    </Statement>
+    <Statement Id="292" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RepositoryDAO.java" Line="403">
+    </Statement>
+    <Statement Id="294" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RepositoryDAO.java" Line="413">
+    </Statement>
+    <Statement Id="373" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RepositoryDAO.java" Line="440">
+    </Statement>
+    <Statement Id="440" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RepositoryDAO.java" Line="468">
+    </Statement>
+    <Statement Id="533" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RepositoryDAO.java" Line="497">
+    </Statement>
+    <Statement Id="597" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RepositoryDAO.java" Line="539">
+    </Statement>
+    <Statement Id="667" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RepositoryDAO.java" Line="539">
+    </Statement>
+    <Statement Id="731" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RepositoryDAO.java" Line="565">
+    </Statement>
+    <Statement Id="733" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportResultDAO.java" Line="37">
+    </Statement>
+    <Statement Id="753" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportResultDAO.java" Line="54">
+    </Statement>
+    <Statement Id="775" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportResultDAO.java" Line="90">
+    </Statement>
+    <Statement Id="1014" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportDAO.java" Line="342">
+    </Statement>
+    <Statement Id="1259" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportDAO.java" Line="342">
+    </Statement>
+    <Statement Id="1498" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportDAO.java" Line="342">
+    </Statement>
+    <Statement Id="1743" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportDAO.java" Line="342">
+    </Statement>
+    <Statement Id="1963" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportDAO.java" Line="0">
+    </Statement>
+    <Statement Id="2183" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportDAO.java" Line="0">
+    </Statement>
+    <Statement Id="2268" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportDAO.java" Line="370">
+    </Statement>
+    <Statement Id="2277" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportDAO.java" Line="392">
+    </Statement>
+    <Statement Id="2316" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportDAO.java" Line="426">
+    </Statement>
+    <Statement Id="2477" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportDAO.java" Line="489">
+    </Statement>
+    <Statement Id="2588" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportDAO.java" Line="489">
+    </Statement>
+    <Statement Id="2745" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportDAO.java" Line="489">
+    </Statement>
+    <Statement Id="2870" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportDAO.java" Line="489">
+    </Statement>
+    <Statement Id="2995" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportDAO.java" Line="489">
+    </Statement>
+    <Statement Id="3115" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportDAO.java" Line="489">
+    </Statement>
+    <Statement Id="3267" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportDAO.java" Line="489">
+    </Statement>
+    <Statement Id="3419" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportDAO.java" Line="489">
+    </Statement>
+    <Statement Id="3526" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportDAO.java" Line="489">
+    </Statement>
+    <Statement Id="3633" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportDAO.java" Line="489">
+    </Statement>
+    <Statement Id="3789" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportDAO.java" Line="489">
+    </Statement>
+    <Statement Id="3905" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportDAO.java" Line="489">
+    </Statement>
+    <Statement Id="4061" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportDAO.java" Line="489">
+    </Statement>
+    <Statement Id="4218" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportDAO.java" Line="489">
+    </Statement>
+    <Statement Id="4330" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportDAO.java" Line="489">
+    </Statement>
+    <Statement Id="4459" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportDAO.java" Line="489">
+    </Statement>
+    <Statement Id="4571" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportDAO.java" Line="489">
+    </Statement>
+    <Statement Id="4687" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportDAO.java" Line="489">
+    </Statement>
+    <Statement Id="4807" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportDAO.java" Line="489">
+    </Statement>
+    <Statement Id="4931" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportDAO.java" Line="489">
+    </Statement>
+    <Statement Id="5092" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportDAO.java" Line="489">
+    </Statement>
+    <Statement Id="5221" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportDAO.java" Line="489">
+    </Statement>
+    <Statement Id="5345" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportDAO.java" Line="489">
+    </Statement>
+    <Statement Id="5456" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportDAO.java" Line="489">
+    </Statement>
+    <Statement Id="5521" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportDAO.java" Line="568">
+    </Statement>
+    <Statement Id="5635" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportDAO.java" Line="606">
+    </Statement>
+    <Statement Id="5660" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportDAO.java" Line="638">
+    </Statement>
+    <Statement Id="5662" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportDAO.java" Line="725">
+    </Statement>
+    <Statement Id="5704" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportDAO.java" Line="731">
+    </Statement>
+    <Statement Id="5766" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportDAO.java" Line="808">
+    </Statement>
+    <Statement Id="5771" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportDAO.java" Line="812">
+    </Statement>
+    <Statement Id="5776" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportDAO.java" Line="818">
+    </Statement>
+    <Statement Id="5790" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportDAO.java" Line="851">
+    </Statement>
+    <Statement Id="5795" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportDAO.java" Line="857">
+    </Statement>
+    <Statement Id="5800" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ReportDAO.java" Line="861">
+    </Statement>
+    <Statement Id="5811" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/InvoiceStatusDAO.java" Line="22">
+    </Statement>
+    <Statement Id="5822" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/InvoiceStatusDAO.java" Line="60">
+    </Statement>
+    <Statement Id="5843" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ExternalDataDAO.java" Line="46">
+    </Statement>
+    <Statement Id="5857" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ExternalDataDAO.java" Line="74">
+    </Statement>
+    <Statement Id="5859" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ExternalDataDAO.java" Line="115">
+    </Statement>
+    <Statement Id="5930" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ExternalDataDAO.java" Line="152">
+    </Statement>
+    <Statement Id="5935" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ExternalDataDAO.java" Line="156">
+    </Statement>
+    <Statement Id="5944" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ExternalDataDAO.java" Line="192">
+    </Statement>
+    <Statement Id="5949" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ExternalDataDAO.java" Line="276">
+    </Statement>
+    <Statement Id="5969" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RiskHistoryDAO.java" Line="51">
+    </Statement>
+    <Statement Id="6128" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RiskHistoryDAO.java" Line="94">
+    </Statement>
+    <Statement Id="6153" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RiskHistoryDAO.java" Line="118">
+    </Statement>
+    <Statement Id="6159" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskDAO.java" Line="258">
+    </Statement>
+    <Statement Id="6399" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskDAO.java" Line="314">
+    </Statement>
+    <Statement Id="6658" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskDAO.java" Line="314">
+    </Statement>
+    <Statement Id="6765" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskDAO.java" Line="376">
+    </Statement>
+    <Statement Id="6877" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskDAO.java" Line="376">
+    </Statement>
+    <Statement Id="6995" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskDAO.java" Line="376">
+    </Statement>
+    <Statement Id="7108" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskDAO.java" Line="376">
+    </Statement>
+    <Statement Id="7181" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskDAO.java" Line="422">
+    </Statement>
+    <Statement Id="7265" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskDAO.java" Line="422">
+    </Statement>
+    <Statement Id="7363" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskDAO.java" Line="459">
+    </Statement>
+    <Statement Id="7425" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskDAO.java" Line="548">
+    </Statement>
+    <Statement Id="7427" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskDAO.java" Line="639">
+    </Statement>
+    <Statement Id="7473" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskDAO.java" Line="714">
+    </Statement>
+    <Statement Id="7485" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskDAO.java" Line="759">
+    </Statement>
+    <Statement Id="7497" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskDAO.java" Line="789">
+    </Statement>
+    <Statement Id="7506" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskDAO.java" Line="799">
+    </Statement>
+    <Statement Id="7511" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskDAO.java" Line="815">
+    </Statement>
+    <Statement Id="7516" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskDAO.java" Line="819">
+    </Statement>
+    <Statement Id="7521" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskDAO.java" Line="823">
+    </Statement>
+    <Statement Id="7526" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskDAO.java" Line="828">
+    </Statement>
+    <Statement Id="7535" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskDAO.java" Line="832">
+    </Statement>
+    <Statement Id="7540" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskDAO.java" Line="836">
+    </Statement>
+    <Statement Id="7545" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskDAO.java" Line="840">
+    </Statement>
+    <Statement Id="7550" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskDAO.java" Line="844">
+    </Statement>
+    <Statement Id="7555" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskDAO.java" Line="848">
+    </Statement>
+    <Statement Id="7584" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskDAO.java" Line="970">
+    </Statement>
+    <Statement Id="7590" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskDAO.java" Line="982">
+    </Statement>
+    <Statement Id="7595" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/AttachmentHistoryDAO.java" Line="30">
+    </Statement>
+    <Statement Id="7657" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/AttachmentHistoryDAO.java" Line="68">
+    </Statement>
+    <Statement Id="7709" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ArtifactTemplateDAO.java" Line="41">
+    </Statement>
+    <Statement Id="7766" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ArtifactTemplateDAO.java" Line="64">
+    </Statement>
+    <Statement Id="7866" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CustomFormDAO.java" Line="57">
+    </Statement>
+    <Statement Id="7877" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CustomFormDAO.java" Line="109">
+    </Statement>
+    <Statement Id="7886" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CustomFormDAO.java" Line="133">
+    </Statement>
+    <Statement Id="7891" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CustomFormDAO.java" Line="158">
+    </Statement>
+    <Statement Id="7903" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CustomFormDAO.java" Line="197">
+    </Statement>
+    <Statement Id="7915" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CustomFormDAO.java" Line="217">
+    </Statement>
+    <Statement Id="7920" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/SurveyDAO.java" Line="100">
+    </Statement>
+    <Statement Id="8017" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/SurveyDAO.java" Line="148">
+    </Statement>
+    <Statement Id="8092" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/SurveyDAO.java" Line="148">
+    </Statement>
+    <Statement Id="8109" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/SurveyDAO.java" Line="182">
+    </Statement>
+    <Statement Id="8133" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/SurveyDAO.java" Line="182">
+    </Statement>
+    <Statement Id="8150" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/SurveyDAO.java" Line="222">
+    </Statement>
+    <Statement Id="8168" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/SurveyDAO.java" Line="247">
+    </Statement>
+    <Statement Id="8215" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/SurveyDAO.java" Line="289">
+    </Statement>
+    <Statement Id="8256" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/SurveyDAO.java" Line="289">
+    </Statement>
+    <Statement Id="8273" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/SurveyDAO.java" Line="312">
+    </Statement>
+    <Statement Id="8288" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/SurveyDAO.java" Line="337">
+    </Statement>
+    <Statement Id="8290" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/SurveyDAO.java" Line="367">
+    </Statement>
+    <Statement Id="8304" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/SurveyDAO.java" Line="393">
+    </Statement>
+    <Statement Id="8337" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/SurveyDAO.java" Line="412">
+    </Statement>
+    <Statement Id="8339" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/SurveyDAO.java" Line="455">
+    </Statement>
+    <Statement Id="8384" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/SurveyDAO.java" Line="496">
+    </Statement>
+    <Statement Id="8389" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/SurveyDAO.java" Line="544">
+    </Statement>
+    <Statement Id="8398" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/SurveyDAO.java" Line="549">
+    </Statement>
+    <Statement Id="8420" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/SurveyDAO.java" Line="569">
+    </Statement>
+    <Statement Id="8429" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/SurveyDAO.java" Line="576">
+    </Statement>
+    <Statement Id="8438" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/SurveyDAO.java" Line="605">
+    </Statement>
+    <Statement Id="8458" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/SurveyDAO.java" Line="625">
+    </Statement>
+    <Statement Id="8463" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/SurveyDAO.java" Line="629">
+    </Statement>
+    <Statement Id="8468" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/SurveyDAO.java" Line="633">
+    </Statement>
+    <Statement Id="8473" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/InvoiceHistoryDAO.java" Line="64">
+    </Statement>
+    <Statement Id="8609" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/InvoiceHistoryDAO.java" Line="89">
+    </Statement>
+    <Statement Id="8656" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/PlanningRelationDAO.java" Line="46">
+    </Statement>
+    <Statement Id="8703" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/PlanningRelationDAO.java" Line="67">
+    </Statement>
+    <Statement Id="8705" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/PlanningRelationDAO.java" Line="171">
+    </Statement>
+    <Statement Id="8721" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/PlanningRelationDAO.java" Line="191">
+    </Statement>
+    <Statement Id="8758" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceCapacityDAO.java" Line="111">
+    </Statement>
+    <Statement Id="8840" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceCapacityDAO.java" Line="169">
+    </Statement>
+    <Statement Id="8934" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceCapacityDAO.java" Line="169">
+    </Statement>
+    <Statement Id="9000" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceCapacityDAO.java" Line="0">
+    </Statement>
+    <Statement Id="9088" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceCapacityDAO.java" Line="169">
+    </Statement>
+    <Statement Id="9176" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceCapacityDAO.java" Line="169">
+    </Statement>
+    <Statement Id="9242" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceCapacityDAO.java" Line="0">
+    </Statement>
+    <Statement Id="9267" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceCapacityDAO.java" Line="216">
+    </Statement>
+    <Statement Id="9269" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceCapacityDAO.java" Line="248">
+    </Statement>
+    <Statement Id="9296" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceCapacityDAO.java" Line="277">
+    </Statement>
+    <Statement Id="9317" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceCapacityDAO.java" Line="300">
+    </Statement>
+    <Statement Id="9338" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceCapacityDAO.java" Line="320">
+    </Statement>
+    <Statement Id="9365" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceTaskAllocDAO.java" Line="64">
+    </Statement>
+    <Statement Id="9503" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceTaskAllocDAO.java" Line="99">
+    </Statement>
+    <Statement Id="9527" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceTaskAllocDAO.java" Line="132">
+    </Statement>
+    <Statement Id="9529" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceTaskAllocDAO.java" Line="194">
+    </Statement>
+    <Statement Id="9545" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceTaskAllocDAO.java" Line="232">
+    </Statement>
+    <Statement Id="9686" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceTaskAllocDAO.java" Line="326">
+    </Statement>
+    <Statement Id="9691" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/DataAccess.java" Line="309">
+    </Statement>
+    <Statement Id="9697" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/DataAccess.java" Line="327">
+    </Statement>
+    <Statement Id="9744" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskStatusDAO.java" Line="70">
+    </Statement>
+    <Statement Id="9755" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskStatusDAO.java" Line="101">
+    </Statement>
+    <Statement Id="9763" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskStatusDAO.java" Line="134">
+    </Statement>
+    <Statement Id="9774" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskStatusDAO.java" Line="169">
+    </Statement>
+    <Statement Id="9776" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/LeaderDAO.java" Line="32">
+    </Statement>
+    <Statement Id="9786" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/LeaderDAO.java" Line="52">
+    </Statement>
+    <Statement Id="9958" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/LeaderDAO.java" Line="80">
+    </Statement>
+    <Statement Id="10117" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/LeaderDAO.java" Line="131">
+    </Statement>
+    <Statement Id="10283" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/LeaderDAO.java" Line="181">
+    </Statement>
+    <Statement Id="10292" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/PreferenceDAO.java" Line="48">
+    </Statement>
+    <Statement Id="10304" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/PreferenceDAO.java" Line="90">
+    </Statement>
+    <Statement Id="10306" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/PreferenceDAO.java" Line="161">
+    </Statement>
+    <Statement Id="10322" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/PreferenceDAO.java" Line="183">
+    </Statement>
+    <Statement Id="10331" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceTaskAllocPlannedDAO.java" Line="35">
+    </Statement>
+    <Statement Id="10365" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceTaskAllocPlannedDAO.java" Line="60">
+    </Statement>
+    <Statement Id="10367" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceTaskAllocPlannedDAO.java" Line="97">
+    </Statement>
+    <Statement Id="10383" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceTaskAllocPlannedDAO.java" Line="120">
+    </Statement>
+    <Statement Id="10417" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CustomerFunctionDAO.java" Line="48">
+    </Statement>
+    <Statement Id="10461" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CustomerFunctionDAO.java" Line="74">
+    </Statement>
+    <Statement Id="10463" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CustomerFunctionDAO.java" Line="110">
+    </Statement>
+    <Statement Id="10477" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CustomerFunctionDAO.java" Line="129">
+    </Statement>
+    <Statement Id="10490" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CustomerFunctionDAO.java" Line="172">
+    </Statement>
+    <Statement Id="10499" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/PlanningDAO.java" Line="75">
+    </Statement>
+    <Statement Id="10533" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/PlanningDAO.java" Line="115">
+    </Statement>
+    <Statement Id="10649" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/PlanningDAO.java" Line="172">
+    </Statement>
+    <Statement Id="10850" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/PlanningDAO.java" Line="297">
+    </Statement>
+    <Statement Id="11073" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/PlanningDAO.java" Line="297">
+    </Statement>
+    <Statement Id="11294" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/PlanningDAO.java" Line="297">
+    </Statement>
+    <Statement Id="11497" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/PlanningDAO.java" Line="297">
+    </Statement>
+    <Statement Id="11533" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/PlanningDAO.java" Line="373">
+    </Statement>
+    <Statement Id="11535" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/OccurrenceHistoryDAO.java" Line="32">
+    </Statement>
+    <Statement Id="11600" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/OccurrenceHistoryDAO.java" Line="73">
+    </Statement>
+    <Statement Id="11767" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="178">
+    </Statement>
+    <Statement Id="11940" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="178">
+    </Statement>
+    <Statement Id="12102" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="178">
+    </Statement>
+    <Statement Id="12270" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="178">
+    </Statement>
+    <Statement Id="12449" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="178">
+    </Statement>
+    <Statement Id="12623" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="178">
+    </Statement>
+    <Statement Id="12751" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="257">
+    </Statement>
+    <Statement Id="12898" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="335">
+    </Statement>
+    <Statement Id="13062" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="335">
+    </Statement>
+    <Statement Id="13165" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="405">
+    </Statement>
+    <Statement Id="13197" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="472">
+    </Statement>
+    <Statement Id="13235" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="472">
+    </Statement>
+    <Statement Id="13377" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="13560" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="13748" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="13913" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="14049" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="14197" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="14380" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="14563" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="14698" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="14834" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="15017" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="15206" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="15347" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="15529" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="15671" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="15848" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="15984" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="16155" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="16303" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="16451" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="16598" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="16746" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="16922" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="17105" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="17252" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="17405" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="17587" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="17728" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="17881" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="18058" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="18240" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="18411" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="18559" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="18695" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="18871" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="19013" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="19160" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="19302" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="19490" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="19679" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="19856" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="19997" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="20174" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="20315" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="20469" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="20611" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="20794" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="20942" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="21113" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="21296" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="21438" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="21614" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="21791" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="21962" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="22092" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="22240" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="22416" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="22593" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="22747" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="22918" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="23060" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="23237" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="23384" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="23554" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="23736" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="23913" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="24055" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="24191" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="24373" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="24515" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="24692" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="24839" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="541">
+    </Statement>
+    <Statement Id="24983" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="632">
+    </Statement>
+    <Statement Id="25135" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="632">
+    </Statement>
+    <Statement Id="25281" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="632">
+    </Statement>
+    <Statement Id="25431" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="632">
+    </Statement>
+    <Statement Id="25628" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="698">
+    </Statement>
+    <Statement Id="25831" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="698">
+    </Statement>
+    <Statement Id="25948" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="756">
+    </Statement>
+    <Statement Id="25950" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="818">
+    </Statement>
+    <Statement Id="25978" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="855">
+    </Statement>
+    <Statement Id="26008" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="902">
+    </Statement>
+    <Statement Id="26032" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="902">
+    </Statement>
+    <Statement Id="26037" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="981">
+    </Statement>
+    <Statement Id="26042" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="986">
+    </Statement>
+    <Statement Id="26051" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="990">
+    </Statement>
+    <Statement Id="26056" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="994">
+    </Statement>
+    <Statement Id="26061" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="998">
+    </Statement>
+    <Statement Id="26070" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementDAO.java" Line="1093">
+    </Statement>
+    <Statement Id="26075" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementHistoryDAO.java" Line="39">
+    </Statement>
+    <Statement Id="26105" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementHistoryDAO.java" Line="91">
+    </Statement>
+    <Statement Id="26171" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementHistoryDAO.java" Line="122">
+    </Statement>
+    <Statement Id="26182" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CostStatusDAO.java" Line="54">
+    </Statement>
+    <Statement Id="26196" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CostStatusDAO.java" Line="77">
+    </Statement>
+    <Statement Id="26207" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CostStatusDAO.java" Line="100">
+    </Statement>
+    <Statement Id="26276" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/AdditionalFieldDAO.java" Line="60">
+    </Statement>
+    <Statement Id="26351" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/AdditionalFieldDAO.java" Line="60">
+    </Statement>
+    <Statement Id="26353" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/AdditionalFieldDAO.java" Line="119">
+    </Statement>
+    <Statement Id="26358" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/AdditionalFieldDAO.java" Line="119">
+    </Statement>
+    <Statement Id="26373" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/AdditionalFieldDAO.java" Line="123">
+    </Statement>
+    <Statement Id="26388" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/AdditionalFieldDAO.java" Line="123">
+    </Statement>
+    <Statement Id="26393" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/AdditionalFieldDAO.java" Line="159">
+    </Statement>
+    <Statement Id="26421" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/AdditionalFieldDAO.java" Line="200">
+    </Statement>
+    <Statement Id="26434" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/AdditionalFieldDAO.java" Line="220">
+    </Statement>
+    <Statement Id="26459" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/AdditionalFieldDAO.java" Line="246">
+    </Statement>
+    <Statement Id="26483" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/AdditionalFieldDAO.java" Line="268">
+    </Statement>
+    <Statement Id="26489" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/AdditionalFieldDAO.java" Line="322">
+    </Statement>
+    <Statement Id="26508" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/AdditionalFieldDAO.java" Line="341">
+    </Statement>
+    <Statement Id="26517" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CostDAO.java" Line="144">
+    </Statement>
+    <Statement Id="26529" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CostDAO.java" Line="166">
+    </Statement>
+    <Statement Id="26554" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CostDAO.java" Line="192">
+    </Statement>
+    <Statement Id="26559" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CostDAO.java" Line="230">
+    </Statement>
+    <Statement Id="26587" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CostDAO.java" Line="279">
+    </Statement>
+    <Statement Id="26751" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CostDAO.java" Line="334">
+    </Statement>
+    <Statement Id="26753" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CostDAO.java" Line="397">
+    </Statement>
+    <Statement Id="26771" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CostDAO.java" Line="441">
+    </Statement>
+    <Statement Id="26852" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CostDAO.java" Line="462">
+    </Statement>
+    <Statement Id="26854" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CostDAO.java" Line="488">
+    </Statement>
+    <Statement Id="26859" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CostDAO.java" Line="492">
+    </Statement>
+    <Statement Id="26864" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CostDAO.java" Line="497">
+    </Statement>
+    <Statement Id="26873" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CostDAO.java" Line="501">
+    </Statement>
+    <Statement Id="26878" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CostDAO.java" Line="505">
+    </Statement>
+    <Statement Id="26883" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CostDAO.java" Line="533">
+    </Statement>
+    <Statement Id="26894" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CostDAO.java" Line="537">
+    </Statement>
+    <Statement Id="26899" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CostDAO.java" Line="544">
+    </Statement>
+    <Statement Id="26920" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CostDAO.java" Line="550">
+    </Statement>
+    <Statement Id="26931" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CostDAO.java" Line="556">
+    </Statement>
+    <Statement Id="26942" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CostDAO.java" Line="564">
+    </Statement>
+    <Statement Id="26947" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CostDAO.java" Line="568">
+    </Statement>
+    <Statement Id="26952" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CostDAO.java" Line="592">
+    </Statement>
+    <Statement Id="27030" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CostDAO.java" Line="611">
+    </Statement>
+    <Statement Id="27197" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CostDAO.java" Line="0">
+    </Statement>
+    <Statement Id="27382" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CostDAO.java" Line="0">
+    </Statement>
+    <Statement Id="27637" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CostDAO.java" Line="0">
+    </Statement>
+    <Statement Id="27804" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CostDAO.java" Line="0">
+    </Statement>
+    <Statement Id="27821" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CostDAO.java" Line="832">
+    </Statement>
+    <Statement Id="27890" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CostDAO.java" Line="856">
+    </Statement>
+    <Statement Id="27892" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/InvoiceDAO.java" Line="63">
+    </Statement>
+    <Statement Id="27946" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/InvoiceDAO.java" Line="106">
+    </Statement>
+    <Statement Id="28062" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/InvoiceDAO.java" Line="167">
+    </Statement>
+    <Statement Id="28064" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/InvoiceDAO.java" Line="190">
+    </Statement>
+    <Statement Id="28069" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/InvoiceDAO.java" Line="194">
+    </Statement>
+    <Statement Id="28074" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/InvoiceDAO.java" Line="220">
+    </Statement>
+    <Statement Id="28110" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/InvoiceDAO.java" Line="241">
+    </Statement>
+    <Statement Id="28119" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/InvoiceDAO.java" Line="255">
+    </Statement>
+    <Statement Id="28140" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/InvoiceDAO.java" Line="272">
+    </Statement>
+    <Statement Id="28256" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/InvoiceDAO.java" Line="299">
+    </Statement>
+    <Statement Id="28258" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ArtifactDAO.java" Line="80">
+    </Statement>
+    <Statement Id="28278" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ArtifactDAO.java" Line="91">
+    </Statement>
+    <Statement Id="28346" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ArtifactDAO.java" Line="120">
+    </Statement>
+    <Statement Id="28411" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ArtifactDAO.java" Line="144">
+    </Statement>
+    <Statement Id="28455" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/DiscussionTopicDAO.java" Line="51">
+    </Statement>
+    <Statement Id="28499" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/DiscussionTopicDAO.java" Line="80">
+    </Statement>
+    <Statement Id="28505" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/DiscussionTopicDAO.java" Line="133">
+    </Statement>
+    <Statement Id="28510" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/DiscussionTopicDAO.java" Line="137">
+    </Statement>
+    <Statement Id="28521" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/DiscussionTopicDAO.java" Line="160">
+    </Statement>
+    <Statement Id="28523" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/DiscussionTopicDAO.java" Line="199">
+    </Statement>
+    <Statement Id="28557" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/DiscussionTopicDAO.java" Line="225">
+    </Statement>
+    <Statement Id="28570" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/DepartmentDAO.java" Line="32">
+    </Statement>
+    <Statement Id="28583" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskNodeTemplateDAO.java" Line="62">
+    </Statement>
+    <Statement Id="28596" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskNodeTemplateDAO.java" Line="69">
+    </Statement>
+    <Statement Id="28625" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskNodeTemplateDAO.java" Line="309">
+    </Statement>
+    <Statement Id="28658" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskNodeTemplateDAO.java" Line="309">
+    </Statement>
+    <Statement Id="28699" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskNodeTemplateDAO.java" Line="354">
+    </Statement>
+    <Statement Id="28713" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskNodeTemplateDAO.java" Line="377">
+    </Statement>
+    <Statement Id="28730" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskNodeTemplateDAO.java" Line="398">
+    </Statement>
+    <Statement Id="28890" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskNodeTemplateDAO.java" Line="519">
+    </Statement>
+    <Statement Id="28935" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskNodeTemplateDAO.java" Line="567">
+    </Statement>
+    <Statement Id="28951" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskNodeTemplateDAO.java" Line="598">
+    </Statement>
+    <Statement Id="28987" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskNodeTemplateDAO.java" Line="628">
+    </Statement>
+    <Statement Id="29000" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskNodeTemplateDAO.java" Line="660">
+    </Statement>
+    <Statement Id="29044" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskNodeTemplateDAO.java" Line="700">
+    </Statement>
+    <Statement Id="29050" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskNodeTemplateDAO.java" Line="728">
+    </Statement>
+    <Statement Id="29064" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskNodeTemplateDAO.java" Line="799">
+    </Statement>
+    <Statement Id="29073" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskNodeTemplateDAO.java" Line="811">
+    </Statement>
+    <Statement Id="29078" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/DbQueryDAO.java" Line="139">
+    </Statement>
+    <Statement Id="29086" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RiskStatusDAO.java" Line="21">
+    </Statement>
+    <Statement Id="29097" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RiskStatusDAO.java" Line="44">
+    </Statement>
+    <Statement Id="29170" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ProjectDAO.java" Line="136">
+    </Statement>
+    <Statement Id="29394" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ProjectDAO.java" Line="178">
+    </Statement>
+    <Statement Id="29624" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ProjectDAO.java" Line="178">
+    </Statement>
+    <Statement Id="29723" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ProjectDAO.java" Line="236">
+    </Statement>
+    <Statement Id="29794" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ProjectDAO.java" Line="276">
+    </Statement>
+    <Statement Id="29870" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ProjectDAO.java" Line="276">
+    </Statement>
+    <Statement Id="29991" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ProjectDAO.java" Line="320">
+    </Statement>
+    <Statement Id="30118" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ProjectDAO.java" Line="320">
+    </Statement>
+    <Statement Id="30240" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ProjectDAO.java" Line="320">
+    </Statement>
+    <Statement Id="30356" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ProjectDAO.java" Line="320">
+    </Statement>
+    <Statement Id="30506" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ProjectDAO.java" Line="362">
+    </Statement>
+    <Statement Id="30662" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ProjectDAO.java" Line="362">
+    </Statement>
+    <Statement Id="30823" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ProjectDAO.java" Line="362">
+    </Statement>
+    <Statement Id="30968" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ProjectDAO.java" Line="362">
+    </Statement>
+    <Statement Id="31056" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ProjectDAO.java" Line="423">
+    </Statement>
+    <Statement Id="31058" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ProjectDAO.java" Line="556">
+    </Statement>
+    <Statement Id="31125" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ProjectDAO.java" Line="639">
+    </Statement>
+    <Statement Id="31216" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ProjectDAO.java" Line="765">
+    </Statement>
+    <Statement Id="31243" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/UserDAO.java" Line="66">
+    </Statement>
+    <Statement Id="31272" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/UserDAO.java" Line="66">
+    </Statement>
+    <Statement Id="31299" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/UserDAO.java" Line="98">
+    </Statement>
+    <Statement Id="31301" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/UserDAO.java" Line="171">
+    </Statement>
+    <Statement Id="31400" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/UserDAO.java" Line="254">
+    </Statement>
+    <Statement Id="31457" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/UserDAO.java" Line="254">
+    </Statement>
+    <Statement Id="31466" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/UserDAO.java" Line="317">
+    </Statement>
+    <Statement Id="31475" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/UserDAO.java" Line="337">
+    </Statement>
+    <Statement Id="31480" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/UserDAO.java" Line="370">
+    </Statement>
+    <Statement Id="31510" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/UserDAO.java" Line="412">
+    </Statement>
+    <Statement Id="31608" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/UserDAO.java" Line="469">
+    </Statement>
+    <Statement Id="31641" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/UserDAO.java" Line="0">
+    </Statement>
+    <Statement Id="31690" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/UserDAO.java" Line="532">
+    </Statement>
+    <Statement Id="31739" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/UserDAO.java" Line="532">
+    </Statement>
+    <Statement Id="31788" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/UserDAO.java" Line="532">
+    </Statement>
+    <Statement Id="31790" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/OccurrenceDAO.java" Line="110">
+    </Statement>
+    <Statement Id="31809" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/OccurrenceDAO.java" Line="129">
+    </Statement>
+    <Statement Id="31811" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/OccurrenceDAO.java" Line="148">
+    </Statement>
+    <Statement Id="31896" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/OccurrenceDAO.java" Line="172">
+    </Statement>
+    <Statement Id="32011" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/OccurrenceDAO.java" Line="221">
+    </Statement>
+    <Statement Id="32096" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/OccurrenceDAO.java" Line="221">
+    </Statement>
+    <Statement Id="32199" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/OccurrenceDAO.java" Line="221">
+    </Statement>
+    <Statement Id="32296" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/OccurrenceDAO.java" Line="221">
+    </Statement>
+    <Statement Id="32369" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/OccurrenceDAO.java" Line="252">
+    </Statement>
+    <Statement Id="32380" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/OccurrenceDAO.java" Line="284">
+    </Statement>
+    <Statement Id="32403" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/OccurrenceDAO.java" Line="298">
+    </Statement>
+    <Statement Id="32494" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/OccurrenceDAO.java" Line="331">
+    </Statement>
+    <Statement Id="32515" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/OccurrenceDAO.java" Line="367">
+    </Statement>
+    <Statement Id="32520" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/OccurrenceDAO.java" Line="403">
+    </Statement>
+    <Statement Id="32540" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/OccurrenceDAO.java" Line="426">
+    </Statement>
+    <Statement Id="32545" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/OccurrenceDAO.java" Line="434">
+    </Statement>
+    <Statement Id="32554" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/OccurrenceDAO.java" Line="438">
+    </Statement>
+    <Statement Id="32559" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/OccurrenceDAO.java" Line="442">
+    </Statement>
+    <Statement Id="32564" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/OccurrenceDAO.java" Line="446">
+    </Statement>
+    <Statement Id="32569" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/OccurrenceDAO.java" Line="488">
+    </Statement>
+    <Statement Id="32583" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/OccurrenceDAO.java" Line="510">
+    </Statement>
+    <Statement Id="32603" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/OccurrenceDAO.java" Line="532">
+    </Statement>
+    <Statement Id="32608" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/OccurrenceDAO.java" Line="536">
+    </Statement>
+    <Statement Id="32673" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/OccurrenceDAO.java" Line="572">
+    </Statement>
+    <Statement Id="32767" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/DiscussionDAO.java" Line="63">
+    </Statement>
+    <Statement Id="33523" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/DiscussionDAO.java" Line="0">
+    </Statement>
+    <Statement Id="34279" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/DiscussionDAO.java" Line="0">
+    </Statement>
+    <Statement Id="34287" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementStatusDAO.java" Line="28">
+    </Statement>
+    <Statement Id="34298" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementStatusDAO.java" Line="68">
+    </Statement>
+    <Statement Id="34309" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RequirementStatusDAO.java" Line="94">
+    </Statement>
+    <Statement Id="34418" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RiskDAO.java" Line="77">
+    </Statement>
+    <Statement Id="34579" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RiskDAO.java" Line="119">
+    </Statement>
+    <Statement Id="34728" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RiskDAO.java" Line="119">
+    </Statement>
+    <Statement Id="34865" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RiskDAO.java" Line="159">
+    </Statement>
+    <Statement Id="34913" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RiskDAO.java" Line="216">
+    </Statement>
+    <Statement Id="34918" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RiskDAO.java" Line="269">
+    </Statement>
+    <Statement Id="34956" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RiskDAO.java" Line="349">
+    </Statement>
+    <Statement Id="34961" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RiskDAO.java" Line="353">
+    </Statement>
+    <Statement Id="34966" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RiskDAO.java" Line="358">
+    </Statement>
+    <Statement Id="34975" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RiskDAO.java" Line="362">
+    </Statement>
+    <Statement Id="34980" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RiskDAO.java" Line="366">
+    </Statement>
+    <Statement Id="34999" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/AttachmentDAO.java" Line="80">
+    </Statement>
+    <Statement Id="35007" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/AttachmentDAO.java" Line="107">
+    </Statement>
+    <Statement Id="35028" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/AttachmentDAO.java" Line="151">
+    </Statement>
+    <Statement Id="35039" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/AttachmentDAO.java" Line="172">
+    </Statement>
+    <Statement Id="35045" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/AttachmentDAO.java" Line="179">
+    </Statement>
+    <Statement Id="35050" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/AttachmentDAO.java" Line="218">
+    </Statement>
+    <Statement Id="35082" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/AttachmentDAO.java" Line="242">
+    </Statement>
+    <Statement Id="35084" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/AttachmentDAO.java" Line="264">
+    </Statement>
+    <Statement Id="35114" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/AttachmentDAO.java" Line="298">
+    </Statement>
+    <Statement Id="35207" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/AttachmentDAO.java" Line="317">
+    </Statement>
+    <Statement Id="35251" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/AttachmentDAO.java" Line="348">
+    </Statement>
+    <Statement Id="35271" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/AttachmentDAO.java" Line="417">
+    </Statement>
+    <Statement Id="35292" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/AttachmentDAO.java" Line="454">
+    </Statement>
+    <Statement Id="35301" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CustomerDAO.java" Line="86">
+    </Statement>
+    <Statement Id="35311" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CustomerDAO.java" Line="0">
+    </Statement>
+    <Statement Id="35418" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CustomerDAO.java" Line="120">
+    </Statement>
+    <Statement Id="35525" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CustomerDAO.java" Line="188">
+    </Statement>
+    <Statement Id="35637" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CustomerDAO.java" Line="219">
+    </Statement>
+    <Statement Id="35754" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CustomerDAO.java" Line="249">
+    </Statement>
+    <Statement Id="35865" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CustomerDAO.java" Line="282">
+    </Statement>
+    <Statement Id="35889" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CustomerDAO.java" Line="317">
+    </Statement>
+    <Statement Id="35898" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CustomerDAO.java" Line="349">
+    </Statement>
+    <Statement Id="35922" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CustomerDAO.java" Line="385">
+    </Statement>
+    <Statement Id="35931" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/EventDAO.java" Line="27">
+    </Statement>
+    <Statement Id="35945" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceDAO.java" Line="56">
+    </Statement>
+    <Statement Id="35963" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceDAO.java" Line="77">
+    </Statement>
+    <Statement Id="35985" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceDAO.java" Line="148">
+    </Statement>
+    <Statement Id="36141" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceDAO.java" Line="223">
+    </Statement>
+    <Statement Id="36291" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceDAO.java" Line="223">
+    </Statement>
+    <Statement Id="36452" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceDAO.java" Line="223">
+    </Statement>
+    <Statement Id="36612" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceDAO.java" Line="223">
+    </Statement>
+    <Statement Id="36751" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceDAO.java" Line="274">
+    </Statement>
+    <Statement Id="36890" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceDAO.java" Line="324">
+    </Statement>
+    <Statement Id="37035" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceDAO.java" Line="356">
+    </Statement>
+    <Statement Id="37042" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/AreaDAO.java" Line="30">
+    </Statement>
+    <Statement Id="37052" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/AreaDAO.java" Line="59">
+    </Statement>
+    <Statement Id="37054" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/AreaDAO.java" Line="86">
+    </Statement>
+    <Statement Id="37073" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/AreaDAO.java" Line="107">
+    </Statement>
+    <Statement Id="37078" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/AreaDAO.java" Line="126">
+    </Statement>
+    <Statement Id="37091" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/AreaDAO.java" Line="167">
+    </Statement>
+    <Statement Id="37200" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceTaskDAO.java" Line="127">
+    </Statement>
+    <Statement Id="37315" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceTaskDAO.java" Line="127">
+    </Statement>
+    <Statement Id="37442" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceTaskDAO.java" Line="188">
+    </Statement>
+    <Statement Id="37448" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceTaskDAO.java" Line="323">
+    </Statement>
+    <Statement Id="37619" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceTaskDAO.java" Line="480">
+    </Statement>
+    <Statement Id="37749" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceTaskDAO.java" Line="636">
+    </Statement>
+    <Statement Id="38101" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceTaskDAO.java" Line="731">
+    </Statement>
+    <Statement Id="38441" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceTaskDAO.java" Line="731">
+    </Statement>
+    <Statement Id="38787" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceTaskDAO.java" Line="731">
+    </Statement>
+    <Statement Id="39143" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceTaskDAO.java" Line="731">
+    </Statement>
+    <Statement Id="39477" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceTaskDAO.java" Line="731">
+    </Statement>
+    <Statement Id="39827" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceTaskDAO.java" Line="731">
+    </Statement>
+    <Statement Id="40167" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceTaskDAO.java" Line="731">
+    </Statement>
+    <Statement Id="40517" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceTaskDAO.java" Line="731">
+    </Statement>
+    <Statement Id="40879" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceTaskDAO.java" Line="731">
+    </Statement>
+    <Statement Id="41235" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceTaskDAO.java" Line="731">
+    </Statement>
+    <Statement Id="41579" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceTaskDAO.java" Line="731">
+    </Statement>
+    <Statement Id="41925" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceTaskDAO.java" Line="731">
+    </Statement>
+    <Statement Id="42027" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceTaskDAO.java" Line="806">
+    </Statement>
+    <Statement Id="42029" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceTaskDAO.java" Line="908">
+    </Statement>
+    <Statement Id="42055" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceTaskDAO.java" Line="996">
+    </Statement>
+    <Statement Id="42087" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceTaskDAO.java" Line="1064">
+    </Statement>
+    <Statement Id="42119" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceTaskDAO.java" Line="1354">
+    </Statement>
+    <Statement Id="42136" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceTaskDAO.java" Line="1475">
+    </Statement>
+    <Statement Id="42309" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceTaskDAO.java" Line="1531">
+    </Statement>
+    <Statement Id="42318" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ResourceTaskDAO.java" Line="1746">
+    </Statement>
+    <Statement Id="42329" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ProjectStatusDAO.java" Line="29">
+    </Statement>
+    <Statement Id="42340" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ProjectStatusDAO.java" Line="74">
+    </Statement>
+    <Statement Id="42351" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ProjectStatusDAO.java" Line="96">
+    </Statement>
+    <Statement Id="42365" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/MetaFormDAO.java" Line="27">
+    </Statement>
+    <Statement Id="42382" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/MetaFormDAO.java" Line="52">
+    </Statement>
+    <Statement Id="42412" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/MetaFormDAO.java" Line="82">
+    </Statement>
+    <Statement Id="42417" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/MetaFormDAO.java" Line="110">
+    </Statement>
+    <Statement Id="42443" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/MetaFormDAO.java" Line="126">
+    </Statement>
+    <Statement Id="42503" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/MetaFieldDAO.java" Line="35">
+    </Statement>
+    <Statement Id="42547" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/MetaFieldDAO.java" Line="98">
+    </Statement>
+    <Statement Id="42595" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/MetaFieldDAO.java" Line="98">
+    </Statement>
+    <Statement Id="42694" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/MetaFieldDAO.java" Line="125">
+    </Statement>
+    <Statement Id="42714" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/MetaFieldDAO.java" Line="155">
+    </Statement>
+    <Statement Id="42747" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/MetaFieldDAO.java" Line="197">
+    </Statement>
+    <Statement Id="42749" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/MetaFieldDAO.java" Line="262">
+    </Statement>
+    <Statement Id="42818" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/MetaFieldDAO.java" Line="320">
+    </Statement>
+    <Statement Id="42823" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/MetaFieldDAO.java" Line="340">
+    </Statement>
+    <Statement Id="42948" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskHistoryDAO.java" Line="137">
+    </Statement>
+    <Statement Id="43059" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskHistoryDAO.java" Line="187">
+    </Statement>
+    <Statement Id="43184" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskHistoryDAO.java" Line="229">
+    </Statement>
+    <Statement Id="43297" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskHistoryDAO.java" Line="276">
+    </Statement>
+    <Statement Id="43366" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskHistoryDAO.java" Line="318">
+    </Statement>
+    <Statement Id="43368" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskHistoryDAO.java" Line="342">
+    </Statement>
+    <Statement Id="43385" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskHistoryDAO.java" Line="360">
+    </Statement>
+    <Statement Id="43398" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskHistoryDAO.java" Line="409">
+    </Statement>
+    <Statement Id="43428" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RepositoryPolicyDAO.java" Line="25">
+    </Statement>
+    <Statement Id="43433" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RepositoryPolicyDAO.java" Line="49">
+    </Statement>
+    <Statement Id="43453" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RepositoryPolicyDAO.java" Line="68">
+    </Statement>
+    <Statement Id="43517" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskTemplateDAO.java" Line="30">
+    </Statement>
+    <Statement Id="43588" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskTemplateDAO.java" Line="0">
+    </Statement>
+    <Statement Id="43658" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/TaskTemplateDAO.java" Line="111">
+    </Statement>
+    <Statement Id="43829" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/RootDAO.java" Line="42">
+    </Statement>
+    <Statement Id="43991" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ExpenseDAO.java" Line="56">
+    </Statement>
+    <Statement Id="44142" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ExpenseDAO.java" Line="56">
+    </Statement>
+    <Statement Id="44221" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ExpenseDAO.java" Line="81">
+    </Statement>
+    <Statement Id="44230" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ExpenseDAO.java" Line="105">
+    </Statement>
+    <Statement Id="44235" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ExpenseDAO.java" Line="140">
+    </Statement>
+    <Statement Id="44247" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ExpenseDAO.java" Line="171">
+    </Statement>
+    <Statement Id="44252" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ExpenseDAO.java" Line="176">
+    </Statement>
+    <Statement Id="44261" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ExpenseDAO.java" Line="180">
+    </Statement>
+    <Statement Id="44266" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/ExpenseDAO.java" Line="184">
+    </Statement>
+    <Statement Id="44290" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/NotificationDAO.java" Line="48">
+    </Statement>
+    <Statement Id="44309" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/NotificationDAO.java" Line="48">
+    </Statement>
+    <Statement Id="44345" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/NotificationDAO.java" Line="108">
+    </Statement>
+    <Statement Id="44350" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/NotificationDAO.java" Line="161">
+    </Statement>
+    <Statement Id="44397" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/NotificationDAO.java" Line="186">
+    </Statement>
+    <Statement Id="44407" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/NotificationDAO.java" Line="212">
+    </Statement>
+    <Statement Id="44409" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/NotificationDAO.java" Line="245">
+    </Statement>
+    <Statement Id="44421" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/NotificationDAO.java" Line="269">
+    </Statement>
+    <Statement Id="44426" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/NotificationDAO.java" Line="284">
+    </Statement>
+    <Statement Id="44444" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CompanyDAO.java" Line="22">
+    </Statement>
+    <Statement Id="44459" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CompanyDAO.java" Line="45">
+    </Statement>
+    <Statement Id="44461" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CompanyDAO.java" Line="71">
+    </Statement>
+    <Statement Id="44505" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CompanyDAO.java" Line="94">
+    </Statement>
+    <Statement Id="44510" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CompanyDAO.java" Line="109">
+    </Statement>
+    <Statement Id="44613" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CategoryDAO.java" Line="84">
+    </Statement>
+    <Statement Id="44707" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CategoryDAO.java" Line="110">
+    </Statement>
+    <Statement Id="44768" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CategoryDAO.java" Line="139">
+    </Statement>
+    <Statement Id="44770" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CategoryDAO.java" Line="206">
+    </Statement>
+    <Statement Id="44829" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CategoryDAO.java" Line="267">
+    </Statement>
+    <Statement Id="44834" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CategoryDAO.java" Line="286">
+    </Statement>
+    <Statement Id="44906" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CategoryDAO.java" Line="310">
+    </Statement>
+    <Statement Id="44980" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/CategoryDAO.java" Line="310">
+    </Statement>
+    <Statement Id="44982" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/EdiDAO.java" Line="44">
+    </Statement>
+    <Statement Id="45005" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/EdiDAO.java" Line="81">
+    </Statement>
+    <Statement Id="45016" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/EdiDAO.java" Line="105">
+    </Statement>
+    <Statement Id="45026" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/FunctionDAO.java" Line="33">
+    </Statement>
+    <Statement Id="45036" Path="D:/dev/school_project/plandora/plandora-code-r350/java/com/pandora/dao/FunctionDAO.java" Line="66">
+    </Statement>
+</Database>  
+</TableAccesses>
