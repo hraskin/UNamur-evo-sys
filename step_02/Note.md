@@ -51,7 +51,7 @@ task_history:
 - resource_id=? / ressource
 - th.id = th.iteration / confirmed iteration is a foreign key
 
-requirements
+#### type of assiocaitions
 
 `project`, `requeriment`, `task`, and `invoice` share `planning.id` as a parent relationship (`id` is a foreign key to `planning.id`).
 
