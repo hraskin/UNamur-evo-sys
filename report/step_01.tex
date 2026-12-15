@@ -165,7 +165,7 @@ Il est également intéressant de noter les résultats concernant la table \text
 
 La technique suivante consiste à explorer manuellement le code source de Plandora. Plus précisément, nous nous concentrons sur le backend Java et sur la couche DAO et TO. Cette exploration a permis d'identifier 3 cas spécifiques : les références par colonnes, l'héritage et l'auto-référence.
 
-Dans le premier cas, une référence par colonne est une relation où une colonne dédiée d'une table (par exemple \texttt{user\_id}) contient l'identifiant d'une ligne d'une autre table. Lors de l'insertion, l'application remplit cette colonne avec l'identifiant de l'objet associé. La Table~\ref{tab:column-references} présente les résultats dans ce cas. Pour chaque relation identifiée, les résultats précisent la colonne cible et la table cible.
+Dans le premier cas, une référence par colonne est une relation où une colonne dédiée d'une table (par exemple \textit{user\_id}) contient l'identifiant d'une ligne d'une autre table. Lors de l'insertion, l'application remplit cette colonne avec l'identifiant de l'objet associé. La Table~\ref{tab:column-references} présente les résultats dans ce cas. Pour chaque relation identifiée, les résultats précisent la colonne cible et la table cible.
 
 \begin{table}[h]
 \centering
@@ -183,7 +183,7 @@ risk\_history & user\_id & tool\_user \\
 \label{tab:column-references}
 \end{table}
 
-Le deuxième cas, l'héritage, correspond à des relations d'héritage entre deux tables. La table~\ref{tab:inheritance} présente les résultats en précisant la table mère et ses tables enfants. Dans ces cas, les deux tables partagent le même identifiant.
+Le deuxième cas, l'héritage, correspond à des relations d'héritage entre deux classes dans le code source. La table~\ref{tab:inheritance} présente les résultats en précisant la table mère et ses tables enfants, chacune représentée par une classe. Dans ces cas, les deux tables partagent le même identifiant.
 
 \begin{table}[h]
 \centering
