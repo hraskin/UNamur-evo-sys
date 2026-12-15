@@ -1,1 +1,280 @@
 \chapter{Étape 2}
+
+\section{Analyse du code}
+
+\subsection{SQLInspect}
+
+SQLInspect a été utilisé pour effectuer l'analyse statique des requêtes SQL afin d'obtenir davantage d'informations, éventuellement nouvelles, sur les clés étrangères, les types d'associations entre les tables, etc. SQLInspect infère qu'une requête a été exécutée chaque fois qu'un \textbf{exécuteur de requêtes (exec)} a été appelé; cela est défini dans les paramètres \textbf{extractor} de SQLInspect, qui utilise JDBC, JPA, SPRING et/ou Android comme détecteur d'hotspot. Cette déduction repose sur l'outil \textbf{queries} utilisé après l'analyse du projet. Dans sa configuration, l'analyseur SQL a été configuré pour utiliser le fichier MySQL contenant les instructions DDL et DML de ce projet afin d'aider SQLInspect à construire le schéma.
+Les informations supplémentaires nécessaires à cette analyse ont été obtenues à l'aide de l'outil \textbf{metrics} de SQLInspect.
+
+\subsection{Script en expressions régulières}
+
+SQLInspect suppose qu'une requête existe partout où un \textbf{exécuteur de requête (\texttt{exec})} est appelé. Cependant, la chaîne de requête ne se trouve pas toujours au même endroit que l'exécuteur (elle peut, par exemple, être définie dans une constante, une classe de service ou une helper méthode, etc.). Pour repérer les requêtes que SQLInspect a ignorées, nous avons utilisé une méthode simple : nous avons rédigé un script d'expressions régulières pour les modèles courants de requêtes SQL et effectué la recherche \textbf{à l'extérieur} des fichiers contenant les exécuteurs de requêtes. Nous avons remarqué que presque tous les exécuteurs de requêtes de ce projet se trouvaient dans des fichiers DAO; nous avons donc exclu ces fichiers de la recherche.
+
+
+\subsubsection{Script utilisé}
+
+\begin{itemize}
+  \item \textbf{Pattern regex utilisé} (recherche VS Code, option
+  \emph{Use Regular Expression} activée, \emph{Match Case} désactivée et \emph{Match Length} désactivée):
+    \begin{lstlisting}[style=regex, caption={pattern regex utilisé}]
+    \b(SELECT\s+.+\s+FROM|INSERT\s+(IGNORE\s+)?INTO|REPLACE\s+INTO|UPDATE\s+[`\w.]+\s+SET|DELETE\s+(\w+\s+)?FROM)\s+[`\w.]*
+    \end{lstlisting}
+  \item \textbf{Fichiers exclus} (classes DAO, fichiers \texttt{.sql} et dossiers de dépendances/build) :
+      \begin{lstlisting}[style=paths]
+      **/*DAO*, **/*Dao*, **/*.sql, **/node_modules, **/target, **/build, **/.git
+      \end{lstlisting}
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{figs/vscode-search-query.png}
+    \caption{Recherche VS Code des pattern de requêtes MySQL avec le regex.}
+    \label{fig:vscode-search-query}
+\end{figure}
+
+\subsubsection{Résultats}
+
+SQLInspect n'a détecté des requêtes que dans la plupart des fichiers de
+\texttt{com.pandora.dao} et dans un seul fichier de
+\texttt{com.pandora.bus.alert} (\texttt{ReplicateTableNotification}).
+La recherche par expression régulière en dehors des fichiers DAO a permis
+de trouver des requêtes supplémentaires dans les gadgets, les rapports
+Jasper et une page JSP. Seules les requêtes utilisant des tables de la
+sélection de tables sont répertoriées.
+
+\paragraph{Requêtes confirmées} (noms des tables visibles dans la ligne sélectionnée).
+
+\begingroup
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{longtable}{|
+      >{\raggedright\arraybackslash}p{0.40\linewidth}|
+      >{\raggedright\arraybackslash}p{1.6cm}|
+      >{\raggedright\arraybackslash}p{0.40\linewidth}|
+    }
+    \hline
+    \textbf{Fichier} & \textbf{Ligne(s)} & \textbf{Tables de la liste} \\
+    \hline
+    \endfirsthead
+    
+    \hline
+    \textbf{Fichier} & \textbf{Ligne(s)} & \textbf{Tables de la liste} \\
+    \hline
+    \endhead
+    
+    \path{java/com/pandora/bus/gadget/Gadget.java} &
+    221, 225, 242, 246 &
+    \texttt{resource}, \texttt{customer}, \texttt{tool\_user} \\
+    \hline
+    
+    \path{java/com/pandora/bus/gadget/ResourceAllocationChartGadget.java} &
+    111 &
+    \texttt{resource}, \texttt{tool\_user} \\
+    \hline
+    
+    \path{web/jsp/showAllRequirement.jsp} &
+    197, 227 &
+    \texttt{project} (aussi \texttt{occurrence}, hors liste) \\
+    \hline
+    
+    \path{projectReqPriority.jrxml} &
+    27 &
+    \texttt{requeriment} \\
+    \hline
+    
+    \path{estimatedActualAnalysis.jrxml} &
+    16 &
+    \texttt{project} (subquery) \\
+    \hline
+    \end{longtable}
+\endgroup
+
+\paragraph{Requêtes mixte}(requêtes incluant des tables qui ne figurent pas sur la liste)
+
+\begingroup
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.15}
+    
+    \begin{longtable}{|
+      >{\raggedright\arraybackslash}p{0.48\linewidth}|
+      >{\raggedright\arraybackslash}p{1.6cm}|
+      >{\raggedright\arraybackslash}p{0.40\linewidth}|
+    }
+    \hline
+    \textbf{Fichier} & \textbf{Ligne(s)} & \textbf{Tables probables (d'après les alias)} \\
+    \hline
+    \endfirsthead
+    
+    \hline
+    \textbf{Fichier} & \textbf{Ligne(s)} & \textbf{Tables probables (d'après les alias)} \\
+    \hline
+    \endhead
+    
+    \path{java/com/pandora/bus/gadget/BillableTaskHighchartGadget.java} &
+    154 &
+    \texttt{category}, \texttt{resource\_task} \\
+    \hline
+    
+    \path{java/com/pandora/bus/gadget/DefectTaskHighchartGadget.java} &
+    153 &
+    \texttt{category}, \texttt{resource\_task} \\
+    \hline
+    
+    \path{java/com/pandora/bus/gadget/PredictableTaskHighchartGadget.java} &
+    127 &
+    \texttt{task} \\
+    \hline
+    
+    \path{java/com/pandora/bus/gadget/KanbanLimitWIPChartGadget.java} &
+    184, 205 &
+    \texttt{task\_history} \\
+    \hline
+    
+    \path{java/com/pandora/bus/gadget/ResourceAllocationChartGadget.java} &
+    138, 140 &
+    \texttt{resource\_task} \\
+    \hline
+    
+    \path{java/com/pandora/bus/gadget/ResourceCategoryAllocHighchartGadget.java} &
+    181, 183 &
+    \texttt{category} \\
+    \hline
+    
+    \path{java/com/pandora/bus/gadget/ResourceProjectAllocHighchartGadget.java} &
+    133, 134 &
+    \texttt{project} \\
+    \hline
+    
+    \path{java/com/pandora/bus/gadget/WorkflowTimeHighchartGadget.java} &
+    165 &
+    inconnue (la ligne correspondante ne montre que \texttt{custom\_node\_template}) \\
+    \hline
+    
+    \path{projectReqAttendTime.jrxml} &
+    29 &
+    inconnue \\
+    \hline
+    \end{longtable}
+\endgroup
+
+\subsubsection*{Discussion}
+SQLInspect déduit qu'une requête existe partout où un \textbf{exécuteur de
+requête} (\texttt{exec}) est appelé. Les exécuteurs de requêtes sont définis
+dans les paramètres \textbf{extractor} de SQLInspect, qui peuvent utiliser
+les détecteurs de hotspots JDBC, JPA, Spring et/ou Android. Un exécuteur de
+requête non couvert par l'un de ces détecteurs n'est pas reconnu ; SQLInspect
+ne trouve donc pas les requêtes qui passent par lui.
+
+C'est le cas des classes du paquet \texttt{com.pandora.bus.gadget}. Elles
+exécutent leurs requêtes via un wrapper propre au projet au lieu d'une API
+standard :
+
+\begin{lstlisting}[style=java, caption={Appel via DbQueryDelegate}]
+DbQueryDelegate qdel = new DbQueryDelegate(); //com.pandora.delegate.DbQueryDelegate
+qdel.performQuery(sql);
+\end{lstlisting}
+
+\texttt{DbQueryDelegate} est une classe propre au projet. Elle transmet
+l'appel à \texttt{DbQueryBUS}, de sorte que la chaîne de requête passe par
+des méthodes personnalisées avant d'atteindre JDBC. Aucun hotspot standard ne
+correspond à \texttt{qdel.performQuery(...)} ; SQLInspect ne reconnaît donc
+pas ces appels comme des exécuteurs de requêtes.
+
+En revanche, SQLInspect suit bien le code qui appelle directement l'API JDBC,
+par exemple :
+
+\begin{lstlisting}[style=java]
+pstmt = c.prepareStatement("select current_timestamp as actualDate");
+pstmt.executeQuery();
+\end{lstlisting}
+
+Ici, l'appel est un hotspot JDBC standard
+(\texttt{prepareStatement} / \texttt{executeQuery}) et la chaîne SQL lui est
+passée directement.
+
+\section{Accès à la base de données}
+
+SQLInspect a d'abord été utilisé pour analyser le projet et exporter ses
+résultats dans des fichiers XML. Copilot a servi à organiser ces résultats
+XML en fichiers CSV structurés contenant des informations plus exploitables.
+Comme SQLInspect n'a pas détecté toutes les requêtes, une recherche dans le
+code source au moyen de scripts d'expressions régulières a été menée ; les
+résultats ont été examinés, puis Copilot a été utilisé pour organiser les
+accès supplémentaires en fichiers CSV structurés plus détaillés.
+
+\begingroup
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.15}
+    
+    \begin{longtable}{|
+      >{\raggedright\arraybackslash}p{0.38\linewidth}|
+      >{\raggedright\arraybackslash}p{0.55\linewidth}|
+    }
+    \hline
+    \textbf{Données} & \textbf{Fichiers} \\
+    \hline
+    \endfirsthead
+    
+    \hline
+    \textbf{Données} & \textbf{Fichiers} \\
+    \hline
+    \endhead
+    
+    Exports SQLInspect &
+    \path{pandora-queries.xml}, \path{pandora-taa.xml} \\
+    \hline
+    
+    Accès à la base de données (SQLInspect) &
+    \path{sqlinspect_database_accesses.csv} \\
+    \hline
+    
+    Accès supplémentaires trouvés par expressions régulières &
+    \path{additional_database_accesses.csv} \\
+    \hline
+    \end{longtable}
+\endgroup
+
+\section{Statistiques}
+
+Ces statistiques ont été obtenues à l'aide de Copilot à partir des exports
+XML de SQLInspect et des résultats supplémentaires de la recherche par
+expressions régulières. L'utilisation des tables a été vérifiée par rapport
+à la liste des tables sélectionnées.
+
+\begingroup
+    \setlength{\tabcolsep}{6pt}
+    \renewcommand{\arraystretch}{1.15}
+    
+    \begin{longtable}{|
+      >{\raggedright\arraybackslash}p{0.75\linewidth}|
+      >{\raggedleft\arraybackslash}p{2.2cm}|
+    }
+    \hline
+    \textbf{Résultat} & \textbf{Nombre} \\
+    \hline
+    \endfirsthead
+    
+    \hline
+    \textbf{Résultat} & \textbf{Nombre} \\
+    \hline
+    \endhead
+    
+    Total des accès enregistrés & 618 \\
+    \hline
+    
+    Requêtes détectées par SQLInspect & 603 \\
+    \hline
+    
+    Requêtes supplémentaires trouvées par scripts regex & 15 \\
+    \hline
+    
+    Tables sélectionnées utilisées par SQLInspect (sous-schéma logique) & 29 \\
+    \hline
+    \end{longtable}
+\endgroup
+
+Le fichier \path{statistics.json} contient des statistiques plus détaillées.
+
+\section{Sous-schéma logique}
+
