@@ -16,21 +16,21 @@ SQLInspect suppose qu'une requête existe partout où un \textbf{exécuteur de r
 
 \begin{itemize}
   \item \textbf{Pattern regex utilisé} (recherche VS Code, option
-  \emph{Use Regular Expression} activée, \emph{Match Case} désactivée et \emph{Match Length} désactivée):
-    \begin{lstlisting}[style=regex, caption={pattern regex utilisé}]
+        \emph{Use Regular Expression} activée, \emph{Match Case} désactivée et \emph{Match Length} désactivée):
+        \begin{lstlisting}[style=regex, caption={pattern regex utilisé}]
     \b(SELECT\s+.+\s+FROM|INSERT\s+(IGNORE\s+)?INTO|REPLACE\s+INTO|UPDATE\s+[`\w.]+\s+SET|DELETE\s+(\w+\s+)?FROM)\s+[`\w.]*
     \end{lstlisting}
   \item \textbf{Fichiers exclus} (classes DAO, fichiers \texttt{.sql} et dossiers de dépendances/build) :
-      \begin{lstlisting}[style=paths]
+        \begin{lstlisting}[style=paths]
       **/*DAO*, **/*Dao*, **/*.sql, **/node_modules, **/target, **/build, **/.git
       \end{lstlisting}
 \end{itemize}
 
 \begin{figure}[H]
-    \centering
-    \includegraphics[width=0.9\linewidth]{figs/vscode-search-query.png}
-    \caption{Recherche VS Code des pattern de requêtes MySQL avec le regex.}
-    \label{fig:vscode-search-query}
+  \centering
+  \includegraphics[width=0.9\linewidth]{../step_02/resources/vscode-search-query.png}
+  \caption{Recherche VS Code des pattern de requêtes MySQL avec le regex.}
+  \label{fig:vscode-search-query}
 \end{figure}
 
 \subsubsection{Résultats}
@@ -46,121 +46,121 @@ sélection de tables sont répertoriées.
 \paragraph{Requêtes confirmées} (noms des tables visibles dans la ligne sélectionnée).
 
 \begingroup
-    \setlength{\tabcolsep}{4pt}
-    \renewcommand{\arraystretch}{1.15}
-    \begin{longtable}{|
-      >{\raggedright\arraybackslash}p{0.40\linewidth}|
-      >{\raggedright\arraybackslash}p{1.6cm}|
-      >{\raggedright\arraybackslash}p{0.40\linewidth}|
-    }
-    \hline
-    \textbf{Fichier} & \textbf{Ligne(s)} & \textbf{Tables de la liste} \\
-    \hline
-    \endfirsthead
-    
-    \hline
-    \textbf{Fichier} & \textbf{Ligne(s)} & \textbf{Tables de la liste} \\
-    \hline
-    \endhead
-    
-    \path{java/com/pandora/bus/gadget/Gadget.java} &
-    221, 225, 242, 246 &
-    \texttt{resource}, \texttt{customer}, \texttt{tool\_user} \\
-    \hline
-    
-    \path{java/com/pandora/bus/gadget/ResourceAllocationChartGadget.java} &
-    111 &
-    \texttt{resource}, \texttt{tool\_user} \\
-    \hline
-    
-    \path{web/jsp/showAllRequirement.jsp} &
-    197, 227 &
-    \texttt{project} (aussi \texttt{occurrence}, hors liste) \\
-    \hline
-    
-    \path{projectReqPriority.jrxml} &
-    27 &
-    \texttt{requeriment} \\
-    \hline
-    
-    \path{estimatedActualAnalysis.jrxml} &
-    16 &
-    \texttt{project} (subquery) \\
-    \hline
-    \end{longtable}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|
+    >{\raggedright\arraybackslash}p{0.40\linewidth}|
+    >{\raggedright\arraybackslash}p{1.6cm}|
+    >{\raggedright\arraybackslash}p{0.40\linewidth}|
+  }
+  \hline
+  \textbf{Fichier}                                                      & \textbf{Ligne(s)} & \textbf{Tables de la liste} \\
+  \hline
+  \endfirsthead
+
+  \hline
+  \textbf{Fichier}                                                      & \textbf{Ligne(s)} & \textbf{Tables de la liste} \\
+  \hline
+  \endhead
+
+  \path{java/com/pandora/bus/gadget/Gadget.java}                        &
+  221, 225, 242, 246                                                    &
+  \texttt{resource}, \texttt{customer}, \texttt{tool\_user}                                                               \\
+  \hline
+
+  \path{java/com/pandora/bus/gadget/ResourceAllocationChartGadget.java} &
+  111                                                                   &
+  \texttt{resource}, \texttt{tool\_user}                                                                                  \\
+  \hline
+
+  \path{web/jsp/showAllRequirement.jsp}                                 &
+  197, 227                                                              &
+  \texttt{project} (aussi \texttt{occurrence}, hors liste)                                                                \\
+  \hline
+
+  \path{projectReqPriority.jrxml}                                       &
+  27                                                                    &
+  \texttt{requeriment}                                                                                                    \\
+  \hline
+
+  \path{estimatedActualAnalysis.jrxml}                                  &
+  16                                                                    &
+  \texttt{project} (subquery)                                                                                             \\
+  \hline
+\end{longtable}
 \endgroup
 
 \paragraph{Requêtes mixte}(requêtes incluant des tables qui ne figurent pas sur la liste)
 
 \begingroup
-    \setlength{\tabcolsep}{4pt}
-    \renewcommand{\arraystretch}{1.15}
-    
-    \begin{longtable}{|
-      >{\raggedright\arraybackslash}p{0.48\linewidth}|
-      >{\raggedright\arraybackslash}p{1.6cm}|
-      >{\raggedright\arraybackslash}p{0.40\linewidth}|
-    }
-    \hline
-    \textbf{Fichier} & \textbf{Ligne(s)} & \textbf{Tables probables (d'après les alias)} \\
-    \hline
-    \endfirsthead
-    
-    \hline
-    \textbf{Fichier} & \textbf{Ligne(s)} & \textbf{Tables probables (d'après les alias)} \\
-    \hline
-    \endhead
-    
-    \path{java/com/pandora/bus/gadget/BillableTaskHighchartGadget.java} &
-    154 &
-    \texttt{category}, \texttt{resource\_task} \\
-    \hline
-    
-    \path{java/com/pandora/bus/gadget/DefectTaskHighchartGadget.java} &
-    153 &
-    \texttt{category}, \texttt{resource\_task} \\
-    \hline
-    
-    \path{java/com/pandora/bus/gadget/PredictableTaskHighchartGadget.java} &
-    127 &
-    \texttt{task} \\
-    \hline
-    
-    \path{java/com/pandora/bus/gadget/KanbanLimitWIPChartGadget.java} &
-    184, 205 &
-    \texttt{task\_history} \\
-    \hline
-    
-    \path{java/com/pandora/bus/gadget/ResourceAllocationChartGadget.java} &
-    138, 140 &
-    \texttt{resource\_task} \\
-    \hline
-    
-    \path{java/com/pandora/bus/gadget/ResourceCategoryAllocHighchartGadget.java} &
-    181, 183 &
-    \texttt{category} \\
-    \hline
-    
-    \path{java/com/pandora/bus/gadget/ResourceProjectAllocHighchartGadget.java} &
-    133, 134 &
-    \texttt{project} \\
-    \hline
-    
-    \path{java/com/pandora/bus/gadget/WorkflowTimeHighchartGadget.java} &
-    165 &
-    inconnue (la ligne correspondante ne montre que \texttt{custom\_node\_template}) \\
-    \hline
-    
-    \path{projectReqAttendTime.jrxml} &
-    29 &
-    inconnue \\
-    \hline
-    \end{longtable}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+
+\begin{longtable}{|
+    >{\raggedright\arraybackslash}p{0.48\linewidth}|
+    >{\raggedright\arraybackslash}p{1.6cm}|
+    >{\raggedright\arraybackslash}p{0.40\linewidth}|
+  }
+  \hline
+  \textbf{Fichier}                                                             & \textbf{Ligne(s)} & \textbf{Tables probables (d'après les alias)} \\
+  \hline
+  \endfirsthead
+
+  \hline
+  \textbf{Fichier}                                                             & \textbf{Ligne(s)} & \textbf{Tables probables (d'après les alias)} \\
+  \hline
+  \endhead
+
+  \path{java/com/pandora/bus/gadget/BillableTaskHighchartGadget.java}          &
+  154                                                                          &
+  \texttt{category}, \texttt{resource\_task}                                                                                                       \\
+  \hline
+
+  \path{java/com/pandora/bus/gadget/DefectTaskHighchartGadget.java}            &
+  153                                                                          &
+  \texttt{category}, \texttt{resource\_task}                                                                                                       \\
+  \hline
+
+  \path{java/com/pandora/bus/gadget/PredictableTaskHighchartGadget.java}       &
+  127                                                                          &
+  \texttt{task}                                                                                                                                    \\
+  \hline
+
+  \path{java/com/pandora/bus/gadget/KanbanLimitWIPChartGadget.java}            &
+  184, 205                                                                     &
+  \texttt{task\_history}                                                                                                                           \\
+  \hline
+
+  \path{java/com/pandora/bus/gadget/ResourceAllocationChartGadget.java}        &
+  138, 140                                                                     &
+  \texttt{resource\_task}                                                                                                                          \\
+  \hline
+
+  \path{java/com/pandora/bus/gadget/ResourceCategoryAllocHighchartGadget.java} &
+  181, 183                                                                     &
+  \texttt{category}                                                                                                                                \\
+  \hline
+
+  \path{java/com/pandora/bus/gadget/ResourceProjectAllocHighchartGadget.java}  &
+  133, 134                                                                     &
+  \texttt{project}                                                                                                                                 \\
+  \hline
+
+  \path{java/com/pandora/bus/gadget/WorkflowTimeHighchartGadget.java}          &
+  165                                                                          &
+  inconnue (la ligne correspondante ne montre que \texttt{custom\_node\_template})                                                                 \\
+  \hline
+
+  \path{projectReqAttendTime.jrxml}                                            &
+  29                                                                           &
+  inconnue                                                                                                                                         \\
+  \hline
+\end{longtable}
 \endgroup
 
 \subsubsection*{Discussion}
 SQLInspect déduit qu'une requête existe partout où un \textbf{exécuteur de
-requête} (\texttt{exec}) est appelé. Les exécuteurs de requêtes sont définis
+  requête} (\texttt{exec}) est appelé. Les exécuteurs de requêtes sont définis
 dans les paramètres \textbf{extractor} de SQLInspect, qui peuvent utiliser
 les détecteurs de hotspots JDBC, JPA, Spring et/ou Android. Un exécuteur de
 requête non couvert par l'un de ces détecteurs n'est pas reconnu ; SQLInspect
@@ -204,35 +204,35 @@ résultats ont été examinés, puis Copilot a été utilisé pour organiser les
 accès supplémentaires en fichiers CSV structurés plus détaillés.
 
 \begingroup
-    \setlength{\tabcolsep}{4pt}
-    \renewcommand{\arraystretch}{1.15}
-    
-    \begin{longtable}{|
-      >{\raggedright\arraybackslash}p{0.38\linewidth}|
-      >{\raggedright\arraybackslash}p{0.55\linewidth}|
-    }
-    \hline
-    \textbf{Données} & \textbf{Fichiers} \\
-    \hline
-    \endfirsthead
-    
-    \hline
-    \textbf{Données} & \textbf{Fichiers} \\
-    \hline
-    \endhead
-    
-    Exports SQLInspect &
-    \path{pandora-queries.xml}, \path{pandora-taa.xml} \\
-    \hline
-    
-    Accès à la base de données (SQLInspect) &
-    \path{sqlinspect_database_accesses.csv} \\
-    \hline
-    
-    Accès supplémentaires trouvés par expressions régulières &
-    \path{additional_database_accesses.csv} \\
-    \hline
-    \end{longtable}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+
+\begin{longtable}{|
+    >{\raggedright\arraybackslash}p{0.38\linewidth}|
+    >{\raggedright\arraybackslash}p{0.55\linewidth}|
+  }
+  \hline
+  \textbf{Données}                                         & \textbf{Fichiers} \\
+  \hline
+  \endfirsthead
+
+  \hline
+  \textbf{Données}                                         & \textbf{Fichiers} \\
+  \hline
+  \endhead
+
+  Exports SQLInspect                                       &
+  \path{pandora-queries.xml}, \path{pandora-taa.xml}                           \\
+  \hline
+
+  Accès à la base de données (SQLInspect)                  &
+  \path{sqlinspect_database_accesses.csv}                                      \\
+  \hline
+
+  Accès supplémentaires trouvés par expressions régulières &
+  \path{additional_database_accesses.csv}                                      \\
+  \hline
+\end{longtable}
 \endgroup
 
 \section{Statistiques}
@@ -243,38 +243,96 @@ expressions régulières. L'utilisation des tables a été vérifiée par rappor
 à la liste des tables sélectionnées.
 
 \begingroup
-    \setlength{\tabcolsep}{6pt}
-    \renewcommand{\arraystretch}{1.15}
-    
-    \begin{longtable}{|
-      >{\raggedright\arraybackslash}p{0.75\linewidth}|
-      >{\raggedleft\arraybackslash}p{2.2cm}|
-    }
-    \hline
-    \textbf{Résultat} & \textbf{Nombre} \\
-    \hline
-    \endfirsthead
-    
-    \hline
-    \textbf{Résultat} & \textbf{Nombre} \\
-    \hline
-    \endhead
-    
-    Total des accès enregistrés & 618 \\
-    \hline
-    
-    Requêtes détectées par SQLInspect & 603 \\
-    \hline
-    
-    Requêtes supplémentaires trouvées par scripts regex & 15 \\
-    \hline
-    
-    Tables sélectionnées utilisées par SQLInspect (sous-schéma logique) & 29 \\
-    \hline
-    \end{longtable}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.15}
+
+\begin{longtable}{|
+    >{\raggedright\arraybackslash}p{0.75\linewidth}|
+    >{\raggedleft\arraybackslash}p{2.2cm}|
+  }
+  \hline
+  \textbf{Résultat}                                                   & \textbf{Nombre} \\
+  \hline
+  \endfirsthead
+
+  \hline
+  \textbf{Résultat}                                                   & \textbf{Nombre} \\
+  \hline
+  \endhead
+
+  Total des accès enregistrés                                         & 618             \\
+  \hline
+
+  Requêtes détectées par SQLInspect                                   & 603             \\
+  \hline
+
+  Requêtes supplémentaires trouvées par scripts regex                 & 15              \\
+  \hline
+
+  Tables sélectionnées utilisées par SQLInspect (sous-schéma logique) & 29              \\
+  \hline
+\end{longtable}
 \endgroup
 
 Le fichier \path{statistics.json} contient des statistiques plus détaillées.
 
 \section{Sous-schéma logique}
+Pour réaliser le sous-schéma logique, il faut commencer par trouver les colonnes utilisées dans le projet entier.
+Pour ce faire, Claude Sonnet 5.5 \footnote{Modèle d'Anthropic: \url{https://www.anthropic.com/}.} a de nouveau été utilisé, avec ce prompt,
+dans lequel il a aussi reçu le fichier pandora-queries.xml \footnote{trouvable dans notre repository GitHub: \url{https://github.com/hraskin/UNamur-evo-sys/blob/main/step_02/resources/plandora-queries.xml}}:
+
+\begin{tcolorbox}[
+    title={Prompt Sonnet 5.5 -- Recherche des colonnes utilisées},
+    fonttitle=\bfseries,
+    arc=1mm
+  ]
+  \small
+  \texttt{Analyse les requêtes sql reprises dans le fichier pandora\_queries.xml (balises Value) et retrouve, par table et seulement pour les tables listées dans fichier table\_list.md, les colonnes utilisées au moins une fois. Le résultat sera un fichier csv.}
+\end{tcolorbox}
+
+Ses résultats, un fichier CSV reprenant, pour chaque colonne repérée, sa table SQL, sa table dans notre renommage (comme définies au 2.2), le nombre d'utilisations, et les identifiants des requêtes du fichier XML, sont disponibles dans notre repository GitHub \footnote{\url{https://github.com/hraskin/UNamur-evo-sys/blob/main/step_02/resources/columns_used.csv}}. L'analyse des ces résultats a révélé que sur les 252 colonnes qui composent nos 29 tables, SQLInspect n'a pas trouvé d'utilisation pour seulement 8 d'entre elles. Cependant, puisque, comme vu au point précédent, certaines requêtes échappent à SQLInspect, une autre analyse plus fine est nécessaire. Celle-ci a été effectuée en réalisant, de nouveau, une recherche sur tout le projet avec VSC search, en recherchant le nom de chacune de ces colonnes, et a donné comme résultat:
+\begin{itemize}
+  \item resource\_task:
+        \begin{itemize}
+          \item \texttt{is\_acceptance\_task}: aucune occurence de \texttt{"is\_acceptance\_task"} found, donc \texttt{resource\_task.is\_acceptance\_task} n'est pas utilisé
+        \end{itemize}
+  \item \texttt{requirements}:
+        \begin{itemize}
+          \item \texttt{is\_acceptance}: aucune occurence de \texttt{"is\_acceptance"} found, donc \texttt{requirements.is\_acceptance} n'est pas utilisé
+        \end{itemize}
+  \item project:
+        \begin{itemize}
+          \item company\_id: "company\_id" seulement utilisé dans des fichiers DAO, et juste pour la table \texttt{tool\_user}, so \texttt{project.company\_id} n'est pas utilisé
+        \end{itemize}
+  \item \texttt{requirements\_status}:
+        \begin{itemize}
+          \item \texttt{accept\_project\_id}: aucune occurence de \texttt{"accept\_project\_id"} found, donc \texttt{requirements\_status.accept\_project\_id} n'est pas utilisé
+          \item parent\_id: "parent\_id" trouvé dans plusieurs fichiers autres que des fichiers DAO, mais pour les tables \texttt{project} et \texttt{db\_repository\_item}, et plus étonnament dans des fichiers .jsp pour faire des listings de tâches (en effet, on a, par exemple, "property="task.parentTask.id"" dans \path{web/jsp/resourceHome.jsp}), alors que ce n'est pas une colonne de la table \texttt{task}. Quoi qu'il en soit, aucune utilisation de \texttt{requirements\_status.parent\_id} n'a été trouvée.
+        \end{itemize}
+  \item \texttt{resource}:
+        \begin{itemize}
+          \item \texttt{cost\_per\_hour}: utilisé dans \path{EVA.jrxml} dans une requête lignes 26-33, et dans quelques tests \path{java/com/tests/bus/ReportBUSTest.java}
+          \item capacity\_per\_day: "capacity\_per\_day" trouvé dans des commentaires \path{gui/taglib/decorator/ProjectGridNumericBoxDecorator.java}, et peut-être non lié à la table \texttt{resource}, donc considére comme non-utilisé
+        \end{itemize}
+  \item \texttt{customer}:
+        \begin{itemize}
+          \item \texttt{function\_id}: pas utilisée, parce que cette information est toujours récupérée avec \texttt{tool\_user.function\_id}
+        \end{itemize}
+\end{itemize}
+
+
+Nous pouvons voir que, sur les 8 colonnes pour lesquelles l'IA n'a trouvé aucune utilisation, seulement une, \texttt{cost\_per\_hour}, est en réalité utilisée dans le projet. Une question intéressante qui nous vient naturellement est donc pourquoi il y a 7 colonnes déclarées dans le projet mais jamais utilisées. POur l'une d'entre elles, \texttt{customer.function\_id}, on peut avancer l'hypothèse que cette colonne n'est pas utilisée puisqu'elle est redondante avec cette même colonne dans sa table parent, \texttt{tool\_user}, mais qu'elle est encore conservée puisque cette relation d'héritage est cachée. Pour les 6 autres colonnes, nous pouvons avancer des hypothèses générales qui pourraient expliquer l'existence de tables non-utilisées:
+\begin{itemize}
+  \item Lors de la création de ces tables, les développeurs ont pensé que ces informations allaient être utiles.
+  \item ces informations étaient utilisées par le passé, mais ne le sont plus dans la version actuelle de Plandora.
+\end{itemize}
+
+Pour finir cette recherche des colonnes utilisées, les clés non-utilisées ont été retirées et le sous-schéma logique généré, présenté Figure~\ref{fig:sous-logique}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{../step_02/logical_subschema.pdf}
+  \caption{Sous-schéma logique}
+  \label{fig:sous-logique}
+\end{figure}
 
