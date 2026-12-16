@@ -41,6 +41,11 @@ Concernant les dépendances entre les tables, nous avons identifié des tables c
 
 Un autre type de dépendance concerne la table \textit{planning}, supertype de 5 tables : \textit{requirement}, \textit{category}, \textit{invoice}, \textit{task} et \textit{risk}. Bien que cet héritage permette d'enrichir les tables avec des informations liées aux échéances, il peut également augmenter la dépendance à la table planning et compliquer la compréhension de l'ensemble. Une nouvelle fois, des techniques de refactoring permettant de diviser l'information pourraient réduire ces dépendances.
 
+\subsection{Colonnes Déclarées Mais Non Utilisées}
+Comme signalé au point 3.2?, nous n'avons trouvé aucune utilisation pour certaines colonnes (7 dans notre sélection de tables), ce qui est plutôt étonnant et pourrait être le signe d'une mauvaise compréhesion globale du projet ou de changements effectués mais non répercutés sur la BD.
+Ce problème pourrait être atténué en réalisant régulièrment la même recherche que nous et, pour chaque colonne dont aucune utilisation n'a été trouvée, la supprimer, après s'être assuré qu'elle n'était réellement jamais utilisée et qu'elle ne sera plus utile dans le futur, ou en documentant son existence et le choix de la maintenir dans le projet, ce qui évitera aux autres contributeurs de se demander, comme nous,
+pourquoi ces colonnes sont encore là.
+
 
 \section{Manipulation de la Base De Données}
 
@@ -48,9 +53,9 @@ Nous passons maintenant à l'analyse de la qualité de la manipulation de la bas
 
 \subsection{Architecture En Couches}
 
-Le code source est divisé en différentes couches logicielles permettant de séparer les responsabilités. Le code définit une couche DAO (Data Access Object) et une couche DTO (Data Transfer Object). La couche DAO définit une classe DAO par table et regroupe toutes les opérations de manipulation des données. La couche DTO, quant à elle, définit une classe par table et permet de transformer les objets de la couche métier de l'application en objets manipulables par la base de données.
+Le code source est divisé en différentes couches logicielles permettant de séparer les responsabilités. Le code définit une couche DAO (Data Access Object) et une couche DTO (Data Transfer Object). La couche DAO définit une classe DAO par table et regroupe les opérations de manipulation des données, bien que le point 3.1? ait révélé l'existence de requêtes à la base de données hors de cette couche. La couche DTO, quant à elle, définit une classe par table et permet de transformer les objets de la couche métier de l'application en objets manipulables par la base de données.
 
-Cette séparation en couches et la séparation des responsabilités respectent les bonnes pratiques d'ingénierie logicielle, tout en facilitant l'évolution du code source.
+Cette séparation en couches et la séparation des responsabilités respectent les bonnes pratiques d'ingénierie logicielle, tout en facilitant l'évolution du code source. Il pourrait toutefois être intéressant de se demander si les quelques requêtes hors de la couche DAO sont bien indispensables.
 
 \subsection{Requêtes Paramétrées}
 
@@ -72,3 +77,18 @@ Un autre point plus critique sur l'utilisation des requêtes select est que nous
 \subsection{Suppression En Cascade}
 
 Le code source de la couche DAO définit explicitement les tables à nettoyer lors d'une suppression. Les clés étrangères ne sont pas non plus définies avec \texttt{ON DELETE CASCADE}. Le code source définit alors explicitement comment les suppressions doivent être gérées. Bien qu'il puisse être justifié de définir manuellement les suppressions, cela peut aussi être délicat en cas d'oubli. Nous recommandons de laisser cette responsabilité au SGBD plutôt que de la gérer manuellement dans le code.
+
+\subsection{Conclusion}
+En conclusion,
+bien que les types et nullabilités des colonnes puissent être plus cohérentes et documentées, 
+que le nom \textit{tool\_user} soit ambigu, 
+que certaines constructions soient légèrement trop complexes (la hiérarchie en 5 niveaux des utilisateur, certaines tables sont trop grosses et possédent trop de clés étrangères, la table \textit{planning} qui est un supertype de 5 tables)
+que certaines requêtes utilisent de nombreuses jointures,
+que la suppression en cascade manuelle puisse impliquer quelques difficultés
+et que quelques fautes d'orthographe se soient glissées ici et là,
+nous considérons le projet Plandora comme étant de bonne qualité, tant pour son schéma de base de données que pour son code utilisant ce dernier,
+pour la décomposition claire des concepts en différentes tables, 
+la sémantique commune des différent groupes thématiques,
+la séparation des responsabilités en différentes couches logicielles,
+l'utilisation de requêtes paramétrées
+et la définition explicite des colonnes attendues dans majorité des requêtes \texttt{SELECT}.
