@@ -1,18 +1,230 @@
 \chapter{Étape 1}
 
+Ce chapitre présente les résultats de la première étape du projet.
+
 \section{Description de l'Application}
+
+Plandora est une application de gestion de projet. Elle permet de planifier et de suivre les tâches pour mesurer l'avancement d'un projet. L'application permet également aux clients d'ajouter des exigences au projet. Plus précisément, la liste des fonctionnalités inclues, par exemple :
+
+\begin{itemize}
+    \item des diagrammes de Gantt,
+    \item des bases de connaissances,
+    \item des tableaux Agile,
+    \item de la gestion des risques, ou encore,
+    \item des TODO listes pour les ressources d'un projet.
+\end{itemize}
+
+
+D'un point de vue technique, la Table~\ref{tab:plandora-loc} estime le nombre de lignes de code par langage.
+
+
+\begin{table}[htbp]
+  \centering
+  \begin{tabular}{lr}
+    \toprule
+    Langage & Lignes non vides \\
+    \midrule
+    Java & 109\,600 \\
+    JSP & 15\,700 \\
+    JavaScript & 5\,500 \\
+    SQL & 2\,200 \\
+    CSS & 1\,800 \\
+    \midrule
+    \textbf{Total} & $\boldsymbol{\approx}$ \textbf{134\,900} \\
+    \bottomrule
+  \end{tabular}
+  \caption{Estimation du nombre de lignes de code non vides de Plandora.}
+  \label{tab:plandora-loc}
+\end{table}
+
+L'application utilise une architecture classique: frontend, backend et base de données. Le frontend utilise \textbf{JavaServer Pages (JSP)}, une technologie Java pour construire des pages web dynamiques côté serveur. Le code du frontend contient 4 dossiers: le code JSP, le code CSS, le code JavaScript, ainsi qu'un dossier pour les images.
+
+Le backend, quant à lui, est écrit en Java et structuré en couches. Lorsqu’une requête utilisateur arrive, elle est transmise à la couche BUS, qui contient les règles de gestion. La couche BUS utilise alors les couches DAO (Data Access Object), qui contiennent le code pour interroger la base de données. Entre les couches, les données circulent via des TO (Transfer Object).
+
+Enfin, le fichier \textit{mysql.sql} décrit le schéma de la base de données, qui comprend 84 tables. Ce dernier décrit explicitement un certain nombre de clés étrangères, que nous ignorons dans un premier temps. Nous utiliserons ces dernières par la suite pour donner une idée de la qualité de notre analyse.
 
 \section{Sous-ensemble de Tables}
 
+Pour l'analyse de Database Reverse Engineering, nous avons initialement choisi le sous-ensemble de tables suivant:
+
+\begin{itemize}
+  \item area
+  \item category
+  \item company
+  \item customer
+  \item customer\_function
+  \item department
+  \item dom\_function (renommé)
+  \item invoice
+  \item invoice\_item
+  \item invoice\_history
+  \item invoice\_status
+  \item projects
+  \item projects\_status
+  \item report
+  \item requirements
+  \item requirements\_status
+  \item requeriment\_history
+  \item resource
+  \item resource\_capacity
+  \item resource\_task
+  \item risk
+  \item risk\_history
+  \item risk\_status
+  \item task
+  \item task\_history
+  \item tool\_user
+  \item planning
+  \item project\_report (ajouté)
+  \item task\_status (ajouté)
+\end{itemize}
+
+Nous avons cependant modifié ce sous-ensemble pour plusieurs raisons. Tout d'abord, nous avons renommé la colonne \textit{function} en \textit{dom\_function}. En effet, dans les versions actuelles de MySQL, le nom \textit{function} est réservé par le SGBD (système de gestion de base de données). Sans ce renommage, il n'est pas possible de créer la base de données de manière cohérente (la table \textit{function} ne peut pas être créée).
+
+Ensuite, nous avons ajouté les tables \textit{project\_report} et \textit{task\_status}. La première a été ajoutée, car, après analyse, elle nous semble constituer une dimension importante de la gestion d'un projet. La deuxième a été ajoutée pour rester cohérente avec les autres groupes thématiques (e.g., \textit{risk}, \textit{requirements}, \textit{invoice}, \textit{project}), qui disposent tous d'une table reprenant les statuts.
+
+C'est sur cet ensemble final que l'analyse a été effectuée.
+
+
 \section{Schéma Physique}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{../step_01/schema_physic/physic_diagram.png}
+    \caption{Schéma physique}
+    \label{fig:physique}
+\end{figure}
+
+La Figure~\ref{fig:physique} présente le schéma physique extrait de la base de données. Le lecteur est invité à s'assurer que les tables listées dans la section précédente figurent bien dans le schéma physique.
 
 \section{Schéma Logique}
 
+À partir du schéma physique présenté dans la section précédente, nous dérivons les relations logiques en trois étapes : correspondance des noms, exploration du code source et analyse par LLM. La Figure~\ref{fig:logique} présente le schéma logique final après l'application de ces trois techniques.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{../step_01/schema_logic/logical_schema.pdf}
+    \caption{Schéma logique}
+    \label{fig:logique}
+\end{figure}
+
+
+\subsection{Correspondance de Noms}
+
+Cette technique utilise un matching par noms entre deux tables. Par exemple, pour les tables \textit{user} et \textit{order}, si \textit{order} contient une colonne \textit{user\_id}, nous considérons une relation logique entre elles.
+
+La Table~\ref{tab:cles-etrangeres} présente les résultats de la technique de correspondance de noms. Les résultats sont présentés table par table en précisant le nombre de relations sortantes (table courante faisant référence à une autre) et de relations entrantes (table faisant référence à la table courante) trouvées par la technique\footnote{Les relations faisant référence à la même table sont considérées comme une seule relation sortante.}. Les résultats sont comparés au nombre de relations attendues pour chaque table. Le nombre attendu est calculé en additionnant, pour chaque table, les clés étrangères explicitement définies dans le schéma de la base de données et les relations logiques attendues avec la correspondance de noms. Les résultats précisent également les relations attendues que la technique n'a pas trouvées.
+
+{\footnotesize
+\begin{longtable}{lccp{4.5cm}p{4.5cm}}
+\caption{Relation logique par correspondance de noms, précisant le nombre de relations entrantes/sortantes attendues et celles manquantes.}
+\label{tab:cles-etrangeres} \\
+\hline
+\textbf{Table} & \textbf{Sort.} & \textbf{Ent.} & \textbf{Sort. manquante (vers)} & \textbf{Ent. manquante (de)} \\
+\hline
+\endhead
+project & 2/4 & 13/13 & project, planning & -- \\ \hline
+project\_status & 0/0 & 1/1 & -- & -- \\ \hline
+company & 0/0 & 2/2 & -- & -- \\ \hline
+tool\_user & 4/4 & 0/4 & -- & task\_history, requirement\_history, requirement, customer \\ \hline
+dom\_function & 0/0 & 3/3 & -- & -- \\ \hline
+customer & 2/3 & 1/2 & tool\_user & resource \\ \hline
+customer\_function & 0/0 & 3/3 & -- & -- \\ \hline
+department & 0/0 & 1/1 & -- & -- \\ \hline
+area & 0/0 & 1/1 & -- & -- \\ \hline
+planning & 0/0 & 0/4 & -- & task, invoice, project, requirement \\ \hline
+category & 1/1 & 7/7 & -- & -- \\ \hline
+requirement & 3/5 & 2/2 & planning, tool\_user & -- \\ \hline
+requirement\_status & 0/0 & 2/2 & -- & -- \\ \hline
+requirement\_history & 2/3 & 0/0 & tool\_user & -- \\ \hline
+risk & 1/1 & 3/3 & -- & -- \\ \hline
+risk\_status & 0/0 & 2/2 & -- & -- \\ \hline
+risk\_history & 3/3 & 0/0 & -- & -- \\ \hline
+task & 4/5 & 2/2 & planning & -- \\ \hline
+task\_status & 0/0 & 2/2 & -- & -- \\ \hline
+task\_history & 4/6 & 0/0 & tool\_user, resource\_task & -- \\ \hline
+resource & 1/2 & 3/5 & customer & resource\_capacity ($\times 2$), resource\_task ($\times 2$) \\ \hline
+resource\_capacity & 2/3 & 0/0 & resource ($\times 2$) & -- \\ \hline
+resource\_task & 4/5 & 0/1 & resource ($\times 2$) & task\_history \\ \hline
+report & 2/2 & 1/1 & -- & -- \\ \hline
+project\_report & 2/2 & 0/0 & -- & -- \\ \hline
+invoice & 3/4 & 2/2 & planning & -- \\ \hline
+invoice\_item & 1/1 & 0/0 & -- & -- \\ \hline
+invoice\_status & 0/0 & 2/2 & -- & -- \\ \hline
+invoice\_history & 3/3 & 0/0 & -- & -- \\ \hline
+\end{longtable}
+}
+
+Au total, la technique de correspondance de noms a identifié 49 relations logiques. Le score de précision est de 100\% pour les deux types de relation. Ce résultat n’est pas surprenant, puisque les relations attendues contiennent déjà toutes les relations logiques identifiées par la correspondance de noms. Le score de recall est de 77,2\% pour les relations sortantes et de 81,5\% pour les relations entrantes. Ces scores de recall suggèrent que cette technique ne suffit pas à retrouver toutes les relations logiques du schéma. Cependant, elle peut servir à déterminer un ensemble de relations de base, qui sera complété par des techniques avancées.
+
+Les relations manquantes s'expliquent par l'utilisation de noms différents dans les colonnes. Par exemple, la table \textit{tool\_user} définit la colonne ID, mais dans les définitions des clés étrangères explicites, cette dernière est simplement appelée \textit{user\_id} au lieu de \textit{tool\_user\_id}.
+
+Il est également intéressant de noter les résultats concernant la table \textit{planning}. En effet, la technique de correspondance de noms n'a identifié aucune relation sortante ni entrante pour cette table. Dans la section suivante, nous expliquerons que la table \textit{planning} est en réalité représentée par une classe dont héritent les quatre tables attendues. La relation logique s'établit alors uniquement via l'ID hérité de la table. C'est pourquoi la technique de correspondance de noms n'a pas réussi à identifier ces relations.
+
+\subsection{Exploration du Code Source}
+
+La technique suivante consiste à explorer manuellement le code source de Plandora. Plus précisément, nous nous concentrons sur le backend Java et sur la couche DAO et TO. Cette exploration a permis d'identifier 3 cas spécifiques : les références par colonnes, l'héritage et l'auto-référence.
+
+Dans le premier cas, une référence par colonne est une relation où une colonne dédiée d'une table (par exemple \textit{user\_id}) contient l'identifiant d'une ligne d'une autre table. Lors de l'insertion, l'application remplit cette colonne avec l'identifiant de l'objet associé. La Table~\ref{tab:column-references} présente les résultats dans ce cas. Pour chaque relation identifiée, les résultats précisent la colonne cible et la table cible.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lll}
+\textbf{Table} & \textbf{Colonne} & \textbf{Table référencée} \\
+\hline
+invoice\_history & user\_id & tool\_user \\
+task & created\_by & tool\_user \\
+task\_history & user\_id & tool\_user \\
+requirement & user\_id & customer (sous-type de tool\_user) \\
+requirement\_history & user\_id & tool\_user \\
+risk\_history & user\_id & tool\_user \\
+\end{tabular}
+\caption{Relations par colonne}
+\label{tab:column-references}
+\end{table}
+
+Le deuxième cas, l'héritage, correspond à des relations d'héritage entre deux classes dans le code source. La table~\ref{tab:inheritance} présente les résultats en précisant la table mère et ses tables enfants, chacune représentée par une classe. Dans ces cas, les deux tables partagent le même identifiant.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{ll}
+\textbf{Table mère} & \textbf{Tables filles} \\
+\hline
+planning & project, task, requirement, risk, invoice \\
+tool\_user & customer \\
+customer & resource \\
+\end{tabular}
+\caption{Relations par héritage}
+\label{tab:inheritance}
+\end{table}
+
+Finalement, le dernier cas, l'auto-référence, consiste en des relations qui renvoient à une autre ligne de la même table. Seule la table \textit{project} a été identifiée par ce cas via la colonne \textit{parent\_id}. Les autres cas d'auto-référence ne sont pas précisés ici, car la technique de correspondance de noms les a déjà identifiés.
+
+Les résultats de cette technique permettent de conclure que son utilisation permet bien d'identifier des cas plus avancés que la plus simple technique de matching de noms. Cette technique peut facilement être utilisée en complément de la première.
+
+\subsection{Analyse Par LLM}
+
+Enfin, pour compléter notre analyse, nous avons voulu voir dans quelle mesure un LLM peut identifier les clés étrangères de la base de données à partir du code source. Pour ce faire, nous avons fourni l'archive du code source de l'application au modèle Sonnet 5.5\footnote{Modèle d'Anthropic: \url{https://www.anthropic.com/}.} ainsi que le prompt suivant :
+
+\begin{tcolorbox}[
+    title={Prompt Sonnet 5.5 -- Identification des clés étrangères},
+    fonttitle=\bfseries,
+    arc=1mm
+]
+\small
+\texttt{Réalise une recherche des clés étrangères dans le projet Plandora, en ne considérant que les tables reprises dans notre schéma physique (physic\_diagram.png). Tu disposes pour cela seulement de l'archive zip de la code base (plandora.zip), où les déclarations des clé-étrangères dans les fichiers sql ont volontairement été supprimées. Je veux en sortie un fichier csv reprenant, pour chaque table, ses clés étrangères, avec les raisons qui laissent penser que ce sont bien des clés étrangères}
+\end{tcolorbox}
+
+À noter que nous avons utilisé cette technique avec le but de confirmer nos résultats, plutôt que comme technique à part entière. De plus, nous avons orienté la recherche davantage vers les clés étrangères que vers les relations logiques afin d'éviter une réponse trop volumineuse du LLM. La réponse du LLM était un fichier CSV\footnote{Le fichier CSV se trouve dans le repository GitHub : \url{https://github.com/hraskin/UNamur-evo-sys/blob/main/step_01/schema_logic/claude_foreign_keys_results.xlsx}} comportant trois feuilles : une avec les clés étrangères identifiées, une avec les résultats synthétisés et une avec des notes complémentaires à l'analyse.
+
+Au total, le LLM a identifié 58 clés, qui sont classées en 3 catégories : 38 confirmées (si relation explicite dans le code source et le code SQL), 13 code seul (quand la relation est explicite uniquement dans le code source), et 7 déduites (par rapport au nommage). Dans les résultats du LLM, une seule clé n'a pas été trouvée lors de notre analyse manuelle : de \textit{resource\_task} à \textit{task\_history}. D'après le LLM, cette clé apparaîtrait dans une jointure effectuée dans le code source. Cependant, après analyse, nous n'avons pas trouvé suffisamment d'éléments pour confirmer ce résultat. Nous n'avons donc pas ajouté la clé aux relations.
+
+En conclusion de cette technique, nous reconnaissons la qualité de l'analyse du LLM et sa capacité à produire un résultat structuré et, à première vue, pertinent. Nous tenons tout de même à souligner l'importance d'utiliser cette technique en complément de méthodes plus traditionnelles et éprouvées, où les connaissances de l'ingénieur restent au centre de la boucle.
+
+
 \section{Schéma Conceptuel}
 
-Le schéma conceptuel a été réalisé via $DB\_Main$.
-Pour ce faire, nous sommes passés par un schéma Entité-Relation que nous avons transformé automatiquement en schéma conceptuel.
-Nous avons donc obtenu, une première version de notre schéma que nous avons progressivement affiné en plusieurs fois pour atteindre la version finale ci-dessous.
+En conclusion de ce chapitre, nous présentons le schéma conceptuel dérivé du schéma logique, lui-même dérivé du schéma physique. La Figure~\ref{fig:conceptuel} présente le schéma conceptuel réalisé avec le logiciel \textbf{BD-Main}\footnote{\url{https://www.db-main.eu/}}.
 
 \begin{figure}[h]
     \centering
@@ -20,3 +232,9 @@ Nous avons donc obtenu, une première version de notre schéma que nous avons pr
     \caption{Schéma conceptuel}
     \label{fig:conceptuel}
 \end{figure}
+
+Pour dériver le schéma conceptuel, nous partons des tables et des relations logiques identifiées dans la section précédente. Chacun de ces éléments se traduit par son équivalent dans le modèle entité-relation.
+
+Lorsque les cardinalités des relations ne sont pas explicitement précisées, elles sont définies de la manière la plus générique possible, en privilégiant la cardinalité \texttt{[0,N]}. En revanche, lorsque des contraintes sont spécifiées dans la définition des tables, elles sont prises en compte pour déterminer les cardinalités correspondantes. Ainsi, une colonne déclarée \texttt{NOT NULL} implique une cardinalité \texttt{[1,1]}, tandis qu'une colonne déclarée \texttt{NULL} implique une cardinalité \texttt{[0,1]}.
+
+Les relations d'héritage sont, quant à elles, représentées par un \textbf{is-a} de type partition. En effet, comme précisé dans le cours d'évolution des systèmes, ce choix permet de conserver une représentation générique, facilement adaptable à d'autres types de relations d'héritage si nécessaire.
