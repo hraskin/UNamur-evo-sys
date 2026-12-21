@@ -1,25 +1,8 @@
-Get started with DB main where I can parse the DDL SQL and generate me a schema
-
-### Step 1 From the DDL sql extract all the schemas (PS, LS, CS)
-
-- Table selection:
-  - 3 main table was selected by reference count and some intuition. The most refenrences table was: project(16 ref), planning(13 ref), tool_user(7 ref).
-  - Expand the tree starting from these 3 main table by following the foreign keys to a given depth (around 2).
-  - Check composite keys so joins are complete
-  - Then choose table based on their pertinence and our goal
-
-- Sql cleaning: the main sql file was cleaned based on thhe selected table and every drop table and insert table queries was removed
-
-- Physical schema extraction
-  Dbdiagram.io was used to get a physical schema by importing the cleaned sql file
-
-Use datagrip to generate the logical schema from the physical schema, I can use my sql
-
-## STEP 2.1 ANALYSING THE SOURCE CODE TO ENRICH THE LOGICAL SCHEMA
+ANALYSING THE SOURCE CODE TO ENRICH THE LOGICAL SCHEMA
 
 ### SQL Inspect
 
-SQL inspect help us to do the statics analysis of sql query to obtain more information if any new about foreign key, type of assiocaitions between tables and so on.
+SQL inspect help us to do the statics analysis of sql query to obtain more information if any new about foreign key, type of associations between tables and so on.
 SQL inspect infered there's a query wherever a **query executor(exec)** is called; this is defined in the SQL inspect **extractor** setting which used JDBC, JPA, SPRING or/and Android hotspot finder. This intuition is based on the **queries** tool used after the project analysis. In it configuration the sql analyzer was setted up as the mysql file
 containing the DDL and DML of this project to help sql inspector build the schema.
 The additional information for this analysis was gotten using the SQL inspect metrics tool.
@@ -28,7 +11,7 @@ The additional information for this analysis was gotten using the SQL inspect me
 
 #### FK counts
 
-select join queries in the project was very useful to analyze foreing keys
+select join queries in the project was very useful to analyze foreign keys
 
 tool_user:
 
