@@ -287,7 +287,7 @@ dans lequel il a aussi reçu le fichier pandora-queries.xml \footnote{trouvable 
     arc=1mm
   ]
   \small
-  \texttt{Analyse les requêtes sql reprises dans le fichier pandora\_queries.xml (balises Value) et retrouve, par table et seulement pour les tables listées dans fichier table\_list.md, les colonnes utilisées au moins une fois. Le résultat sera un fichier csv.}
+  \texttt{Analyse les requêtes sql reprises dans le fichier pandora\_queries.xml (balises Value) et retrouve, par table et seulement pour les tables listées dans le fichier table\_list.md, les colonnes utilisées au moins une fois. Le résultat sera un fichier csv.}
 \end{tcolorbox}
 
 Ses résultats, un fichier CSV reprenant, pour chaque colonne repérée, sa table SQL, sa table dans notre renommage (comme définies au 2.2), le nombre d'utilisations, et les identifiants des requêtes du fichier XML, sont disponibles dans notre repository GitHub \footnote{\url{https://github.com/hraskin/UNamur-evo-sys/blob/main/step_02/resources/columns_used.csv}}. L'analyse des ces résultats a révélé que sur les 252 colonnes qui composent nos 29 tables, SQLInspect n'a pas trouvé d'utilisation pour seulement 8 d'entre elles. Cependant, puisque, comme vu au point précédent, certaines requêtes échappent à SQLInspect, une autre analyse plus fine est nécessaire. Celle-ci a été effectuée en réalisant, de nouveau, une recherche sur tout le projet avec VSC search, en recherchant le nom de chacune de ces colonnes, et a donné comme résultat:
@@ -302,17 +302,17 @@ Ses résultats, un fichier CSV reprenant, pour chaque colonne repérée, sa tabl
         \end{itemize}
   \item project:
         \begin{itemize}
-          \item company\_id: "company\_id" seulement utilisé dans des fichiers DAO, et juste pour la table \texttt{tool\_user}, so \texttt{project.company\_id} n'est pas utilisé
+          \item company\_id: "company\_id" n'est utilisé que dans des fichiers DAO, et uniquement pour la table \texttt{tool\_user}, donc \texttt{project.company\_id} n'est pas utilisé
         \end{itemize}
   \item \texttt{requirements\_status}:
         \begin{itemize}
           \item \texttt{accept\_project\_id}: aucune occurence de \texttt{"accept\_project\_id"} found, donc \texttt{requirements\_status.accept\_project\_id} n'est pas utilisé
-          \item parent\_id: "parent\_id" trouvé dans plusieurs fichiers autres que des fichiers DAO, mais pour les tables \texttt{project} et \texttt{db\_repository\_item}, et plus étonnament dans des fichiers .jsp pour faire des listings de tâches (en effet, on a, par exemple, "property="task.parentTask.id"" dans \path{web/jsp/resourceHome.jsp}), alors que ce n'est pas une colonne de la table \texttt{task}. Quoi qu'il en soit, aucune utilisation de \texttt{requirements\_status.parent\_id} n'a été trouvée.
+          \item parent\_id: "parent\_id" trouvé dans plusieurs fichiers autres que des fichiers DAO, mais pour les tables \texttt{project} et \texttt{db\_repository\_item}, et plus étonnamment dans des fichiers .jsp pour faire des listings de tâches (en effet, on a, par exemple, "property="task.parentTask.id"" dans \path{web/jsp/resourceHome.jsp}), alors que ce n'est pas une colonne de la table \texttt{task}. Quoi qu'il en soit, aucune utilisation de \texttt{requirements\_status.parent\_id} n'a été trouvée.
         \end{itemize}
   \item \texttt{resource}:
         \begin{itemize}
           \item \texttt{cost\_per\_hour}: utilisé dans \path{EVA.jrxml} dans une requête lignes 26-33, et dans quelques tests \path{java/com/tests/bus/ReportBUSTest.java}
-          \item capacity\_per\_day: "capacity\_per\_day" trouvé dans des commentaires \path{gui/taglib/decorator/ProjectGridNumericBoxDecorator.java}, et peut-être non lié à la table \texttt{resource}, donc considére comme non-utilisé
+          \item capacity\_per\_day: "capacity\_per\_day" trouvé dans des commentaires \path{gui/taglib/decorator/ProjectGridNumericBoxDecorator.java}, et peut-être non lié à la table \texttt{resource}, donc considéré comme non-utilisé
         \end{itemize}
   \item \texttt{customer}:
         \begin{itemize}
@@ -321,17 +321,17 @@ Ses résultats, un fichier CSV reprenant, pour chaque colonne repérée, sa tabl
 \end{itemize}
 
 
-Nous pouvons voir que, sur les 8 colonnes pour lesquelles l'IA n'a trouvé aucune utilisation, seulement une, \texttt{cost\_per\_hour}, est en réalité utilisée dans le projet. Une question intéressante qui nous vient naturellement est donc pourquoi il y a 7 colonnes déclarées dans le projet mais jamais utilisées. POur l'une d'entre elles, \texttt{customer.function\_id}, on peut avancer l'hypothèse que cette colonne n'est pas utilisée puisqu'elle est redondante avec cette même colonne dans sa table parent, \texttt{tool\_user}, mais qu'elle est encore conservée puisque cette relation d'héritage est cachée. Pour les 6 autres colonnes, nous pouvons avancer des hypothèses générales qui pourraient expliquer l'existence de tables non-utilisées:
+Nous pouvons voir que, sur les 8 colonnes pour lesquelles l'IA n'a trouvé aucune utilisation, seulement une, \texttt{cost\_per\_hour}, est en réalité utilisée dans le projet. Une question intéressante qui nous vient naturellement est donc pourquoi il y a 7 colonnes déclarées dans le projet mais jamais utilisées. POur l'une d'entre elles, \texttt{customer.function\_id}, on peut avancer l'hypothèse que cette colonne n'est pas utilisée puisqu'elle est redondante avec cette même colonne dans sa table parente, \texttt{tool\_user}, mais qu'elle est encore conservée puisque cette relation d'héritage est cachée. Pour les 6 autres colonnes, nous pouvons avancer des hypothèses générales qui pourraient expliquer l'existence de tables non-utilisées:
 \begin{itemize}
   \item Lors de la création de ces tables, les développeurs ont pensé que ces informations allaient être utiles.
-  \item ces informations étaient utilisées par le passé, mais ne le sont plus dans la version actuelle de Plandora.
+  \item Ces informations étaient utilisées par le passé, mais ne le sont plus dans la version actuelle de Plandora.
 \end{itemize}
 
 Pour finir cette recherche des colonnes utilisées, les clés non-utilisées ont été retirées et le sous-schéma logique généré, présenté Figure~\ref{fig:sous-logique}
 
 \begin{figure}[h]
   \centering
-  \includegraphics[width=\textwidth]{../step_02/logical_subschema.pdf}
+  \includegraphics[width=\textwidth]{logical_subschema.pdf}
   \caption{Sous-schéma logique}
   \label{fig:sous-logique}
 \end{figure}
