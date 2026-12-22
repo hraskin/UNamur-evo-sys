@@ -69,7 +69,10 @@ Une recherche globale (\code{Ctrl+Shift+F}) dans le code source a permis d'ident
 Toutes ces occurrences doivent être remplacées par \code{phone_number} ou \code{u.phone_number}, selon le contexte.
 
 \leadin{Modification optionnelle.}
-La couche DAO fait office de couche d'abstraction entre le modèle Java et le schéma SQL~: le changement de nom de la colonne n'a aucun impact sur les couches supérieures.
+La couche DAO contient les requêtes SQL explicites~: elle est donc la seule à connaître les noms des colonnes.
+Elle lit le champ avec \code{rs.getString("phone")} et le passe à \code{setPhone}, puis écrit \code{getPhone()} dans le paramètre de l'\code{INSERT} ou de l'\code{UPDATE}.
+Le TO \code{UserTO} ne contient aucune référence au schéma SQL~: il transporte seulement la valeur entre le DAO et les couches supérieures.
+Le changement de nom de la colonne n'a donc aucun impact sur les couches supérieures.
 Il serait également possible de renommer la propriété Java \code{phone} en \code{phoneNumber} dans l'ensemble du projet, par souci de cohérence.
 Cette modification est purement superficielle et concernerait environ quinze fichiers supplémentaires.
 
@@ -1168,7 +1171,39 @@ Après la fusion, on doit pouvoir partir d'une demande, retrouver ses tâches et
 
 
 Les scénarios montrent que l'impact d'un changement de schéma dépend de la place de la colonne dans le code.
-Un simple renommage reste presque toujours confiné à la couche DAO, qui joue le rôle d'abstraction~: c'est le cas des scénarios 01 et 02.
+Un simple renommage reste presque toujours confiné à la couche DAO, seule à citer les noms de colonnes~: c'est le cas des scénarios 01 et 02.
 La suppression d'une colonne quitte ce périmètre lorsqu'elle est affichée dans un formulaire, comme la province de la société (scénario 03), ou conservée dans un historique, comme le contact de la facture (scénario 04).
 Les refontes structurelles, quant à elles, obligent à revoir la façon de décrire un fait métier~: une sous-tâche remplace un indicateur (scénario 05), une date remplace trois colonnes (scénario 06), une ligne remplace quatre cases (scénario 08), un numéro remplace un triplet (scénario 09), et une table commune remplace deux tables (scénario 10).
 Enfin, le changement d'unité des montants (scénario 07) rappelle qu'une migration ne se limite pas aux requêtes SQL~: elle se répercute jusque dans les écrans et les rapports, où toute conversion oubliée se traduit par un affichage erroné.
+
+\subsection{Comparaison avec le scénario généré}
+
+Le scénario 08 a été produit par le modèle \emph{GPT-6.2-Astra High} à partir du prompt suivant~:
+
+\begin{tcolorbox}[
+    title={Prompt GPT-6.2-Astra High -- Scénario 08},
+    fonttitle=\bfseries,
+    arc=1mm
+]
+\small
+\texttt{Construit un scénario suivant qui respecte les formats des précédents mais vu que tu es l'un des derniers modèles, va en profondeur et invente un scénario qui pourrait être utile}
+\end{tcolorbox}
+
+Le scénario produit montre que le modèle a pu consulter le code source de Plandora 1.14.0 (\code{RiskDAO.java}, \code{RiskHistoryDAO.java}, \code{DataAccess.java}, \code{RiskAction.java}, \code{manageRisk.jsp}, \code{riskHistory.jsp}), le script \code{original_mysql.sql} et le format des sept autres scénarios précédents.
+Il a également préparé un jeu d'essai et des contrôles de migration exécutés sur une base SQLite en mémoire.
+
+\leadin{Forme.}
+Le scénario 08 est nettement plus long que les autres~: 233 lignes contre 41 à 117 pour les neuf scénarios rédigés à la main.
+Il conserve la structure commune (changement de schéma, impact sur le code, synthèse), mais ajoute cinq étapes de migration numérotées, sept blocs SQL complets (création des tables, copie, transaction, contrôles, suppression des anciennes colonnes), un exemple suivi de bout en bout, Alice et Bob, ainsi que des tableaux de résultats attendus.
+Les autres scénarios s'arrêtent généralement à la description du changement et aux lignes à adapter dans les DAO, avec une vérification en quelques phrases.
+
+\leadin{Fond.}
+Le scénario 08 va plus loin que les autres sur trois points.
+D'abord, il traite la migration des données comme une procédure à part entière~: mise en pause des écritures, copie dans des tables temporaires, contrôles dans les deux sens, transaction à valider ou annuler, puis retrait des colonnes.
+Ensuite, il identifie des cas limites que les autres scénarios ne détaillent pas~: deux auteurs ou deux statuts enregistrés à la même seconde, seule la valeur \code{"1"} qui coche une case (après suppression des espaces) tandis que \code{'0'} ou \code{NULL} donnent une case vide, clé à quatre colonnes de \code{risk_history}, cascade sur la suppression d'un risque.
+Enfin, il fournit un moyen de vérifier le résultat~: un jeu d'essai chiffré et une exécution réelle sur SQLite, dont il rapporte les totaux.
+
+\leadin{Intérêt et limites.}
+Le scénario est intéressant parce qu'il propose une normalisation réelle (une ligne par case cochée au lieu de quatre colonnes répétées) et qu'il rappelle un piège de migration~: copier l'état actuel de R7 dans toutes ses versions ferait disparaître le choix d'Alice du 3 mars.
+Ses limites sont celles de son exécution~: les commandes MySQL ont été adaptées pour SQLite et restent à vérifier sur MySQL, et le scénario ne remplace pas une analyse des rapports et des écrans au-delà des fichiers cités.
+Le prompt, très ouvert, explique aussi la liberté prise sur le choix du sujet~: le modèle a choisi seul de réorganiser les impacts d'un risque, alors que les autres scénarios partent d'un besoin identifié dans le schéma.

@@ -27,7 +27,7 @@ Toutes ces occurrences doivent être remplacées par `phone_number` ou `u.phone_
 
 ### 2.2. Modification optionnelle
 
-La couche DAO fait donc office de couche d'abstraction entre le modèle Java et le schéma SQL. Le changement de nom de la colonne n'a aucun impact sur les couches supérieures.
+La couche DAO contient les requêtes SQL explicites : elle est donc la seule à connaître les noms des colonnes. Elle lit le champ avec `rs.getString("phone")` et le passe à `setPhone`, puis écrit `getPhone()` dans le paramètre de l'`INSERT` ou de l'`UPDATE`. Le TO `UserTO` ne contient aucune référence au schéma SQL : il transporte seulement la valeur entre le DAO et les couches supérieures. Le changement de nom de la colonne n'a donc aucun impact sur les couches supérieures.
 
 Il serait également possible de renommer la propriété Java `phone` en `phoneNumber` dans l'ensemble du projet, par souci de cohérence.
 
