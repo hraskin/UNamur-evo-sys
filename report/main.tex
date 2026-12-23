@@ -12,7 +12,10 @@
 \usepackage{xcolor}
 \usepackage{array,booktabs,longtable,pdflscape}
 \usepackage{listings}
+\usepackage{float} 
 \usepackage{tabularx}
+\usepackage{xurl}
+\usepackage{needspace}
 \usepackage{etoolbox}
 
 % Identifiants techniques (noms de tables, colonnes, méthodes)
@@ -59,6 +62,93 @@
   {\normalfont\huge\bfseries}
   {\thechapter.}{1em}
   {} 
+
+
+% colors
+\definecolor{codebg}{HTML}{F6F8FA}
+\definecolor{codeframe}{HTML}{D0D7DE}
+\definecolor{codecomment}{HTML}{6E7781}
+\definecolor{codekeyword}{HTML}{CF222E}
+\definecolor{codestring}{HTML}{0A3069}
+\definecolor{codenumber}{HTML}{8C959F}
+\definecolor{codetype}{HTML}{953800}
+\definecolor{codepunct}{HTML}{57606A}
+
+% code style
+\lstdefinestyle{base}{
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\small,
+  commentstyle=\color{codecomment}\itshape,
+  keywordstyle=\color{codekeyword}\bfseries,
+  stringstyle=\color{codestring},
+  numberstyle=\tiny\ttfamily\color{codenumber},
+  numbers=left,
+  numbersep=9pt,
+  stepnumber=1,
+  frame=none,
+  xleftmargin=2.2em,
+  framexleftmargin=2.2em,
+  xrightmargin=0.4em,
+  framexrightmargin=0.4em,
+  framextopmargin=4pt,
+  framexbottommargin=4pt,
+  breaklines=true,
+  breakatwhitespace=false,
+  postbreak=\mbox{\textcolor{codenumber}{$\hookrightarrow$}\space},
+  showstringspaces=false,
+  tabsize=2,
+  columns=fullflexible,
+  keepspaces=true,
+  lineskip=1pt,
+  aboveskip=8pt,
+  belowskip=8pt,
+  captionpos=b,
+  extendedchars=true,
+  inputencoding=utf8,
+}
+
+% Java
+\lstdefinestyle{java}{
+  style=base,
+  language=Java,
+  morekeywords={var, record, sealed, permits, yield},
+  emphstyle=\color{codetype},
+  alsoletter={_},
+}
+
+% SQL
+\lstdefinestyle{sql}{
+  style=base,
+  language=SQL,
+  sensitive=false,
+  morekeywords={SELECT, FROM, WHERE, INSERT, INTO, VALUES, UPDATE, SET,
+    DELETE, JOIN, LEFT, RIGHT, INNER, OUTER, ON, GROUP, BY, ORDER, HAVING,
+    LIMIT, AS, AND, OR, NOT, NULL, IS, IN, LIKE, CREATE, TABLE, ALTER, DROP,
+    PRIMARY, KEY, FOREIGN, REFERENCES, DEFAULT, CURRENT_TIMESTAMP, NOW,
+    IGNORE, REPLACE, IF, EXISTS, DISTINCT, UNION, ALL, BETWEEN, CASE, WHEN,
+    THEN, ELSE, END, COUNT, SUM, AVG, MIN, MAX},
+  keywordstyle=\color{codekeyword}\bfseries,
+}
+
+% regex
+\lstdefinestyle{regex}{
+  style=base,
+  language=,
+  basicstyle=\ttfamily\small\color{black},
+  keywordstyle=,
+  commentstyle=,
+  stringstyle=,
+}
+
+% paths
+\lstdefinestyle{paths}{
+  style=base,
+  language=,
+  basicstyle=\ttfamily\small,
+  keywordstyle=,
+  commentstyle=,
+  stringstyle=,
+}
 
 % Metadata
 \title{
