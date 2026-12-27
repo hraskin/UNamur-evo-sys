@@ -3,7 +3,7 @@
 # Excluding: **/*DAO*, **/*Dao*, **/*.sql, **/node_modules, **/target, **/build, **/.git
 # ContextLines: 1
 
-79 results - 29 files
+67 results - 26 files
 
 ApplicationResources_en_US.properties:
    958  label.viewReport.sqlNote.3=List of Values from DB (example):
@@ -99,57 +99,6 @@ SurveyReport_multichart.jrxml:
   12  from question_alternative a, question_answer w,
   13: 	(select count(value) as total from question_answer
   14  	  where question_id = $P{QUESTION_ID} and survey_id = $P{SURVEY_ID}) as sub
-
-.metals\.reports\metals-full\2026-12-13\r_empty-definition_20-19-24-039.md:
-  231      	//get the current active users related to the project where 'userId' is allocated
-  232:     	String sqlData = "select distinct t.id, t.name from resource r, customer c, tool_user t " +
-  233      			"where t.id = r.id and t.id = c.id and c.project_id = r.project_id and " +
-
-  235      	if (userId!=null) {
-  236:     		sqlData = sqlData + "r.project_id in (select project_id from resource where id= '" + userId + "' ) ";
-  237      	} else {
-
-  252      	//get the inactive users related to the project where 'userId' is allocated    	
-  253:     	String sqlData2 = "select distinct t.id, t.name from resource r, customer c, tool_user t " +
-  254  			"where t.id = r.id and t.id = c.id and c.project_id = r.project_id and " +
-
-  256      	if (userId!=null) {
-  257:     		sqlData2 = sqlData2 + "r.project_id in (select project_id from resource where id= '" + userId + "' ) ";
-  258      	} else {
-
-.metals\.reports\metals-full\2026-12-13\r_empty-definition_20-20-36-352.md:
-  231      	//get the current active users related to the project where 'userId' is allocated
-  232:     	String sqlData = "select distinct t.id, t.name from resource r, customer c, tool_user t " +
-  233      			"where t.id = r.id and t.id = c.id and c.project_id = r.project_id and " +
-
-  235      	if (userId!=null) {
-  236:     		sqlData = sqlData + "r.project_id in (select project_id from resource where id= '" + userId + "' ) ";
-  237      	} else {
-
-  252      	//get the inactive users related to the project where 'userId' is allocated    	
-  253:     	String sqlData2 = "select distinct t.id, t.name from resource r, customer c, tool_user t " +
-  254  			"where t.id = r.id and t.id = c.id and c.project_id = r.project_id and " +
-
-  256      	if (userId!=null) {
-  257:     		sqlData2 = sqlData2 + "r.project_id in (select project_id from resource where id= '" + userId + "' ) ";
-  258      	} else {
-
-.metals\.reports\metals-full\2026-12-13\r_empty-definition_20-51-16-957.md:
-  231      	//get the current active users related to the project where 'userId' is allocated
-  232:     	String sqlData = "select distinct t.id, t.name from resource r, customer c, tool_user t " +
-  233      			"where t.id = r.id and t.id = c.id and c.project_id = r.project_id and " +
-
-  235      	if (userId!=null) {
-  236:     		sqlData = sqlData + "r.project_id in (select project_id from resource where id= '" + userId + "' ) ";
-  237      	} else {
-
-  252      	//get the inactive users related to the project where 'userId' is allocated    	
-  253:     	String sqlData2 = "select distinct t.id, t.name from resource r, customer c, tool_user t " +
-  254  			"where t.id = r.id and t.id = c.id and c.project_id = r.project_id and " +
-
-  256      	if (userId!=null) {
-  257:     		sqlData2 = sqlData2 + "r.project_id in (select project_id from resource where id= '" + userId + "' ) ";
-  258      	} else {
 
 java\com\pandora\bus\alert\FileToTableNotification.java:
    94  		if (deleteBefore.equalsIgnoreCase("OK")) {
