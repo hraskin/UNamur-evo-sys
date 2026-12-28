@@ -19,22 +19,22 @@ D'un point de vue technique, la Table~\ref{tab:plandora-loc} estime le nombre de
 
 
 \begin{table}[htbp]
-  \centering
-  \begin{tabular}{lr}
-    \toprule
-    Langage & Lignes non vides \\
-    \midrule
-    Java & 109\,600 \\
-    JSP & 15\,700 \\
-    JavaScript & 5\,500 \\
-    SQL & 2\,200 \\
-    CSS & 1\,800 \\
-    \midrule
-    \textbf{Total} & $\boldsymbol{\approx}$ \textbf{134\,900} \\
-    \bottomrule
-  \end{tabular}
-  \caption{Estimation du nombre de lignes de code non vides de Plandora.}
-  \label{tab:plandora-loc}
+    \centering
+    \begin{tabular}{lr}
+        \toprule
+        Langage        & Lignes non vides                         \\
+        \midrule
+        Java           & 109\,600                                 \\
+        JSP            & 15\,700                                  \\
+        JavaScript     & 5\,500                                   \\
+        SQL            & 2\,200                                   \\
+        CSS            & 1\,800                                   \\
+        \midrule
+        \textbf{Total} & $\boldsymbol{\approx}$ \textbf{134\,900} \\
+        \bottomrule
+    \end{tabular}
+    \caption{Estimation du nombre de lignes de code non vides de Plandora.}
+    \label{tab:plandora-loc}
 \end{table}
 
 L'application utilise une architecture classique: frontend, backend et base de données. Le frontend utilise \textbf{JavaServer Pages (JSP)}, une technologie Java pour construire des pages web dynamiques côté serveur. Le code du frontend contient 4 dossiers: le code JSP, le code CSS, le code JavaScript, ainsi qu'un dossier pour les images.
@@ -48,35 +48,35 @@ Enfin, le fichier \textit{mysql.sql} décrit le schéma de la base de données, 
 Pour l'analyse de Database Reverse Engineering, nous avons initialement choisi le sous-ensemble de tables suivant:
 
 \begin{itemize}
-  \item area
-  \item category
-  \item company
-  \item customer
-  \item customer\_function
-  \item department
-  \item dom\_function (renommé)
-  \item invoice
-  \item invoice\_item
-  \item invoice\_history
-  \item invoice\_status
-  \item projects
-  \item projects\_status
-  \item report
-  \item requirements
-  \item requirements\_status
-  \item requeriment\_history
-  \item resource
-  \item resource\_capacity
-  \item resource\_task
-  \item risk
-  \item risk\_history
-  \item risk\_status
-  \item task
-  \item task\_history
-  \item tool\_user
-  \item planning
-  \item project\_report (ajouté)
-  \item task\_status (ajouté)
+    \item area
+    \item category
+    \item company
+    \item customer
+    \item customer\_function
+    \item department
+    \item dom\_function (renommé)
+    \item invoice
+    \item invoice\_item
+    \item invoice\_history
+    \item invoice\_status
+    \item projects
+    \item projects\_status
+    \item report
+    \item requirements
+    \item requirements\_status
+    \item requeriment\_history
+    \item resource
+    \item resource\_capacity
+    \item resource\_task
+    \item risk
+    \item risk\_history
+    \item risk\_status
+    \item task
+    \item task\_history
+    \item tool\_user
+    \item planning
+    \item project\_report (ajouté)
+    \item task\_status (ajouté)
 \end{itemize}
 
 Nous avons cependant modifié ce sous-ensemble pour plusieurs raisons. Tout d'abord, nous avons renommé la colonne \textit{function} en \textit{dom\_function}. En effet, dans les versions actuelles de MySQL, le nom \textit{function} est réservé par le SGBD (système de gestion de base de données). Sans ce renommage, il n'est pas possible de créer la base de données de manière cohérente (la table \textit{function} ne peut pas être créée).
@@ -115,45 +115,45 @@ Cette technique utilise un matching par noms entre deux tables. Par exemple, pou
 
 La Table~\ref{tab:cles-etrangeres} présente les résultats de la technique de correspondance de noms. Les résultats sont présentés table par table en précisant le nombre de relations sortantes (table courante faisant référence à une autre) et de relations entrantes (table faisant référence à la table courante) trouvées par la technique\footnote{Les relations faisant référence à la même table sont considérées comme une seule relation sortante.}. Les résultats sont comparés au nombre de relations attendues pour chaque table. Le nombre attendu est calculé en additionnant, pour chaque table, les clés étrangères explicitement définies dans le schéma de la base de données et les relations logiques attendues avec la correspondance de noms. Les résultats précisent également les relations attendues que la technique n'a pas trouvées.
 
-{\footnotesize
-\begin{longtable}{lccp{4.5cm}p{4.5cm}}
-\caption{Relation logique par correspondance de noms, précisant le nombre de relations entrantes/sortantes attendues et celles manquantes.}
-\label{tab:cles-etrangeres} \\
-\hline
-\textbf{Table} & \textbf{Sort.} & \textbf{Ent.} & \textbf{Sort. manquante (vers)} & \textbf{Ent. manquante (de)} \\
-\hline
-\endhead
-project & 2/4 & 13/13 & project, planning & -- \\ \hline
-project\_status & 0/0 & 1/1 & -- & -- \\ \hline
-company & 0/0 & 2/2 & -- & -- \\ \hline
-tool\_user & 4/4 & 0/4 & -- & task\_history, requirement\_history, requirement, customer \\ \hline
-dom\_function & 0/0 & 3/3 & -- & -- \\ \hline
-customer & 2/3 & 1/2 & tool\_user & resource \\ \hline
-customer\_function & 0/0 & 3/3 & -- & -- \\ \hline
-department & 0/0 & 1/1 & -- & -- \\ \hline
-area & 0/0 & 1/1 & -- & -- \\ \hline
-planning & 0/0 & 0/4 & -- & task, invoice, project, requirement \\ \hline
-category & 1/1 & 7/7 & -- & -- \\ \hline
-requirement & 3/5 & 2/2 & planning, tool\_user & -- \\ \hline
-requirement\_status & 0/0 & 2/2 & -- & -- \\ \hline
-requirement\_history & 2/3 & 0/0 & tool\_user & -- \\ \hline
-risk & 1/1 & 3/3 & -- & -- \\ \hline
-risk\_status & 0/0 & 2/2 & -- & -- \\ \hline
-risk\_history & 3/3 & 0/0 & -- & -- \\ \hline
-task & 4/5 & 2/2 & planning & -- \\ \hline
-task\_status & 0/0 & 2/2 & -- & -- \\ \hline
-task\_history & 4/6 & 0/0 & tool\_user, resource\_task & -- \\ \hline
-resource & 1/2 & 3/5 & customer & resource\_capacity ($\times 2$), resource\_task ($\times 2$) \\ \hline
-resource\_capacity & 2/3 & 0/0 & resource ($\times 2$) & -- \\ \hline
-resource\_task & 4/5 & 0/1 & resource ($\times 2$) & task\_history \\ \hline
-report & 2/2 & 1/1 & -- & -- \\ \hline
-project\_report & 2/2 & 0/0 & -- & -- \\ \hline
-invoice & 3/4 & 2/2 & planning & -- \\ \hline
-invoice\_item & 1/1 & 0/0 & -- & -- \\ \hline
-invoice\_status & 0/0 & 2/2 & -- & -- \\ \hline
-invoice\_history & 3/3 & 0/0 & -- & -- \\ \hline
-\end{longtable}
-}
+    {\footnotesize
+        \begin{longtable}{lccp{4.5cm}p{4.5cm}}
+            \caption{Relation logique par correspondance de noms, précisant le nombre de relations entrantes/sortantes attendues et celles manquantes.}
+            \label{tab:cles-etrangeres}                                                                                                                            \\
+            \hline
+            \textbf{Table}       & \textbf{Sort.} & \textbf{Ent.} & \textbf{Sort. manquante (vers)} & \textbf{Ent. manquante (de)}                                 \\
+            \hline
+            \endhead
+            project              & 2/4            & 13/13         & project, planning               & --                                                           \\ \hline
+            project\_status      & 0/0            & 1/1           & --                              & --                                                           \\ \hline
+            company              & 0/0            & 2/2           & --                              & --                                                           \\ \hline
+            tool\_user           & 4/4            & 0/4           & --                              & task\_history, requirement\_history, requirement, customer   \\ \hline
+            dom\_function        & 0/0            & 3/3           & --                              & --                                                           \\ \hline
+            customer             & 2/3            & 1/2           & tool\_user                      & resource                                                     \\ \hline
+            customer\_function   & 0/0            & 3/3           & --                              & --                                                           \\ \hline
+            department           & 0/0            & 1/1           & --                              & --                                                           \\ \hline
+            area                 & 0/0            & 1/1           & --                              & --                                                           \\ \hline
+            planning             & 0/0            & 0/4           & --                              & task, invoice, project, requirement                          \\ \hline
+            category             & 1/1            & 7/7           & --                              & --                                                           \\ \hline
+            requirement          & 3/5            & 2/2           & planning, tool\_user            & --                                                           \\ \hline
+            requirement\_status  & 0/0            & 2/2           & --                              & --                                                           \\ \hline
+            requirement\_history & 2/3            & 0/0           & tool\_user                      & --                                                           \\ \hline
+            risk                 & 1/1            & 3/3           & --                              & --                                                           \\ \hline
+            risk\_status         & 0/0            & 2/2           & --                              & --                                                           \\ \hline
+            risk\_history        & 3/3            & 0/0           & --                              & --                                                           \\ \hline
+            task                 & 4/5            & 2/2           & planning                        & --                                                           \\ \hline
+            task\_status         & 0/0            & 2/2           & --                              & --                                                           \\ \hline
+            task\_history        & 4/6            & 0/0           & tool\_user, resource\_task      & --                                                           \\ \hline
+            resource             & 1/2            & 3/5           & customer                        & resource\_capacity ($\times 2$), resource\_task ($\times 2$) \\ \hline
+            resource\_capacity   & 2/3            & 0/0           & resource ($\times 2$)           & --                                                           \\ \hline
+            resource\_task       & 4/5            & 0/1           & resource ($\times 2$)           & task\_history                                                \\ \hline
+            report               & 2/2            & 1/1           & --                              & --                                                           \\ \hline
+            project\_report      & 2/2            & 0/0           & --                              & --                                                           \\ \hline
+            invoice              & 3/4            & 2/2           & planning                        & --                                                           \\ \hline
+            invoice\_item        & 1/1            & 0/0           & --                              & --                                                           \\ \hline
+            invoice\_status      & 0/0            & 2/2           & --                              & --                                                           \\ \hline
+            invoice\_history     & 3/3            & 0/0           & --                              & --                                                           \\ \hline
+        \end{longtable}
+    }
 
 Au total, la technique de correspondance de noms a identifié 44 relations logiques sortantes et 53 relations logiques sortantes. Le score de précision est de 100\% pour les deux types de relation. Ce résultat n’est pas surprenant, puisque les relations attendues contiennent déjà toutes les relations logiques identifiées par la correspondance de noms. Le score de recall est de 77,2\% pour les relations sortantes et de 81,5\% pour les relations entrantes. Ces scores de recall suggèrent que cette technique ne suffit pas à retrouver toutes les relations logiques du schéma. Cependant, elle peut servir à déterminer un ensemble de relations de base, qui sera complété par des techniques avancées.
 
@@ -168,34 +168,34 @@ La technique suivante consiste à explorer manuellement le code source de Plando
 Dans le premier cas, une référence par colonne est une relation où une colonne dédiée d'une table (par exemple \textit{user\_id}) contient l'identifiant d'une ligne d'une autre table. Lors de l'insertion, l'application remplit cette colonne avec l'identifiant de l'objet associé. La Table~\ref{tab:column-references} présente les résultats dans ce cas. Pour chaque relation identifiée, les résultats précisent la colonne cible et la table cible.
 
 \begin{table}[h]
-\centering
-\begin{tabular}{lll}
-\textbf{Table} & \textbf{Colonne} & \textbf{Table référencée} \\
-\hline
-invoice\_history & user\_id & tool\_user \\
-task & created\_by & tool\_user \\
-task\_history & user\_id & tool\_user \\
-requirement & user\_id & customer (sous-type de tool\_user) \\
-requirement\_history & user\_id & tool\_user \\
-risk\_history & user\_id & tool\_user \\
-\end{tabular}
-\caption{Relations par colonne}
-\label{tab:column-references}
+    \centering
+    \begin{tabular}{lll}
+        \textbf{Table}       & \textbf{Colonne} & \textbf{Table référencée}          \\
+        \hline
+        invoice\_history     & user\_id         & tool\_user                         \\
+        task                 & created\_by      & tool\_user                         \\
+        task\_history        & user\_id         & tool\_user                         \\
+        requirement          & user\_id         & customer (sous-type de tool\_user) \\
+        requirement\_history & user\_id         & tool\_user                         \\
+        risk\_history        & user\_id         & tool\_user                         \\
+    \end{tabular}
+    \caption{Relations par colonne}
+    \label{tab:column-references}
 \end{table}
 
 Le deuxième cas, l'héritage, correspond à des relations d'héritage entre deux classes dans le code source. La table~\ref{tab:inheritance} présente les résultats en précisant la table mère et ses tables enfants, chacune représentée par une classe. Dans ces cas, les deux tables partagent le même identifiant.
 
 \begin{table}[h]
-\centering
-\begin{tabular}{ll}
-\textbf{Table mère} & \textbf{Tables filles} \\
-\hline
-planning & project, task, requirement, risk, invoice \\
-tool\_user & customer \\
-customer & resource \\
-\end{tabular}
-\caption{Relations par héritage}
-\label{tab:inheritance}
+    \centering
+    \begin{tabular}{ll}
+        \textbf{Table mère} & \textbf{Tables filles}                    \\
+        \hline
+        planning            & project, task, requirement, risk, invoice \\
+        tool\_user          & customer                                  \\
+        customer            & resource                                  \\
+    \end{tabular}
+    \caption{Relations par héritage}
+    \label{tab:inheritance}
 \end{table}
 
 Finalement, le dernier cas, l'auto-référence, consiste en des relations qui renvoient à une autre ligne de la même table. Seule la table \textit{project} a été identifiée par ce cas via la colonne \textit{parent\_id}. Les autres cas d'auto-référence ne sont pas précisés ici, car la technique de correspondance de noms les a déjà identifiés.
@@ -207,12 +207,12 @@ Les résultats de cette technique permettent de conclure que son utilisation per
 Enfin, pour compléter notre analyse, nous avons voulu voir dans quelle mesure un LLM peut identifier les clés étrangères de la base de données à partir du code source. Pour ce faire, nous avons fourni l'archive du code source de l'application au modèle Sonnet 5.5\footnote{Modèle d'Anthropic: \url{https://www.anthropic.com/}.} ainsi que le prompt suivant :
 
 \begin{tcolorbox}[
-    title={Prompt Sonnet 5.5 -- Identification des clés étrangères},
-    fonttitle=\bfseries,
-    arc=1mm
-]
-\small
-\texttt{Réalise une recherche des clés étrangères dans le projet Plandora, en ne considérant que les tables reprises dans notre schéma physique (physic\_diagram.png). Tu disposes pour cela seulement de l'archive zip de la code base (plandora.zip), où les déclarations des clé-étrangères dans les fichiers sql ont volontairement été supprimées. Je veux en sortie un fichier csv reprenant, pour chaque table, ses clés étrangères, avec les raisons qui laissent penser que ce sont bien des clés étrangères}
+        title={Prompt Sonnet 5.5 -- Identification des clés étrangères},
+        fonttitle=\bfseries,
+        arc=1mm
+    ]
+    \small
+    \texttt{Réalise une recherche des clés étrangères dans le projet Plandora, en ne considérant que les tables reprises dans notre schéma physique (physic\_diagram.png). Tu disposes pour cela seulement de l'archive zip de la code base (plandora.zip), où les déclarations des clé-étrangères dans les fichiers sql ont volontairement été supprimées. Je veux en sortie un fichier csv reprenant, pour chaque table, ses clés étrangères, avec les raisons qui laissent penser que ce sont bien des clés étrangères}
 \end{tcolorbox}
 
 À noter que nous avons utilisé cette technique avec le but de confirmer nos résultats, plutôt que comme technique à part entière. De plus, nous avons orienté la recherche davantage vers les clés étrangères que vers les relations logiques afin d'éviter une réponse trop volumineuse du LLM. La réponse du LLM était un fichier CSV\footnote{Le fichier CSV se trouve dans le repository GitHub : \url{https://github.com/hraskin/UNamur-evo-sys/blob/main/step_01/schema_logic/claude_foreign_keys_results.xlsx}} comportant trois feuilles : une avec les clés étrangères identifiées, une avec les résultats synthétisés et une avec des notes complémentaires à l'analyse.
@@ -224,7 +224,7 @@ En conclusion de cette technique, nous reconnaissons la qualité de l'analyse du
 
 \section{Schéma Conceptuel}
 
-En conclusion de ce chapitre, nous présentons le schéma conceptuel dérivé du schéma logique, lui-même dérivé du schéma physique. La Figure~\ref{fig:conceptuel} présente le schéma conceptuel réalisé avec le logiciel \textbf{BD-Main}\footnote{\url{https://www.db-main.eu/}}.
+En conclusion de ce chapitre, nous présentons le schéma conceptuel dérivé du schéma logique, lui-même dérivé du schéma physique. La Figure~\ref{fig:conceptuel} présente le schéma conceptuel réalisé avec le logiciel \textbf{DB-Main}\footnote{\url{https://www.db-main.eu/}}.
 
 \begin{figure}[h]
     \centering
