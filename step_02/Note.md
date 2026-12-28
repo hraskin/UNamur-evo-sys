@@ -86,13 +86,12 @@ SQL Inspect only detected queries in most of the files of `com.pandora.dao` and 
 
 ##### Selected tables identified in the additional access
 
-| File                                                             | Line(s)            | Tables from the list                         |
-| ---------------------------------------------------------------- | ------------------ | -------------------------------------------- |
-| `java/com/pandora/bus/gadget/Gadget.java`                        | 221, 225, 242, 246 | resource, customer, tool_user, project       |
-| `java/com/pandora/bus/gadget/ResourceAllocationChartGadget.java` | 111                | resource, tool_user, project                 |
-| `web/jsp/showAllRequirement.jsp`                                 | 197, 227           | project (also `occurrence`, not in the list) |
-| `projectReqPriority.jrxml`                                       | 27                 | requeriment                                  |
-| `estimatedActualAnalysis.jrxml`                                  | 16                 | planning, resource_task, project             |
+| File                                                             | Line(s)            | Tables from the list                   |
+| ---------------------------------------------------------------- | ------------------ | -------------------------------------- |
+| `java/com/pandora/bus/gadget/Gadget.java`                        | 221, 225, 242, 246 | resource, customer, tool_user, project |
+| `java/com/pandora/bus/gadget/ResourceAllocationChartGadget.java` | 111                | resource, tool_user, project           |
+| `projectReqPriority.jrxml`                                       | 27                 | requeriment                            |
+| `estimatedActualAnalysis.jrxml`                                  | 16                 | planning, resource_task, project       |
 
 ##### Other matched accesses
 
@@ -107,6 +106,7 @@ SQL Inspect only detected queries in most of the files of `com.pandora.dao` and 
 | `java/com/pandora/bus/gadget/ResourceProjectAllocHighchartGadget.java`  | 133, 134 | project, resource_task, task            |
 | `java/com/pandora/bus/gadget/WorkflowTimeHighchartGadget.java`          | 165      | task, resource_task                     |
 | `projectReqAttendTime.jrxml`                                            | 29       | requeriment, requeriment_history        |
+| `web/jsp/showAllRequirement.jsp`                                        | 197, 227 | project                                 |
 
 ### 2.2 Database Access
 
