@@ -4,7 +4,7 @@
 
 The following report the number of table references found and missed. The methodology uses name-based matching on the tables' columns.
 
-In total, we found 49 foreigning keys with this technique.
+In total, we found 44 outgoing logic relations and 53 incoming logic relations with this technique.
 
 | Table | Outcoming (found/expected) | Incoming (found/expected) | Missing outcoming | Missing incoming |
 |---|---|---|---|---|

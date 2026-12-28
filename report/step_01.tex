@@ -155,7 +155,7 @@ invoice\_history & 3/3 & 0/0 & -- & -- \\ \hline
 \end{longtable}
 }
 
-Au total, la technique de correspondance de noms a identifié 49 relations logiques. Le score de précision est de 100\% pour les deux types de relation. Ce résultat n’est pas surprenant, puisque les relations attendues contiennent déjà toutes les relations logiques identifiées par la correspondance de noms. Le score de recall est de 77,2\% pour les relations sortantes et de 81,5\% pour les relations entrantes. Ces scores de recall suggèrent que cette technique ne suffit pas à retrouver toutes les relations logiques du schéma. Cependant, elle peut servir à déterminer un ensemble de relations de base, qui sera complété par des techniques avancées.
+Au total, la technique de correspondance de noms a identifié 44 relations logiques sortantes et 53 relations logiques sortantes. Le score de précision est de 100\% pour les deux types de relation. Ce résultat n’est pas surprenant, puisque les relations attendues contiennent déjà toutes les relations logiques identifiées par la correspondance de noms. Le score de recall est de 77,2\% pour les relations sortantes et de 81,5\% pour les relations entrantes. Ces scores de recall suggèrent que cette technique ne suffit pas à retrouver toutes les relations logiques du schéma. Cependant, elle peut servir à déterminer un ensemble de relations de base, qui sera complété par des techniques avancées.
 
 Les relations manquantes s'expliquent par l'utilisation de noms différents dans les colonnes. Par exemple, la table \textit{tool\_user} définit la colonne ID, mais dans les définitions des clés étrangères explicites, cette dernière est simplement appelée \textit{user\_id} au lieu de \textit{tool\_user\_id}.
 
