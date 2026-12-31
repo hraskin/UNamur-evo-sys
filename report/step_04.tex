@@ -42,9 +42,9 @@ Concernant les dépendances entre les tables, nous avons identifié des tables c
 Un autre type de dépendance concerne la table \textit{planning}, supertype de 5 tables : \textit{requirement}, \textit{category}, \textit{invoice}, \textit{task} et \textit{risk}. Bien que cet héritage permette d'enrichir les tables avec des informations liées aux échéances, il peut également augmenter la dépendance à la table planning et compliquer la compréhension de l'ensemble. Une nouvelle fois, des techniques de refactoring permettant de diviser l'information pourraient réduire ces dépendances.
 
 \subsection{Colonnes Déclarées Mais Non Utilisées}
-Comme signalé au point 3.2?, nous n'avons trouvé aucune utilisation pour certaines colonnes (7 dans notre sélection de tables), ce qui est plutôt étonnant et pourrait être le signe d'une mauvaise compréhesion globale du projet ou de changements effectués mais non répercutés sur la BD.
+Comme signalé au point 3.4, nous n'avons trouvé aucune utilisation pour certaines colonnes (7 dans notre sélection de tables), ce qui est plutôt étonnant et pourrait être le signe d'une mauvaise compréhesion globale du projet ou de changements effectués mais non répercutés sur la BD.
 Ce problème pourrait être atténué en réalisant régulièrment la même recherche que nous et, pour chaque colonne dont aucune utilisation n'a été trouvée, la supprimer, après s'être assuré qu'elle n'était réellement jamais utilisée et qu'elle ne sera plus utile dans le futur, ou en documentant son existence et le choix de la maintenir dans le projet, ce qui évitera aux autres contributeurs de se demander, comme nous,
-pourquoi ces colonnes sont encore là.
+pourquoi cette colonne est encore là.
 
 
 \section{Manipulation de la Base De Données}
