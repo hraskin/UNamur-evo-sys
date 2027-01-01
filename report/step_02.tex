@@ -54,38 +54,33 @@ sélection de tables sont répertoriées.
         >{\raggedright\arraybackslash}p{0.40\linewidth}|
     }
     \hline
-    \textbf{Fichier}                                                      & \textbf{Ligne(s)} & \textbf{Tables de la liste} \\
+    \textbf{Fichier}                                                       & \textbf{Ligne(s)} & \textbf{Tableaux de la liste} \\
     \hline
     \endfirsthead
 
     \hline
-    \textbf{Fichier}                                                      & \textbf{Ligne(s)} & \textbf{Tables de la liste} \\
+    \textbf{Fichier}                                                       & \textbf{Ligne(s)} & \textbf{Tableaux de la liste} \\
     \hline
     \endhead
 
-    \path{java/com/pandora/bus/gadget/Gadget.java}                        &
-    221, 225, 242, 246                                                    &
-    \texttt{resource}, \texttt{customer}, \texttt{tool\_user}                                                               \\
+    \path{java/com/pandora/bus/gadget/Gadget.java}                         &
+    221, 225, 242, 246                                                     &
+    \texttt{resource}, \texttt{customer}, \texttt{tool\_user}, \texttt{project}                                              \\
     \hline
 
-    \path{java/com/pandora/bus/gadget/ResourceAllocationChartGadget.java} &
-    111                                                                   &
-    \texttt{resource}, \texttt{tool\_user}                                                                                  \\
+    \path{java/com/pandora/bus/gadget/ResourceAllocationChartGadget.java}  &
+    111                                                                    &
+    \texttt{resource}, \texttt{tool\_user}, \texttt{project}                                                                 \\
     \hline
 
-    \path{web/jsp/showAllRequirement.jsp}                                 &
-    197, 227                                                              &
-    \texttt{project} (aussi \texttt{occurrence}, hors liste)                                                                \\
+    \path{projectReqPriority.jrxml}                                        &
+    27                                                                     &
+    \texttt{requeriment}                                                                                                     \\
     \hline
 
-    \path{projectReqPriority.jrxml}                                       &
-    27                                                                    &
-    \texttt{requeriment}                                                                                                    \\
-    \hline
-
-    \path{estimatedActualAnalysis.jrxml}                                  &
-    16                                                                    &
-    \texttt{project} (subquery)                                                                                             \\
+    \path{estimatedActualAnalysis.jrxml}                                   &
+    16                                                                     &
+    \texttt{planning}, \texttt{resource\_task}, \texttt{project}                                                             \\
     \hline
 \end{longtable}
 \endgroup
@@ -102,59 +97,65 @@ sélection de tables sont répertoriées.
         >{\raggedright\arraybackslash}p{0.40\linewidth}|
     }
     \hline
-    \textbf{Fichier}                                                             & \textbf{Ligne(s)} & \textbf{Tables probables (d'après les alias)} \\
+    \textbf{Fichier}                                                             & \textbf{Ligne(s)} & \textbf{Tableaux de la liste} \\
     \hline
     \endfirsthead
 
     \hline
-    \textbf{Fichier}                                                             & \textbf{Ligne(s)} & \textbf{Tables probables (d'après les alias)} \\
+    \textbf{Fichier}                                                             & \textbf{Ligne(s)} & \textbf{Tableaux de la liste} \\
     \hline
     \endhead
 
     \path{java/com/pandora/bus/gadget/BillableTaskHighchartGadget.java}          &
     154                                                                          &
-    \texttt{category}, \texttt{resource\_task}                                                                                                       \\
+    \texttt{category}, \texttt{resource\_task}, \texttt{task}                                                                                         \\
     \hline
 
     \path{java/com/pandora/bus/gadget/DefectTaskHighchartGadget.java}            &
     153                                                                          &
-    \texttt{category}, \texttt{resource\_task}                                                                                                       \\
+    \texttt{category}, \texttt{resource\_task}, \texttt{task}                                                                                         \\
     \hline
 
     \path{java/com/pandora/bus/gadget/PredictableTaskHighchartGadget.java}       &
     127                                                                          &
-    \texttt{task}                                                                                                                                    \\
+    \texttt{category}, \texttt{resource\_task}, \texttt{task}                                                                                         \\
     \hline
 
     \path{java/com/pandora/bus/gadget/KanbanLimitWIPChartGadget.java}            &
     184, 205                                                                     &
-    \texttt{task\_history}                                                                                                                           \\
+    \texttt{task\_history}, \texttt{task\_status}                                                                                                     \\
     \hline
 
     \path{java/com/pandora/bus/gadget/ResourceAllocationChartGadget.java}        &
     138, 140                                                                     &
-    \texttt{resource\_task}                                                                                                                          \\
+    \texttt{resource\_task}, \texttt{task}, \texttt{project}                                                                                          \\
     \hline
 
     \path{java/com/pandora/bus/gadget/ResourceCategoryAllocHighchartGadget.java} &
     181, 183                                                                     &
-    \texttt{category}                                                                                                                                \\
+    \texttt{category}, \texttt{resource\_task}, \texttt{task}, \texttt{planning}                                                                      \\
     \hline
 
     \path{java/com/pandora/bus/gadget/ResourceProjectAllocHighchartGadget.java}  &
     133, 134                                                                     &
-    \texttt{project}                                                                                                                                 \\
+    \texttt{project}, \texttt{resource\_task}, \texttt{task}                                                                                          \\
     \hline
 
     \path{java/com/pandora/bus/gadget/WorkflowTimeHighchartGadget.java}          &
     165                                                                          &
-    inconnue (la ligne correspondante ne montre que \texttt{custom\_node\_template})                                                                 \\
+    \texttt{task}, \texttt{resource\_task}                                                                                                            \\
     \hline
 
     \path{projectReqAttendTime.jrxml}                                            &
     29                                                                           &
-    inconnue                                                                                                                                         \\
+    \texttt{requeriment}, \texttt{requeriment\_history}                                                                                               \\
     \hline
+     
+    \path{web/jsp/showAllRequirement.jsp}                                        &
+    197, 227                                                                     &
+    \texttt{project}                                                             \\
+    \hline
+
 \end{longtable}
 \endgroup
 
@@ -260,10 +261,10 @@ expressions régulières. L'utilisation des tables a été vérifiée par rappor
     \hline
     \endhead
 
-    Total des accès enregistrés                                         & 618             \\
+    Total des accès enregistrés                                         & 543              \\
     \hline
 
-    Requêtes détectées par SQLInspect                                   & 603             \\
+    Requêtes détectées par SQLInspect                                   & 528              \\
     \hline
 
     Requêtes supplémentaires trouvées par scripts regex                 & 15              \\

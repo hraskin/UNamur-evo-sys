@@ -33,34 +33,34 @@ The analysis results of SQLInspect are available in `resources/pandora-queries.x
 Infered using SQL Inspect, the table name appears in at least one `pandora-queries.xml` query value.
 
 - **area**: used (6 query references)
-- **category**: used (127 query references)
+- **category**: used (244 query references)
 - **company**: used (6 query references)
-- **customer**: used (33 query references)
+- **customer**: used (34 query references)
 - **customer_function**: used (5 query references)
-- **department**: used (1 query references)
-- **dom_function**: used (3 query references)
+- **department**: used (1 query reference)
+- **dom_function**: used (2 query references)
 - **invoice**: used (6 query references)
 - **invoice_history**: used (3 query references)
 - **invoice_item**: used (4 query references)
 - **invoice_status**: used (5 query references)
-- **planning**: used (194 query references)
-- **project**: used (167 query references)
+- **planning**: used (315 query references)
+- **project**: used (274 query references)
 - **project_report**: used (36 query references)
 - **project_status**: used (16 query references)
 - **report**: used (39 query references)
-- **requeriment**: used (105 query references)
+- **requeriment**: used (214 query references)
 - **requeriment_history**: used (8 query references)
-- **requeriment_status**: used (95 query references)
-- **resource**: used (30 query references)
+- **requeriment_status**: used (203 query references)
+- **resource**: used (31 query references)
 - **resource_capacity**: used (12 query references)
-- **resource_task**: used (38 query references)
-- **risk**: used (14 query references)
+- **resource_task**: used (47 query references)
+- **risk**: used (15 query references)
 - **risk_history**: used (6 query references)
 - **risk_status**: used (9 query references)
-- **task**: used (87 query references)
-- **task_history**: used (23 query references)
-- **task_status**: used (34 query references)
-- **tool_user**: used (165 query references)
+- **task**: used (169 query references)
+- **task_history**: used (33 query references)
+- **task_status**: used (43 query references)
+- **tool_user**: used (282 query references)
 
 #### VSCode Search
 
@@ -84,29 +84,29 @@ To take our analysis a step further, we used a second technique, the VSCode Sear
 
 SQL Inspect only detected queries in most of the files of `com.pandora.dao` and in one file of `com.pandora.bus.alert` (`ReplicateTableNotification`). Searching with the regex outside the DAO files found additional queries in the gadgets, the Jasper reports and a JSP page. Only queries that use tables from the table selection are listed.
 
-##### Confirmed (table name visible in the matched line)
+##### Selected tables identified in the additional access
 
-| File                                                             | Line(s)            | Tables from the list                         |
-| ---------------------------------------------------------------- | ------------------ | -------------------------------------------- |
-| `java/com/pandora/bus/gadget/Gadget.java`                        | 221, 225, 242, 246 | resource, customer, tool_user                |
-| `java/com/pandora/bus/gadget/ResourceAllocationChartGadget.java` | 111                | resource, tool_user                          |
-| `web/jsp/showAllRequirement.jsp`                                 | 197, 227           | project (also `occurrence`, not in the list) |
-| `projectReqPriority.jrxml`                                       | 27                 | requeriment                                  |
-| `estimatedActualAnalysis.jrxml`                                  | 16                 | project (subquery)                           |
+| File                                                             | Line(s)            | Tables from the list                   |
+| ---------------------------------------------------------------- | ------------------ | -------------------------------------- |
+| `java/com/pandora/bus/gadget/Gadget.java`                        | 221, 225, 242, 246 | resource, customer, tool_user, project |
+| `java/com/pandora/bus/gadget/ResourceAllocationChartGadget.java` | 111                | resource, tool_user, project           |
+| `projectReqPriority.jrxml`                                       | 27                 | requeriment                            |
+| `estimatedActualAnalysis.jrxml`                                  | 16                 | planning, resource_task, project       |
 
-##### To verify (query mixed with non listed tables)
+##### Other matched accesses
 
-| File                                                                    | Line(s)  | Likely tables (from aliases)                             |
-| ----------------------------------------------------------------------- | -------- | -------------------------------------------------------- |
-| `java/com/pandora/bus/gadget/BillableTaskHighchartGadget.java`          | 154      | category, resource_task                                  |
-| `java/com/pandora/bus/gadget/DefectTaskHighchartGadget.java`            | 153      | category, resource_task                                  |
-| `java/com/pandora/bus/gadget/PredictableTaskHighchartGadget.java`       | 127      | task                                                     |
-| `java/com/pandora/bus/gadget/KanbanLimitWIPChartGadget.java`            | 184, 205 | task_history                                             |
-| `java/com/pandora/bus/gadget/ResourceAllocationChartGadget.java`        | 138, 140 | resource_task                                            |
-| `java/com/pandora/bus/gadget/ResourceCategoryAllocHighchartGadget.java` | 181, 183 | category                                                 |
-| `java/com/pandora/bus/gadget/ResourceProjectAllocHighchartGadget.java`  | 133, 134 | project                                                  |
-| `java/com/pandora/bus/gadget/WorkflowTimeHighchartGadget.java`          | 165      | unknown (matched line only shows `custom_node_template`) |
-| `projectReqAttendTime.jrxml`                                            | 29       | unknown                                                  |
+| File                                                                    | Line(s)  | Tables from the list                    |
+| ----------------------------------------------------------------------- | -------- | --------------------------------------- |
+| `java/com/pandora/bus/gadget/BillableTaskHighchartGadget.java`          | 154      | category, resource_task, task           |
+| `java/com/pandora/bus/gadget/DefectTaskHighchartGadget.java`            | 153      | category, resource_task, task           |
+| `java/com/pandora/bus/gadget/PredictableTaskHighchartGadget.java`       | 127      | category, resource_task, task           |
+| `java/com/pandora/bus/gadget/KanbanLimitWIPChartGadget.java`            | 184, 205 | task_history, task_status               |
+| `java/com/pandora/bus/gadget/ResourceAllocationChartGadget.java`        | 138, 140 | resource_task, task, project            |
+| `java/com/pandora/bus/gadget/ResourceCategoryAllocHighchartGadget.java` | 181, 183 | category, resource_task, task, planning |
+| `java/com/pandora/bus/gadget/ResourceProjectAllocHighchartGadget.java`  | 133, 134 | project, resource_task, task            |
+| `java/com/pandora/bus/gadget/WorkflowTimeHighchartGadget.java`          | 165      | task, resource_task                     |
+| `projectReqAttendTime.jrxml`                                            | 29       | requeriment, requeriment_history        |
+| `web/jsp/showAllRequirement.jsp`                                        | 197, 227 | project                                 |
 
 ### 2.2 Database Access
 
@@ -124,8 +124,8 @@ These statistics were derived using copilot from the SQL Inspect XML exports and
 
 | Result                                                  | Count |
 | ------------------------------------------------------- | ----: |
-| Total recorded accesses                                 |   618 |
-| SQL Inspect detected queries                            |   603 |
+| Total recorded accesses                                 |   543 |
+| SQL Inspect detected queries                            |   528 |
 | Additional queries found with regex scripts             |    15 |
 | Selected tables used by SQL Inspect (logical subschema) |    29 |
 
